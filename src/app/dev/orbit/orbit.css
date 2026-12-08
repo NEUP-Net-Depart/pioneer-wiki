@@ -1,4 +1,5 @@
 .orbit-demo {
+  --orbit-theme-duration: 260ms;
   --orbit-paper: #f8f8f3;
   --orbit-ink: #1c292b;
   --orbit-muted: #526364;
@@ -422,41 +423,37 @@ html[data-appearance="dark"] .orbit-fallback {
 }
 
 .orbit-nav {
+  z-index: 15;
   min-height: 3.6rem;
   padding-bottom: 0.25rem;
-  color: #fff;
+  color: white;
   border-bottom: 1px solid transparent;
+  transition: transform 170ms var(--ease-grow);
 }
-.orbit-nav :is([data-quick], .orbit-tools a, button, .orbit-mobile-menu > summary) {
-  color: #fff;
-  text-shadow:
-    0 1px 2px rgb(4 12 18 / 0.9),
-    0 0 2px rgb(4 12 18 / 0.65);
+.orbit-nav[data-hidden]:not(:has(:focus-visible, details[open])) {
+  transform: translateY(-101%);
 }
-.orbit-nav :is(.orbit-tools, summary) svg {
-  filter: drop-shadow(0 1px 1px rgb(4 12 18 / 0.78));
+.orbit-nav :is([data-quick], .orbit-tools a, button, summary) {
+  color: inherit;
 }
-.orbit-nav .orbit-desktop-lang .bg-ink,
-.orbit-nav .orbit-desktop-lang .bg-rule-strong,
-.orbit-mobile-menu nav .bg-ink,
-.orbit-mobile-menu nav .bg-rule-strong {
+.orbit-nav:not([data-docked]) :is(.orbit-wing, .orbit-mobile-menu > summary) {
+  text-shadow: 0 1px 2px #081018bf;
+}
+.orbit-nav:not([data-docked]) :is(.orbit-tools, summary) svg {
+  filter: drop-shadow(0 1px 1px #081018b3);
+}
+.orbit-nav .bg-ink,
+.orbit-nav .bg-rule-strong {
   background-color: currentColor;
 }
 .orbit-nav[data-docked],
 .orbit-mobile-menu[open] nav {
-  background: #172024;
-  border-color: rgb(255 255 255 / 0.14);
-  color: #fff;
+  background-color: var(--orbit-paper);
+  border-color: var(--orbit-fine);
+  color: var(--orbit-ink);
 }
 .orbit-nav[data-docked] {
-  z-index: 15;
-}
-.orbit-nav[data-docked] :is([data-quick], button, a, summary),
-.orbit-mobile-menu nav * {
-  text-shadow: none;
-}
-.orbit-nav[data-docked] svg {
-  filter: none;
+  pointer-events: auto;
 }
 .orbit-stage:focus-visible {
   outline-offset: -3px;
@@ -464,5 +461,20 @@ html[data-appearance="dark"] .orbit-fallback {
 @media (max-width: 680px) {
   .orbit-nav {
     min-height: 3.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-demo {
+    transition:
+      background-color var(--orbit-theme-duration),
+      color var(--orbit-theme-duration);
+  }
+  .orbit-nav {
+    transition:
+      transform 170ms var(--ease-grow),
+      background-color var(--orbit-theme-duration),
+      color var(--orbit-theme-duration),
+      border-color var(--orbit-theme-duration);
   }
 }

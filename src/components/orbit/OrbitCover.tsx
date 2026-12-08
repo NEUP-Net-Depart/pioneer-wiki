@@ -11,6 +11,7 @@ import { LanguageToggle } from "@/components/shell/LanguageToggle";
 import { SearchTrigger } from "@/components/shell/SearchTrigger";
 import { mountRenderer, type OrbitRenderer } from "./renderer";
 import { loadOrbitImages, watchLocalFilm, type OrbitImages } from "./belt-images";
+import { useOrbitNavigation } from "./useOrbitNavigation";
 
 export function OrbitCover() {
   const { lang } = useI18n();
@@ -48,6 +49,8 @@ export function OrbitCover() {
     time: number;
   } | null>(null);
 
+  useOrbitNavigation(navigation, stage);
+
   useEffect(() => {
     motion.current.night = appearance === "dark";
     wake.current();
@@ -72,10 +75,6 @@ export function OrbitCover() {
     let lastDegree = "";
     let firstPaint = true;
     let warmth: ReturnType<typeof setTimeout> | undefined;
-    const nav = navigation.current;
-    function followScroll() {
-      nav?.toggleAttribute("data-docked", window.scrollY > 52);
-    }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     state.reduced = reduced.matches;
     const schedule = () => {
@@ -167,8 +166,6 @@ export function OrbitCover() {
     const sizing = new ResizeObserver(resize);
     viewport.observe(box);
     sizing.observe(box);
-    window.addEventListener("scroll", followScroll, { passive: true });
-    followScroll();
     document.addEventListener("visibilitychange", restore);
     reduced.addEventListener("change", motionPreference);
     container.addEventListener("webglcontextlost", lost, true);
@@ -223,7 +220,6 @@ export function OrbitCover() {
       renderer?.dispose();
       images?.dispose();
       clearTimeout(warmth);
-      window.removeEventListener("scroll", followScroll);
       container.replaceChildren();
       viewport.disconnect();
       sizing.disconnect();
