@@ -1,37 +1,6 @@
-/*
- * Paper surfaces.
- *
- * The page texture is three procedural SVG noise layers (tone blotches,
- * fibres, grain) painted once on a fixed pseudo-element, so scrolling never
- * repaints it. Text never sits directly on high-frequency noise: reading
- * surfaces (`.pw-sheet`) are lighter and carry only a faint grain.
- */
-
-:root {
-  /* Large, soft unevenness — the "irregular light and dark" of old paper. */
-  --paper-tone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='t' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0033' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.36 0 0 0 0 0.22 0 0 0 0.7 -0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E");
-  /* Short, sparse fibres: thresholded turbulence ridges, only faintly directional. */
-  --paper-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.022 0.05' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.32 0 0 0 0 0.27 0 0 0 0 0.2 0 0 0 -3.2 0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
-  /* Fine grain. */
-  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.14 0 0 0 0 0.13 0 0 0 0 0.12 0 0 0 0.5 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-}
-
+/* Page surfaces share the site palette. Illustrated plates carry their own texture. */
 @layer base {
-  body {
-    background-color: var(--color-paper);
-  }
-
-  /* Quiet by default: flat paper, barely-there grain and tone. No fibres behind text. */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image: var(--paper-grain), var(--paper-tone);
-    background-size: 240px 240px, 900px 900px;
-    opacity: 0.18;
-  }
+  body { background-color: var(--color-paper); }
 }
 
 @layer components {

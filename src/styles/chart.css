@@ -20,8 +20,7 @@
   .pw-chart {
     --weight: 1;
     --sea-ink: var(--part, #3e6f7d);
-    /* paper-sheet at 62 % over paper, made opaque. */
-    --chart-land: #efe9dd;
+    --chart-land: #fafbf9;
     overflow: visible;
     font-family: var(--font-display);
   }
