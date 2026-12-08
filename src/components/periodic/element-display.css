@@ -1,0 +1,593 @@
+.element-display {
+  --line-a: #a0a5a8;
+  --line-b: #aeb1b3;
+  --line-c: #8d9294;
+  --orbit-paper: var(--color-paper);
+  --orbit-ink: var(--color-ink);
+  --orbit-muted: var(--color-ink-3);
+  --orbit-theme-duration: var(--dur-base);
+  --case-line: color-mix(in srgb, var(--color-paper) 77%, var(--color-ink));
+  --feature-face: var(--font-source-sans), "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+}
+.oc-atlas-readout {
+  grid-column: 4 / 14;
+  grid-row: 2 / 5;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 0 6%;
+  pointer-events: none;
+}
+.oc-atlas-readout small,
+.oc-atlas-readout strong {
+  display: block;
+}
+.oc-atlas-readout strong {
+  font: 500 clamp(14px, 2.25cqi, 26px)/1.25 var(--feature-face);
+  letter-spacing: -0.028em;
+}
+.oc-atlas-readout small {
+  color: var(--orbit-muted);
+  font: 420 clamp(10px, 1.42cqi, 16px)/1.5 var(--feature-face);
+}
+.oc-readout-symbol {
+  color: color-mix(in oklab, var(--line-a) 65%, var(--orbit-ink));
+  font: 450 clamp(2rem, 5.4cqi, 5rem)/1 var(--font-display);
+  letter-spacing: -0.06em;
+}
+.oc-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  aspect-ratio: 1.1;
+  min-width: 0;
+  padding: 0.14em 0.24em 0.15em;
+  border: 1px solid var(--case-line);
+  border-radius: 2px;
+  background: var(--orbit-paper);
+  color: var(--orbit-ink);
+  font: 500 clamp(12px, 1.84cqi, 24px)/1 var(--font-mono);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    transform 125ms ease-out,
+    border-color 125ms,
+    background-color 125ms,
+    box-shadow 125ms;
+}
+.oc-tile small {
+  color: var(--orbit-muted);
+  font: 450 clamp(8px, 0.94cqi, 12px)/1.05 var(--font-mono);
+}
+.oc-tile b {
+  font-weight: 520;
+}
+.oc-tile:focus-visible {
+  z-index: 1;
+  border-color: color-mix(in oklab, var(--line-a) 70%, var(--orbit-ink));
+  background-color: color-mix(in oklab, var(--line-a) 12%, var(--orbit-paper));
+  box-shadow: inset 0 -2px color-mix(in oklab, var(--line-a) 78%, var(--orbit-ink));
+}
+.oc-tile:focus-visible {
+  outline: 2px solid var(--orbit-ink);
+  outline-offset: 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .oc-tile:hover {
+    z-index: 1;
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--line-a) 70%, var(--orbit-ink));
+    background-color: color-mix(in oklab, var(--line-a) 12%, var(--orbit-paper));
+    box-shadow: none;
+  }
+}
+.oc-tile:is([aria-expanded="true"], [aria-pressed="true"]) {
+  --selected-color: oklch(from var(--line-a) min(l, 0.52) c h);
+  z-index: 1;
+  color: white;
+  background-color: var(--selected-color);
+  border-color: var(--selected-color);
+  box-shadow: none;
+}
+html[data-appearance="dark"] .oc-tile:is([aria-expanded="true"], [aria-pressed="true"]) {
+  color: var(--selected-color);
+  background-color: white;
+  border-color: white;
+}
+.oc-tile:is([aria-expanded="true"], [aria-pressed="true"]) :is(small, b, .oc-tile-decay) {
+  color: inherit;
+}
+.oc-atlas-front {
+  position: absolute;
+  z-index: 3;
+  isolation: isolate;
+  top: 8%;
+  right: 2.4%;
+  width: clamp(16rem, 43%, 31rem);
+  max-width: calc(100% - 22px);
+  border-radius: 8px;
+  font-family: var(--feature-face);
+  animation: oc-uncover 180ms var(--ease-grow) both;
+}
+.oc-atlas-front[data-side="left"] {
+  right: auto;
+  left: 2.4%;
+}
+.oc-atlas-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--case-line);
+  border-radius: inherit;
+  background: var(--orbit-paper);
+  box-shadow: 0 4px 16px rgb(23 36 39 / 0.09);
+}
+.oc-card-head,
+.oc-atomic-line,
+.oc-spectrum,
+.oc-wavelengths,
+.oc-wavelengths > span,
+.oc-radioactive {
+  display: flex;
+  align-items: center;
+}
+.oc-card-head,
+.oc-spectrum {
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding: 0.8rem clamp(14px, 2.3cqi, 32px);
+  color: var(--orbit-muted);
+  font-size: clamp(0.74rem, 1.45cqi, 1rem);
+}
+.oc-card-head {
+  border-bottom: 1px solid var(--case-line);
+}
+.oc-card-head button {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  white-space: nowrap;
+  cursor: pointer;
+  color: var(--orbit-ink);
+}
+.oc-card-head button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.oc-card-body {
+  padding: clamp(12px, 2.6cqi, 35px) clamp(19px, 3.3cqi, 44px);
+}
+.oc-atomic-line {
+  justify-content: space-between;
+  gap: 0.6rem;
+  color: var(--orbit-muted);
+  font: 500 clamp(0.8rem, 1.7cqi, 1.26rem)/1 var(--font-mono);
+}
+.oc-radioactive {
+  gap: 0.34rem;
+  font: 480 clamp(0.68rem, 1.23cqi, 0.92rem)/1.2 var(--feature-face);
+}
+.oc-specimen {
+  display: flex;
+  align-items: stretch;
+  position: relative;
+}
+.oc-type {
+  display: inline-grid;
+  flex: 0 0 auto;
+  width: max-content;
+  padding-inline-end: 0.2em;
+  margin-block: 0.13em 0.1em;
+  font: 460 clamp(4.9rem, 12.4cqi, 10.8rem) / 0.94 var(--font-display);
+  letter-spacing: -0.065em;
+  color: var(--orbit-ink);
+}
+.oc-plain-ink,
+.oc-foil-ink {
+  grid-area: 1 / 1;
+  /* Newsreader overhangs both its advance and its line box. The foil needs paint area there, too. */
+  padding: 0.15em 0.27em 0.18em 0.15em;
+  margin: -0.15em -0.27em -0.18em -0.15em;
+}
+.oc-plain-ink {
+  opacity: 0;
+}
+.oc-foil-ink {
+  --foil-base: color-mix(in oklab, var(--line-a) 51%, #13212b);
+  --foil-mid: color-mix(in oklab, var(--line-b) 72%, #273644);
+  --foil-tint: color-mix(in oklab, var(--line-c) 54%, #e6e6ef);
+  background-image:
+    linear-gradient(
+      var(--foil-angle, 113deg),
+      transparent 35%,
+      rgb(255 255 255 / 0.12) 42%,
+      var(--foil-tint) 46%,
+      color-mix(in oklab, var(--foil-tint) 22%, #fffef6) 49%,
+      color-mix(in oklab, var(--foil-tint) 17%, #f7fbff) 50.5%,
+      rgb(255 255 255 / 0.22) 54%,
+      transparent 59%
+    ),
+    repeating-linear-gradient(124deg, transparent 0 2px, rgb(255 255 255 / 0.13) 2.25px 2.8px, transparent 3.3px 5px),
+    linear-gradient(132deg, var(--foil-base) 4%, var(--foil-mid) 35%, var(--line-a) 55%, var(--foil-base) 88%);
+  background-size:
+    230% 135%,
+    100% 100%,
+    100% 100%;
+  background-position:
+    var(--foil-x, 50%) 50%,
+    center,
+    center;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .oc-type:not([data-tilted]) .oc-foil-ink {
+    animation: oc-foil-catch 950ms cubic-bezier(0.2, 0.76, 0.28, 1) both;
+  }
+}
+@keyframes oc-foil-catch {
+  from {
+    background-position:
+      103% 50%,
+      center,
+      center;
+  }
+  to {
+    background-position:
+      50% 50%,
+      center,
+      center;
+  }
+}
+.oc-tile-decay {
+  position: absolute;
+  top: 0.15em;
+  right: 0.16em;
+  width: clamp(8px, 1.03cqi, 12px);
+  height: auto;
+  color: color-mix(in oklab, var(--line-a) 45%, var(--orbit-ink));
+  stroke-width: 2;
+}
+.oc-atlas-front[data-radioactive] .oc-radioactive {
+  color: color-mix(in oklab, var(--line-a) 38%, var(--orbit-ink));
+  font-weight: 600;
+}
+.oc-element-name,
+.oc-card-body p {
+  color: var(--orbit-muted);
+  font-size: clamp(0.84rem, 1.64cqi, 1.16rem);
+  line-height: 1.4;
+}
+.oc-card-body h3 {
+  margin: clamp(0.9rem, 2.15cqi, 1.65rem) 0 0.32rem;
+  font: 560 clamp(1.12rem, 2.5cqi, 2rem)/1.19 var(--feature-face);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.oc-spectrum {
+  flex-wrap: wrap;
+  border-top: 1px solid var(--case-line);
+  font-size: clamp(0.67rem, 1.22cqi, 0.88rem);
+  line-height: 1.3;
+}
+.oc-wavelengths {
+  gap: 0.4em;
+  font: 430 0.97em var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.oc-wavelengths > span {
+  gap: 0.26em;
+}
+.oc-wavelengths i {
+  width: 2px;
+  height: 0.92em;
+}
+.oc-atlas-front {
+  /* The near rim and the wider scatter share the selected lines and their directional falloff. */
+  --edge-light: conic-gradient(
+    from -34deg at 50% 50%,
+    var(--line-a),
+    color-mix(in srgb, var(--line-a) 24%, #121619) 18%,
+    var(--line-b) 39%,
+    color-mix(in srgb, var(--line-b) 27%, #111518) 53%,
+    var(--line-c) 69%,
+    #20252a 86%,
+    var(--line-a)
+  );
+}
+.oc-atlas-front::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -2;
+  border-radius: inherit;
+  background: var(--edge-light);
+  filter: blur(clamp(8px, 1.6cqi, 18px));
+  opacity: 0;
+}
+.oc-lit-rim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--edge-light);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+}
+html[data-appearance="dark"] .oc-lit-rim,
+html[data-appearance="dark"] .oc-plain-ink {
+  opacity: 1;
+}
+html[data-appearance="dark"] .oc-foil-ink {
+  opacity: 0;
+}
+html[data-appearance="dark"] .oc-atlas-front::before {
+  opacity: 0.78;
+}
+html[data-appearance="dark"] .oc-atlas-front::after {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Droplets persist after each pass; a sharper travelling tip condenses a fresh track. */
+.oc-track-field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin-inline-start: -0.25rem;
+}
+.oc-tracks {
+  --track-ink: color-mix(in oklab, var(--line-a) 58%, #16272c);
+  --track-second: color-mix(in oklab, var(--line-b) 54%, #1b3036);
+  --track-head: color-mix(in oklab, var(--line-a) 68%, #34445c);
+  position: absolute;
+  pointer-events: none;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+}
+.oc-type-tracks,
+.oc-rim-tracks {
+  inset: -2% 0 0;
+  width: 100%;
+  height: 102%;
+}
+.oc-tracks path {
+  vector-effect: non-scaling-stroke;
+}
+.oc-track {
+  --trace: var(--track-ink);
+}
+.oc-track:nth-child(2n) {
+  --trace: var(--track-second);
+}
+.oc-drops {
+  stroke: var(--trace);
+  stroke-width: 2.1px;
+  stroke-dasharray: 0.35 3.2 0.75 2.2 0.3 4.4;
+  opacity: 0.59;
+}
+.oc-track:nth-child(3n) .oc-drops {
+  stroke-width: 1.3px;
+}
+.oc-condensation {
+  stroke: var(--trace);
+  stroke-width: 1.85px;
+  stroke-dasharray: 1;
+  animation: oc-condense 4.4s linear infinite;
+  animation-delay: var(--phase);
+}
+.oc-track:first-child .oc-condensation {
+  stroke-width: 2.5px;
+}
+.oc-track:nth-child(n + 4) .oc-condensation {
+  stroke-width: 1.15px;
+}
+.oc-particle-head {
+  stroke: var(--track-head);
+  stroke-width: 3.4px;
+  stroke-dasharray: 0.035 1.15;
+  animation: oc-particle-pass 4.4s ease-out infinite;
+  animation-delay: var(--phase);
+}
+.oc-edge-tracks {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.oc-rim-tracks {
+  width: calc(100% + clamp(19px, 3.3cqi, 44px));
+  transform: scaleX(-1);
+  opacity: 0;
+}
+html[data-appearance="dark"] .oc-tracks {
+  --track-ink: color-mix(in oklab, var(--line-a) 58%, #eff7ff);
+  --track-second: color-mix(in oklab, var(--line-b) 62%, #cfdff9);
+  --track-head: #f0f5ff;
+}
+html[data-appearance="dark"] .oc-type-tracks {
+  opacity: 0;
+}
+html[data-appearance="dark"] :is(.oc-edge-tracks, .oc-rim-tracks) {
+  opacity: 1;
+}
+@keyframes oc-condense {
+  0% {
+    opacity: 0.22;
+    stroke-dashoffset: 1;
+  }
+  16% {
+    opacity: 0.98;
+    stroke-dashoffset: 0;
+  }
+  37% {
+    opacity: 0.85;
+  }
+  78%,
+  100% {
+    opacity: 0.12;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes oc-particle-pass {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 0.04;
+  }
+  5% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0.9;
+    stroke-dashoffset: -0.95;
+  }
+  30%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes oc-uncover {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (pointer: coarse) {
+  .oc-card-head button {
+    min-height: 42px;
+  }
+}
+@container (max-width: 620px) {
+  .oc-atlas-front {
+    top: 8%;
+    right: 9px;
+    width: clamp(14rem, 64%, 18rem);
+  }
+  .oc-atlas-front[data-side="left"] {
+    left: 9px;
+  }
+  .oc-card-head,
+  .oc-spectrum {
+    padding-block: 0.55rem;
+  }
+  .oc-card-body {
+    padding-block: 0.85rem;
+  }
+  .oc-tile {
+    font-size: 0.9rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oc-atlas-front,
+  .oc-tracks path {
+    animation: none;
+  }
+  .oc-condensation {
+    opacity: 0.72;
+    stroke-dashoffset: 0;
+  }
+  .oc-particle-head {
+    opacity: 0.88;
+    stroke-dashoffset: -0.63;
+  }
+  .oc-tile:hover {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .oc-plain-ink {
+    opacity: 1;
+    color: CanvasText;
+  }
+  .oc-foil-ink,
+  .oc-lit-rim {
+    display: none;
+  }
+  .oc-tracks {
+    --track-ink: CanvasText;
+    --track-second: CanvasText;
+    --track-head: CanvasText;
+  }
+}
+
+.oc-localized {
+  display: inline-grid;
+  min-width: 0;
+}
+.oc-localized > span {
+  grid-area: 1 / 1;
+}
+.oc-localized > [aria-hidden="true"] {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .oc-foil-ink,
+  .oc-plain-ink,
+  .oc-lit-rim,
+  .oc-atlas-front::before,
+  .oc-tracks {
+    transition: opacity var(--orbit-theme-duration) ease-in-out;
+  }
+  .oc-atlas-back,
+  .oc-atlas-front::after {
+    transition:
+      background-color var(--orbit-theme-duration),
+      border-color var(--orbit-theme-duration),
+      box-shadow var(--orbit-theme-duration);
+  }
+  .oc-tracks path {
+    transition: stroke var(--orbit-theme-duration);
+  }
+  .element-display :is(.oc-axis, .oc-card-head, .oc-atomic-line, .oc-spectrum, .oc-element-name, p, .oc-tile small) {
+    transition:
+      color var(--orbit-theme-duration),
+      border-color var(--orbit-theme-duration);
+  }
+  .oc-localized > span {
+    transition:
+      opacity 160ms ease,
+      visibility 0s;
+  }
+  .oc-localized > [aria-hidden="true"] {
+    transition:
+      opacity 160ms ease,
+      visibility 0s linear 160ms;
+  }
+}
+.oc-atlas .oc-topic-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25em;
+}
+.oc-topic-link svg { flex-shrink: 0; }
+.oc-atlas .oc-topic-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+}

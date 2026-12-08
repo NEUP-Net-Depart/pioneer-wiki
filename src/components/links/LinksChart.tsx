@@ -20,6 +20,7 @@ import { realmSvg } from "@/lib/links/realm-svg";
 import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { Vignette } from "@/components/book/Vignette";
+import { FriendshipExplorer, TerritoryButton } from "./FriendshipExplorer";
 import { ChartStage } from "./ChartStage";
 
 /*
@@ -232,26 +233,30 @@ function Capital({ at: [x, y], scale }: { at: Point; scale: number }) {
   );
 }
 
-function TitleBlock({ c, lang }: { c: Chart; lang: Lang }) {
+function TitleBlock({ c, lang, scaleOnly }: { c: Chart; lang: Lang; scaleOnly: boolean }) {
   const zh = lang === "zh";
   const k = c.shape === "wide" ? 1 : 1.62;
   const n = (v: number) => sx(v * k);
   return (
     <g transform={`translate(${sx(c.title.x0)} ${sx(c.title.y0)})`} className="pw-chart-title">
-      <text y={n(12)} fontSize={n(11)} className="pw-chart-caps">
-        {zh ? "A MAP OF THE FRIENDLY LANDS" : "A MAP OF THE"}
-      </text>
-      <text y={n(54)} fontSize={n(zh ? 38 : 40)} className="pw-chart-title-main">
-        {zh ? "友邻疆域图" : "Friendly Lands"}
-      </text>
-      <text y={n(78)} fontSize={n(13)} lang={zh ? "en" : "zh-CN"} className="pw-chart-italic">
-        {zh ? "with the realm of Pioneer Wiki and its neighbours" : "友邻疆域图 · 先锋维基及其近邻"}
-      </text>
-      <path d={`M0,${n(96)}h${n(200)}`} className="pw-chart-title-rule" />
-      <text y={n(116)} fontSize={n(12)} className="pw-chart-italic">
-        {zh ? "为先锋维基测绘 · 第一版 · MMXXVI" : "Surveyed for Pioneer Wiki · First edition · MMXXVI"}
-      </text>
-      <g transform={`translate(0 ${n(146)})`}>
+      {!scaleOnly && (
+        <>
+          <text y={n(12)} fontSize={n(11)} className="pw-chart-caps">
+            {zh ? "A MAP OF THE FRIENDLY LANDS" : "A MAP OF THE"}
+          </text>
+          <text y={n(54)} fontSize={n(zh ? 38 : 40)} className="pw-chart-title-main">
+            {zh ? "友邻疆域图" : "Friendly Lands"}
+          </text>
+          <text y={n(78)} fontSize={n(13)} lang={zh ? "en" : "zh-CN"} className="pw-chart-italic">
+            {zh ? "with the realm of Pioneer Wiki and its neighbours" : "友邻疆域图 · 先锋维基及其近邻"}
+          </text>
+          <path d={`M0,${n(96)}h${n(200)}`} className="pw-chart-title-rule" />
+          <text y={n(116)} fontSize={n(12)} className="pw-chart-italic">
+            {zh ? "为先锋维基测绘 · 第一版 · MMXXVI" : "Surveyed for Pioneer Wiki · First edition · MMXXVI"}
+          </text>
+        </>
+      )}
+      <g transform={scaleOnly ? undefined : `translate(0 ${n(146)})`}>
         {Array.from({ length: 4 }, (_, i) => (
           <rect
             key={i}
@@ -275,7 +280,17 @@ function TitleBlock({ c, lang }: { c: Chart; lang: Lang }) {
   );
 }
 
-function Sheet({ c, lang, className }: { c: Chart; lang: Lang; className?: string }) {
+function Sheet({
+  c,
+  lang,
+  className,
+  explore = false,
+}: {
+  c: Chart;
+  lang: Lang;
+  className?: string;
+  explore?: boolean;
+}) {
   const zh = lang === "zh";
   const t = SHEETS[c.shape].type;
   const [W, H] = c.size;
@@ -317,85 +332,87 @@ function Sheet({ c, lang, className }: { c: Chart; lang: Lang; className?: strin
         </mask>
       </defs>
 
-      {/* The open sea fades into the page at the edges; the land and its type do not. */}
-      <g mask={`url(#${id}-fade)`} aria-hidden="true">
-        <path d={graticule} className="pw-chart-graticule" />
-        <path d={rhumbs} className="pw-chart-rhumb" />
-        <g className="pw-chart-soundings">
-          {c.soundings.map((s, i) => (
-            <text key={i} x={sx(s.at[0])} y={sx(s.at[1])} fontSize={t.sounding} textAnchor="middle">
-              {s.depth}
+      <g className={explore ? "oc-map-drawing" : undefined}>
+        {/* The open sea fades into the page at the edges; the land and its type do not. */}
+        <g mask={explore ? undefined : `url(#${id}-fade)`} aria-hidden="true">
+          <path d={graticule} className="pw-chart-graticule" />
+          <path d={rhumbs} className="pw-chart-rhumb" />
+          <g className="pw-chart-soundings">
+            {c.soundings.map((s, i) => (
+              <text key={i} x={sx(s.at[0])} y={sx(s.at[1])} fontSize={t.sounding} textAnchor="middle">
+                {s.depth}
+              </text>
+            ))}
+          </g>
+        </g>
+
+        <use href={`/links/realm.svg?v=${realmSvg().version}#pw-realm-base`} transform={c.transform} />
+        <g className="pw-chart-relief" aria-hidden="true">
+          {c.trees.map((p, i) => (
+            <use
+              key={i}
+              href="#pw-fir"
+              transform={`translate(${sx(p[0])} ${sx(p[1])})${glyph === 1 ? "" : ` scale(${glyph})`}`}
+            />
+          ))}
+          {c.hills.map((h, i) => (
+            <use
+              key={i}
+              href={`#pw-hill-${h.variant}`}
+              transform={`translate(${sx(h.at[0])} ${sx(h.at[1])}) scale(${Math.round(h.scale * 100) / 100})`}
+            />
+          ))}
+        </g>
+        <use href="#pw-realm-wash" transform={c.transform} />
+
+        {c.places.map((p) => (
+          <Place key={p.seat} place={p} c={c} lang={lang} explore={explore} />
+        ))}
+        <Capital at={c.capital.at} scale={WEIGHT[c.shape]} />
+        <Label label={c.capital.label} className="pw-chart-label-land" />
+        {c.incognita ? <Label label={c.incognita} className="pw-chart-label-land pw-chart-incognita" /> : null}
+
+        {c.sea ? (
+          <text x={sx(c.sea.at[0])} y={sx(c.sea.at[1])} textAnchor="middle" className="pw-chart-sea" aria-hidden="true">
+            <tspan fontSize={t.sea}>{c.sea.text}</tspan>
+            <tspan x={sx(c.sea.at[0])} dy={sx(t.sea * 1.15)} fontSize={sx(t.sea * 0.52)} className="pw-chart-sea-alt">
+              {c.sea.alt}
+            </tspan>
+          </text>
+        ) : null}
+        <Rose at={c.rose.at} radius={c.rose.radius} north={c.shape === "wide" ? 0 : 90} />
+        <TitleBlock c={c} lang={lang} scaleOnly={explore} />
+
+        <g className="pw-chart-margin" aria-hidden="true">
+          {c.grid.columns.map((l, i) => (
+            <text
+              key={l}
+              x={sx((c.grid.xs[i] + c.grid.xs[i + 1]) / 2)}
+              y={sx(edge)}
+              fontSize={t.grid}
+              textAnchor="middle"
+            >
+              {l}
+            </text>
+          ))}
+          {c.grid.rows.map((n, i) => (
+            <text
+              key={n}
+              x={sx(edge * 0.6)}
+              y={sx((c.grid.ys[i] + c.grid.ys[i + 1]) / 2 + t.grid * 0.35)}
+              fontSize={t.grid}
+            >
+              {n}
             </text>
           ))}
         </g>
-      </g>
-
-      <use href={`/links/realm.svg?v=${realmSvg().version}#pw-realm-base`} transform={c.transform} />
-      <g className="pw-chart-relief" aria-hidden="true">
-        {c.trees.map((p, i) => (
-          <use
-            key={i}
-            href="#pw-fir"
-            transform={`translate(${sx(p[0])} ${sx(p[1])})${glyph === 1 ? "" : ` scale(${glyph})`}`}
-          />
-        ))}
-        {c.hills.map((h, i) => (
-          <use
-            key={i}
-            href={`#pw-hill-${h.variant}`}
-            transform={`translate(${sx(h.at[0])} ${sx(h.at[1])}) scale(${Math.round(h.scale * 100) / 100})`}
-          />
-        ))}
-      </g>
-      <use href="#pw-realm-wash" transform={c.transform} />
-
-      {c.places.map((p) => (
-        <Place key={p.seat} place={p} c={c} lang={lang} />
-      ))}
-      <Capital at={c.capital.at} scale={WEIGHT[c.shape]} />
-      <Label label={c.capital.label} className="pw-chart-label-land" />
-      {c.incognita ? <Label label={c.incognita} className="pw-chart-label-land pw-chart-incognita" /> : null}
-
-      {c.sea ? (
-        <text x={sx(c.sea.at[0])} y={sx(c.sea.at[1])} textAnchor="middle" className="pw-chart-sea" aria-hidden="true">
-          <tspan fontSize={t.sea}>{c.sea.text}</tspan>
-          <tspan x={sx(c.sea.at[0])} dy={sx(t.sea * 1.15)} fontSize={sx(t.sea * 0.52)} className="pw-chart-sea-alt">
-            {c.sea.alt}
-          </tspan>
-        </text>
-      ) : null}
-      <Rose at={c.rose.at} radius={c.rose.radius} north={c.shape === "wide" ? 0 : 90} />
-      <TitleBlock c={c} lang={lang} />
-
-      <g className="pw-chart-margin" aria-hidden="true">
-        {c.grid.columns.map((l, i) => (
-          <text
-            key={l}
-            x={sx((c.grid.xs[i] + c.grid.xs[i + 1]) / 2)}
-            y={sx(edge)}
-            fontSize={t.grid}
-            textAnchor="middle"
-          >
-            {l}
-          </text>
-        ))}
-        {c.grid.rows.map((n, i) => (
-          <text
-            key={n}
-            x={sx(edge * 0.6)}
-            y={sx((c.grid.ys[i] + c.grid.ys[i + 1]) / 2 + t.grid * 0.35)}
-            fontSize={t.grid}
-          >
-            {n}
-          </text>
-        ))}
       </g>
     </svg>
   );
 }
 
 /** A territory on the sheet: its clickable land (clipped to the coast) and its name. */
-function Place({ place: p, c, lang }: { place: ChartPlace; c: Chart; lang: Lang }) {
+function Place({ place: p, c, lang, explore }: { place: ChartPlace; c: Chart; lang: Lang; explore: boolean }) {
   const zh = lang === "zh";
   const body = (
     <>
@@ -405,6 +422,20 @@ function Place({ place: p, c, lang }: { place: ChartPlace; c: Chart; lang: Lang 
       {p.label ? <Label label={p.label} className="pw-chart-label-land" /> : null}
     </>
   );
+  if (explore) {
+    const name =
+      p.link?.name[lang] ??
+      (p.kind === "home"
+        ? zh
+          ? "先锋维基本港"
+          : "Pioneer Wiki home port"
+        : (zh ? "未勘之地" : "Uncharted land") + " " + p.grid);
+    return (
+      <TerritoryButton seat={p.seat} kind={p.kind} name={name}>
+        {body}
+      </TerritoryButton>
+    );
+  }
   if (p.kind === "home")
     return (
       <g data-slot={p.seat} className="pw-chart-place" data-kind={p.kind}>
@@ -603,5 +634,41 @@ export function LinksChart({ links, lang }: { links: FriendLink[]; lang: Lang })
       </figure>
       <Index places={wide.places} lang={lang} />
     </ChartStage>
+  );
+}
+
+/** Share the engraved sheets with the directory, keeping the geometry on the server. */
+export function EntranceLinksChart({
+  links,
+  lang,
+  children,
+}: {
+  links: FriendLink[];
+  lang: Lang;
+  children: React.ReactNode;
+}) {
+  const wide = chart(links, "wide", lang);
+  const tall = chart(links, "tall", lang);
+  const location = (place: ChartPlace, sheet: Chart) => ({
+    x: place.pole[0] / sheet.size[0],
+    y: place.pole[1] / sheet.size[1],
+    grid: place.grid,
+  });
+  const territories = wide.places.map((place, i) => ({
+    seat: place.seat,
+    kind: place.kind,
+    link: place.link,
+    wide: location(place, wide),
+    tall: location(tall.places[i], tall),
+  }));
+  return (
+    <FriendshipExplorer territories={territories} register={children}>
+      <RealmDefs places={wide.places} />
+      {[wide, tall].map((sheet) => (
+        <div key={sheet.shape} className="oc-map-camera" data-sheet={sheet.shape}>
+          <Sheet c={sheet} lang={lang} explore />
+        </div>
+      ))}
+    </FriendshipExplorer>
   );
 }
