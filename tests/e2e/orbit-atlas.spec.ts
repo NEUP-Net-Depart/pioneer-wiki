@@ -304,9 +304,9 @@ test("the public home opens the selected museum topic and the full catalogue", a
   await page.locator(".oc-atlas-front h3 a").click();
   await expect(page).toHaveURL(/\/museum\?element=Ru#contents$/);
   await expect(page.locator("#contents")).toHaveAttribute("data-level", "element");
-  await expect(page.locator("#atlas-focus-title")).toContainText("前端工程");
+  await expect(page.locator("#atlas-specimen-topic")).toContainText("前端工程");
   await page.reload();
-  await expect(page.locator(".atlas-record-id")).toContainText("Ru");
+  await expect(page.locator("#atlas-specimen")).toHaveAttribute("data-element", "Ru");
   await page.goto("/");
   await page.getByRole("link", { name: "博物目录" }).click();
   await expect(page.locator("#contents")).toHaveAttribute("data-level", "overview");
@@ -390,4 +390,86 @@ test("inner navigation uses the home scroll gestures and a solid theme backgroun
   await nav.locator('button[aria-haspopup="menu"]').click();
   await page.getByRole("menuitem", { name: "回首页" }).click();
   await expect(page).toHaveURL((url) => url.pathname === "/");
+});
+
+test("the museum keeps the family and element camera while sharing the spectral card", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "完整周期表" }).click();
+  const atlas = page.locator("#contents");
+  const mesh = atlas.locator(".atlas-mesh");
+  const target = mesh.locator('[data-symbol="Tc"]');
+  await target.click();
+  await expect(atlas).toHaveAttribute("data-level", "family");
+  await expect(mesh).toHaveCSS("transform", /matrix\(1\.42/);
+  const tc = atlas.locator('[data-inspect="Tc"]');
+  const mn = atlas.locator('[data-inspect="Mn"]');
+  await tc.click();
+  await expect(atlas).toHaveAttribute("data-level", "family");
+  await expect(tc).toHaveAttribute("aria-pressed", "true");
+  const familyCamera = await mesh.evaluate((el) => getComputedStyle(el).transform);
+  await mn.focus();
+  await page.keyboard.press("Enter");
+  await expect(mn).toBeFocused();
+  await expect(mesh).not.toHaveCSS("transform", familyCamera);
+  await expect(mesh).toHaveCSS("transform", /matrix\(1\.42/);
+  const centeredMn = mesh.locator('[data-symbol="Mn"]');
+  await expect
+    .poll(() =>
+      centeredMn.evaluate((el) => {
+        const frame = el.closest(".atlas-viewport")!.getBoundingClientRect();
+        const tile = el.getBoundingClientRect();
+        return Math.abs(tile.top + tile.height / 2 - frame.top - frame.height / 2);
+      }),
+    )
+    .toBeLessThan(2);
+  await expect(tc).toHaveAttribute("aria-pressed", "false");
+  await target.click();
+  await expect(tc).toHaveAttribute("aria-pressed", "true");
+  await expect(mesh).toHaveCSS("transform", /matrix\(1\.42/);
+  await tc.focus();
+  await page.keyboard.press("Space");
+  await expect(mesh).toHaveCSS("transform", /matrix\(2\.85/);
+  const card = atlas.locator(".oc-atlas-front");
+  await expect(card).toHaveAttribute("data-radioactive", "true");
+  await expect(card.locator(".oc-type-tracks")).toBeVisible();
+  await expect(target).toHaveCSS("color", "rgb(255, 255, 255)");
+  await page.locator("header .pw-appearance").click();
+  await expect(target).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(card.locator(".oc-edge-tracks")).toHaveCSS("opacity", "1");
+  await page.locator("header").getByRole("button", { name: "English" }).click();
+  await expect(card).toHaveAttribute("data-element", "Tc");
+  await target.click();
+  await expect(atlas).toHaveAttribute("data-level", "family");
+  await expect(mesh).toHaveCSS("transform", /matrix\(1\.42/);
+  await expect(tc).toBeFocused();
+  await expect(card).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(atlas).toHaveAttribute("data-level", "overview");
+});
+
+test("a fresh family visit requires two taps on the same element", async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    reducedMotion: "reduce",
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto("/museum");
+    const atlas = page.locator("#contents");
+    await atlas.locator(".atlas-index-row").first().tap();
+    const row = atlas.locator("[data-inspect]").first();
+    await row.tap();
+    await expect(row).toHaveAttribute("aria-pressed", "true");
+    await expect(atlas.locator(".oc-atlas-front")).toHaveCount(0);
+    await row.tap();
+    await expect(atlas).toHaveAttribute("data-level", "element");
+    await atlas.locator(".atlas-symbol-back").tap();
+    await expect(atlas).toHaveAttribute("data-level", "family");
+    await expect(atlas.locator(".oc-atlas-front")).toHaveCount(0);
+    await row.tap();
+    await expect(atlas).toHaveAttribute("data-level", "family");
+  } finally {
+    await context.close();
+  }
 });
