@@ -1,96 +1,9 @@
 /*
  * The catalogue: family → genus → species.
  *
- * Three surfaces, all drawn from what a natural-history museum actually prints:
- *   - the systema table on a family page (a Linnaean brace opening onto genera),
- *   - the specimen label under every species (a museum label, ruled and inked),
- *   - the plate still being engraved (a copper plate with only its guide lines
- *     scored, waiting for the engraver), shown wherever an illustration is pending.
- * Colours come from the family's ink (`--phylum`, `--phylum-ink`, styles/phylum.css).
  */
 
 @layer components {
-  /* ── Plate in preparation (图版待刻) ────────────────────────────────────── */
-
-  /*
-   * A copper plate before the burin: a bevelled edge, the engraver's scored
-   * guide lines and a centre mark — nothing drawn yet. It holds the place of
-   * the illustration at its true proportion, so the page never reflows when
-   * the plate arrives.
-   */
-  .pw-plate-pending {
-    --plate-line: color-mix(in srgb, var(--phylum, var(--color-ink)) 34%, transparent);
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 100%;
-    color: var(--phylum-ink, var(--color-ink-3));
-    background:
-      /* Scored guide lines: thirds, a diagonal pair and a quiet horizon. */
-      linear-gradient(var(--plate-line), var(--plate-line)) 33.33% 0 / 1px 100% no-repeat,
-      linear-gradient(var(--plate-line), var(--plate-line)) 66.66% 0 / 1px 100% no-repeat,
-      linear-gradient(var(--plate-line), var(--plate-line)) 0 61.8% / 100% 1px no-repeat,
-      linear-gradient(
-        to top right,
-        transparent calc(50% - 0.5px),
-        color-mix(in srgb, var(--phylum, var(--color-ink)) 14%, transparent) 50%,
-        transparent calc(50% + 0.5px)
-      ),
-      linear-gradient(
-        to bottom right,
-        transparent calc(50% - 0.5px),
-        color-mix(in srgb, var(--phylum, var(--color-ink)) 14%, transparent) 50%,
-        transparent calc(50% + 0.5px)
-      ),
-      radial-gradient(ellipse at 50% 42%, rgb(255 255 255 / 0.32), transparent 70%);
-    /* Bevelled plate edge and the faint plate-mark pressed into the paper around it. */
-    box-shadow:
-      inset 0 0 0 1px color-mix(in srgb, var(--phylum, var(--color-ink)) 30%, transparent),
-      inset 0 0 0 5px color-mix(in srgb, var(--color-paper-sheet) 55%, transparent),
-      inset 0 0 0 6px color-mix(in srgb, var(--phylum, var(--color-ink)) 16%, transparent),
-      0 0 0 10px color-mix(in srgb, var(--color-paper-deep) 45%, transparent);
-    border-radius: 1px;
-  }
-  /* The centre mark the engraver works out from. */
-  .pw-plate-pending::before,
-  .pw-plate-pending::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    background: var(--plate-line);
-    translate: -50% -50%;
-  }
-  .pw-plate-pending::before {
-    width: 2.25rem;
-    height: 1px;
-  }
-  .pw-plate-pending::after {
-    width: 1px;
-    height: 2.25rem;
-  }
-  .pw-plate-pending > span {
-    position: relative;
-    z-index: 1;
-    padding: 0.2rem 0.6rem;
-    background: color-mix(in srgb, var(--color-paper) 88%, transparent);
-    font-family: var(--font-letterpress);
-    font-variant-caps: all-small-caps;
-    letter-spacing: 0.12em;
-    font-size: var(--text-small);
-    text-align: center;
-    line-height: 1.35;
-  }
-  .pw-plate-pending > span small {
-    display: block;
-    font-family: var(--font-mono);
-    font-variant-caps: normal;
-    font-size: 0.625rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-ink-3);
-  }
-
   /* ── Specimen label (物种铭牌) ──────────────────────────────────────────── */
 
   /*

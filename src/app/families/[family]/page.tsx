@@ -8,8 +8,7 @@ import { getCatalogue } from "@/lib/taxonomy/catalogue";
 import { RunningHead } from "@/components/book/RunningHead";
 import { PageTurn } from "@/components/book/PageTurn";
 import { Markdown } from "@/components/markdown/Markdown";
-import { cataloguePlate } from "@/lib/taxonomy/plates";
-import { Brace, CatalogueFigure } from "@/components/taxonomy/Taxonomy";
+import { Brace } from "@/components/taxonomy/Taxonomy";
 
 export async function generateMetadata({ params }: PageProps<"/families/[family]">): Promise<Metadata> {
   const { family: slug } = await params;
@@ -66,41 +65,30 @@ export default async function FamilyPage({ params }: PageProps<"/families/[famil
         }
       />
 
-      <header className="mt-(--space-block) grid gap-x-(--space-block) gap-y-8 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <p className="flex items-baseline gap-4">
-            <span
-              aria-hidden="true"
-              className="font-display text-[clamp(3.5rem,7vw,6rem)] leading-none text-phylum italic"
-            >
-              {numeral}
-            </span>
-            <span className="pw-smallcaps text-small text-phylum-ink">
-              {zh ? "大类" : "Family"} · <i className="normal-case">{family.scientificName}</i>
-            </span>
-          </p>
-          <h1 className="mt-4 font-display">
-            <span className="block text-[clamp(3rem,6.5vw,5.75rem)] leading-[0.95] font-[480] tracking-[-0.03em] text-balance">
-              {family.name[lang]}
-            </span>
-            <span lang={other === "zh" ? "zh-CN" : "en"} className="mt-3 block text-h4 font-normal text-ink-3">
-              {family.name[other]}
-            </span>
-          </h1>
-          {family.intro[lang] ? <p className="mt-6 max-w-[40ch] text-lead text-ink-2">{family.intro[lang]}</p> : null}
-          <p className="mt-6 font-mono text-meta tracking-[0.12em] text-ink-3 uppercase">
-            {genera.length} {zh ? "属" : "genera"} · {filedCount} {zh ? "件已入藏标本" : "specimens accessioned"}
-          </p>
-        </div>
-        <div className="lg:col-span-5 lg:pt-6">
-          <CatalogueFigure
-            plate={cataloguePlate("family", family.id)}
-            lang={lang}
-            subject={family.scientificName}
-            priority
-            caption
-          />
-        </div>
+      <header className="mt-(--space-block)">
+        <p className="flex items-baseline gap-4">
+          <span
+            aria-hidden="true"
+            className="font-display text-[clamp(3.5rem,7vw,6rem)] leading-none text-phylum italic"
+          >
+            {numeral}
+          </span>
+          <span className="pw-smallcaps text-small text-phylum-ink">
+            {zh ? "大类" : "Family"} · <i className="normal-case">{family.scientificName}</i>
+          </span>
+        </p>
+        <h1 className="mt-4 font-display">
+          <span className="block text-[clamp(3rem,6.5vw,5.75rem)] leading-[0.95] font-[480] tracking-[-0.03em] text-balance">
+            {family.name[lang]}
+          </span>
+          <span lang={other === "zh" ? "zh-CN" : "en"} className="mt-3 block text-h4 font-normal text-ink-3">
+            {family.name[other]}
+          </span>
+        </h1>
+        {family.intro[lang] ? <p className="mt-6 max-w-[40ch] text-lead text-ink-2">{family.intro[lang]}</p> : null}
+        <p className="mt-6 font-mono text-meta tracking-[0.12em] text-ink-3 uppercase">
+          {genera.length} {zh ? "属" : "genera"} · {filedCount} {zh ? "件已入藏标本" : "specimens accessioned"}
+        </p>
       </header>
 
       {/* ── Systema: the family's genera ─────────────────────────── */}

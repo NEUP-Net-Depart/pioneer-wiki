@@ -7,7 +7,6 @@ import type { Lang } from "@/lib/model/types";
 import { PARTS, partForPath, type StageTheme } from "@/lib/parts";
 import { cn } from "@/lib/utils";
 import { PlateLoupe } from "./PlateLoupe";
-import { HyphaeField } from "./HyphaeField";
 
 export interface StageFrame {
   name: string;
@@ -38,8 +37,7 @@ function preload(name: string): Promise<void> {
 
 /**
  * The entrance stage shared by the five parts (/, /links, /members, /forum,
- * /chronicles). One plate, one composition, five 19th-century manners: the
- * forest floor, the coast, the marble capriccio, the blueprint, the ledger.
+ * /chronicles). The museum entrance uses type alone.
  * Choosing a part swaps the plate straight to that part's manner (a short fade,
  * no in-between frames), starting on the click itself rather than when the route
  * arrives. The stage stays mounted across the five routes (it lives in their
@@ -49,13 +47,11 @@ export function EntranceStage({
   frames,
   lang,
   meta,
-  seed,
 }: {
   frames: Record<string, StageFrame>;
   lang: Lang;
   /** One typed line per part, e.g. "16 specimens · 10 phyla". */
   meta: Record<string, string>;
-  seed: { x: number; y: number };
 }) {
   const pathname = usePathname();
   const routed = partForPath(pathname) ?? PARTS[0];
@@ -112,24 +108,24 @@ export function EntranceStage({
     if (to === settled.current) return;
     settled.current = to;
     const id = ++run.current;
-    preload(to).then(() => {
+    (frames[to] ? preload(to) : Promise.resolve()).then(() => {
       if (run.current === id) show(to);
     });
-  }, [part.theme, show]);
+  }, [part.theme, frames, show]);
 
-  // Warm the other three plates once the page is idle, so a switch never waits on the network.
+  // Warm the illustrated entrances once the page is idle, so a switch never waits on the network.
   useEffect(() => {
     const id = window.setTimeout(() => Object.keys(frames).forEach((n) => preload(n)), 1200);
     return () => window.clearTimeout(id);
   }, [frames]);
 
-  const f = frames[shown] ?? frames[part.theme];
+  const f = frames[shown];
   const dark = f?.dark ?? false;
-  const biology = shown === "biology";
 
   return (
     <section
       aria-labelledby="stage-title"
+      data-text-only={!f || undefined}
       data-dark={dark || undefined}
       className="pw-stage relative -mt-8 ml-[calc(50%-50vw)] w-screen overflow-hidden sm:-mt-10"
       style={
@@ -141,8 +137,6 @@ export function EntranceStage({
         } as React.CSSProperties
       }
     >
-      {biology ? <HyphaeField seed={{ x: 0.5 + (seed.x - 0.5) * 0.8, y: 0.2 + seed.y * 0.62 }} delay={300} /> : null}
-
       <div className="relative mx-auto flex h-full max-w-(--content-max) flex-col px-4 sm:px-6">
         <div className="relative z-[2] flex items-start justify-between gap-6 pt-5 lg:pt-7">
           <h1 id="stage-title" className="pw-stage-title font-display tracking-[-0.04em]">
@@ -188,28 +182,32 @@ export function EntranceStage({
         </div>
 
         {/* The plate: in the flow on small screens, floating full-bleed behind the type on large ones. */}
-        <div className="pw-stage-plate">
-          <PlateLoupe src={src(shown)} className="relative size-full">
-            <div className="pw-stage-layers">
-              <div className="pw-hero-ink absolute inset-0">
-                {layers.map((name, i) => (
-                  // eslint-disable-next-line @next/next/no-img-element -- frame-by-frame plate, preloaded and swapped by hand
-                  <img
-                    key={i}
-                    src={src(name)}
-                    alt={i === front ? `${part.manner[lang]} — ${part.lede[lang]}` : ""}
-                    aria-hidden={i === front ? undefined : true}
-                    width={frames[name]?.width ?? 1600}
-                    height={frames[name]?.height ?? 1067}
-                    fetchPriority={i === 0 ? "high" : "auto"}
-                    draggable={false}
-                    data-front={i === front || undefined}
-                  />
-                ))}
+        {f ? (
+          <div className="pw-stage-plate">
+            <PlateLoupe src={src(shown)} className="relative size-full">
+              <div className="pw-stage-layers">
+                <div className="pw-hero-ink absolute inset-0">
+                  {layers.map((name, i) =>
+                    frames[name] ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- frame-by-frame plate, preloaded and swapped by hand
+                      <img
+                        key={i}
+                        src={src(name)}
+                        alt={i === front ? `${part.manner[lang]} — ${part.lede[lang]}` : ""}
+                        aria-hidden={i === front ? undefined : true}
+                        width={frames[name]?.width ?? 1600}
+                        height={frames[name]?.height ?? 1067}
+                        fetchPriority={i === 0 ? "high" : "auto"}
+                        draggable={false}
+                        data-front={i === front || undefined}
+                      />
+                    ) : null,
+                  )}
+                </div>
               </div>
-            </div>
-          </PlateLoupe>
-        </div>
+            </PlateLoupe>
+          </div>
+        ) : null}
 
         {/* The five parts. Every part has its own route; the stage turns between them. */}
         <nav

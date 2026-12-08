@@ -236,7 +236,8 @@ export function createReferenceRepository(): ReferenceRepository {
     },
     async listAssets() {
       const [c, account] = await Promise.all([client(), auth.getCurrentAccount()]);
-      let request = c.from("assets").select("*");
+      // Older seeds registered the bundled museum plates as approved assets.
+      let request = c.from("assets").select("*").not("src", "like", "/plates/web/%");
       request = account
         ? request.or(`review_status.eq.approved,owner_id.eq.${account.id}`)
         : request.eq("review_status", "approved");
@@ -247,7 +248,7 @@ export function createReferenceRepository(): ReferenceRepository {
       const row = (await result(
         await c.from("assets").select("*").eq("id", id).eq("review_status", "approved").maybeSingle(),
       )) as Row | null;
-      return row ? mapAsset(row) : null;
+      return row && !String(row.src).startsWith("/plates/web/") ? mapAsset(row) : null;
     },
     async listAssetsForReview(query = {}) {
       return pageOf(

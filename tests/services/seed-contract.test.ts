@@ -148,8 +148,9 @@ describe("seed ↔ migration contract", () => {
 
   it("captures every upsert the seed performs", () => {
     const tables = new Set(upserts.map((upsert) => upsert.table));
+    expect(tables.has("assets"), "the seed must not republish archived museum plates").toBe(false);
     expect(tables.size, "seed wrote fewer tables than expected").toBeGreaterThanOrEqual(15);
-    for (const table of ["authors", "sources", "tags", "assets", "entries", "entry_revisions", "members"]) {
+    for (const table of ["authors", "sources", "tags", "entries", "entry_revisions", "members"]) {
       expect([...tables], `seed never wrote ${table}`).toContain(table);
     }
     expect(

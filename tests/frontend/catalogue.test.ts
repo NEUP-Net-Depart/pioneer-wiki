@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -51,6 +51,28 @@ describe("old /domains/<phylum> links", () => {
     const res = await get("alchemy");
     expect(res.status).toBe(308);
     expect(new URL(res.headers.get("location") ?? "").hash).toBe("#contents");
+  });
+});
+
+describe("public museum illustrations", () => {
+  it("keeps archived illustrations out of the public tree and the entrance preload list", () => {
+    const root = join(process.cwd(), "public");
+    const frames = JSON.parse(readFileSync(join(root, "stage", "frames.json"), "utf8")) as { name: string }[];
+    expect(frames.map((frame) => frame.name)).not.toContain("biology");
+    for (const frame of frames) expect(existsSync(join(root, "stage", frame.name + ".webp"))).toBe(true);
+    for (const file of [
+      "stage/biology.webp",
+      "stage/src/biology.png",
+      "catalogue/plates.json",
+      "catalogue/species-b-tree.webp",
+      "plates/web/b-tree.webp",
+      "plates/b-tree.png",
+      "vignettes/fam-corvidae.png",
+      "vignettes/web/fam-corvidae.webp",
+      "vignettes/web/fern-crozier.webp",
+    ]) {
+      expect(existsSync(join(root, file)), file).toBe(false);
+    }
   });
 });
 
@@ -109,23 +131,23 @@ describe("the catalogue plate gate", () => {
   afterAll(() => rmSync(cwd, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
 
   it("accessions only plates whose style, species and composition are all approved", () => {
-    const plates = JSON.parse(readFileSync(join(cwd, "public", "catalogue", "plates.json"), "utf8"));
+    const plates = JSON.parse(readFileSync(join(pkg, "archived-catalogue", "plates.json"), "utf8"));
     expect(plates.map((p: { id: string }) => p.id)).toEqual(["family-ai"]);
     expect(plates[0]).toMatchObject({
       rank: "family",
       ownerId: "ai",
-      src: "/catalogue/family-ai.webp",
+      src: "family-ai.webp",
       license: "CC BY 4.0",
       alt: { zh: expect.stringContaining("Corvidae"), en: expect.stringContaining("Corvidae") },
     });
-    // Nothing about how the plate was made reaches the reader.
+    expect(existsSync(join(cwd, "public", "catalogue"))).toBe(false);
     expect(JSON.stringify(plates)).not.toMatch(/prompt|gpt|model/i);
   });
 
   it("refuses a plate whose edge is not bare paper, and prints the rest with transparent paper", async () => {
-    const plates = JSON.parse(readFileSync(join(cwd, "public", "catalogue", "plates.json"), "utf8"));
+    const plates = JSON.parse(readFileSync(join(pkg, "archived-catalogue", "plates.json"), "utf8"));
     expect(plates.map((p: { id: string }) => p.id)).not.toContain("genus-cloud-devops");
-    const { data, info } = await sharp(join(cwd, "public", "catalogue", "family-ai.webp"))
+    const { data, info } = await sharp(join(pkg, "archived-catalogue", "family-ai.webp"))
       .raw()
       .toBuffer({ resolveWithObject: true });
     expect(info.channels).toBe(4);
@@ -169,7 +191,7 @@ describe("the catalogue plate gate", () => {
       ],
       { cwd, stdio: "pipe" },
     );
-    const plates = JSON.parse(readFileSync(join(cwd, "public", "catalogue", "plates.json"), "utf8"));
+    const plates = JSON.parse(readFileSync(join(pkg, "archived-catalogue", "plates.json"), "utf8"));
     expect(plates.map((p: { id: string }) => p.id)).toEqual(["genus-databases"]);
     expect(plates[0].alt.en).toContain("Callosciurus erythraeus");
   });

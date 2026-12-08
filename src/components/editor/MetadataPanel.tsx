@@ -23,13 +23,6 @@ import { cn } from "@/lib/utils";
  * controls, and everything travels in the same draft contract as the body.
  */
 
-/** Plate state for the species, decided by curators (public/catalogue/plates.json). */
-export interface SpeciesPlateState {
-  species?: string;
-  /** The accessioned plate, when one has passed review. */
-  plate?: { src: string; width: number; height: number; alt: string } | null;
-}
-
 /** A sheet of the entry's card: a numbered heading on a rule, its content beneath. */
 function Sheet({
   number,
@@ -219,7 +212,6 @@ export function MetadataPanel({
   onNewTagsChange,
   onUpload,
   onInsert,
-  speciesPlate,
   familyId,
 }: {
   metadata: EntryMetadata;
@@ -240,7 +232,6 @@ export function MetadataPanel({
   ) => Promise<Asset | null>;
   /** Insert Markdown at the writing cursor. */
   onInsert: (markdown: string) => void;
-  speciesPlate: SpeciesPlateState;
   /** The family of the entry's genus, for its ink. */
   familyId?: string;
 }) {
@@ -358,8 +349,8 @@ export function MetadataPanel({
       </Sheet>
 
       {/* ── 3 · Plates ──────────────────────────────────────────── */}
-      <Sheet number="iii." title={zh ? "图版与插图" : "Plates & figures"}>
-        <PlatesSheet lang={lang} speciesPlate={speciesPlate} assets={assets} onUpload={onUpload} onInsert={onInsert} />
+      <Sheet number="iii." title={zh ? "正文插图" : "Article figures"}>
+        <PlatesSheet lang={lang} assets={assets} onUpload={onUpload} onInsert={onInsert} />
       </Sheet>
 
       {/* ── 4 · First-edition fields, folded away ───────────────── */}
@@ -589,20 +580,13 @@ function relationTone(kind: RelationKind) {
   }[kind];
 }
 
-/**
- * Plates: the species plate is the curators' (shown as accessioned, or as a
- * plate still being engraved); below, figures for the body — uploaded here,
- * reviewed with the revision, and placed in the text with one click.
- */
 function PlatesSheet({
   lang,
-  speciesPlate,
   assets,
   onUpload,
   onInsert,
 }: {
   lang: Lang;
-  speciesPlate: SpeciesPlateState;
   assets: Asset[];
   onUpload: (
     file: File,
@@ -618,152 +602,106 @@ function PlatesSheet({
   const [busy, setBusy] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const fileId = useId();
-  const plate = speciesPlate.plate;
   const ready = Boolean(file && altZh.trim() && altEn.trim() && credit.trim() && license.trim());
 
   return (
-    <div className="grid gap-x-8 gap-y-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-      {/* The species plate, as the curators keep it. */}
-      <div className="min-w-0">
-        <p className="pw-label">{zh ? "物种图版 · 由策展审定" : "Species plate · set by the curators"}</p>
-        <div className="mt-2 flex gap-4">
-          <div
-            className={cn(
-              "grid aspect-[4/3] w-32 shrink-0 place-items-center",
-              plate ? "pw-print" : "pw-plate-pending [&>span]:!bg-transparent [&>span]:!p-0 [&>span]:!text-[0.625rem]",
-            )}
-          >
-            {plate ? (
-              // eslint-disable-next-line @next/next/no-img-element -- a small preview of an accessioned plate
-              <img src={plate.src} alt={plate.alt} className="max-h-full max-w-full object-contain" />
-            ) : (
-              <span aria-hidden="true">{zh ? "待刻" : "pending"}</span>
-            )}
-          </div>
-          <div className="min-w-0 text-small">
-            {speciesPlate.species ? (
-              <p className="font-display text-lead text-phylum-ink italic">{speciesPlate.species}</p>
-            ) : (
-              <p className="text-ink-3 italic">
-                {zh ? "编目卡上尚未填物种。" : "No species on the catalogue card yet."}
-              </p>
-            )}
-            <p className="mt-1 text-ink-2">
-              {plate
-                ? zh
-                  ? "已入藏：读者在条目页看到这幅图版。"
-                  : "Accessioned: readers see this plate on the entry page."
-                : zh
-                  ? "图版仍在绘制或审校中；通过后会自动出现在条目页。"
-                  : "The plate is still being drawn or reviewed; it appears on the entry once it passes."}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Figures for the body. */}
-      <div className="min-w-0">
-        <p className="pw-label">{zh ? "正文插图 · 随版本审核" : "Figures in the text · reviewed with the revision"}</p>
-        <div className="mt-2 grid gap-x-5 gap-y-3 sm:grid-cols-2">
-          <label
-            htmlFor={fileId}
-            className="flex cursor-pointer items-center gap-3 rounded-xs border border-dashed border-rule-strong px-3 py-2.5 text-small text-ink-2 hover:border-ink hover:text-ink sm:col-span-2"
-          >
-            <span aria-hidden="true" className="font-display text-h4 leading-none text-ink-3">
-              ⊕
-            </span>
-            <span className="min-w-0 truncate">
-              {file
-                ? file.name
-                : zh
-                  ? "选择一幅图（JPEG、PNG、WebP、AVIF）"
-                  : "Choose an image (JPEG, PNG, WebP, AVIF)"}
-            </span>
-            <input
-              id={fileId}
-              type="file"
-              accept="image/jpeg,image/png,image/webp,image/avif"
-              onChange={(event) => setFile(event.target.files?.[0] ?? null)}
-              className="sr-only"
-            />
-          </label>
-          <label className="flex flex-col gap-1">
-            <span className="pw-label">{zh ? "图注 · 中文" : "Alt text · Chinese"}</span>
-            <input
-              value={altZh}
-              onChange={(e) => setAltZh(e.target.value)}
-              lang="zh-CN"
-              className="pw-field text-small"
-            />
-          </label>
-          <label className="flex flex-col gap-1">
-            <span className="pw-label">{zh ? "图注 · 英文" : "Alt text · English"}</span>
-            <input value={altEn} onChange={(e) => setAltEn(e.target.value)} lang="en" className="pw-field text-small" />
-          </label>
-          <label className="flex flex-col gap-1">
-            <span className="pw-label">{zh ? "署名" : "Credit"}</span>
-            <input value={credit} onChange={(e) => setCredit(e.target.value)} className="pw-field text-small" />
-          </label>
-          <label className="flex flex-col gap-1">
-            <span className="pw-label">{zh ? "许可" : "Licence"}</span>
-            <input value={license} onChange={(e) => setLicense(e.target.value)} className="pw-field text-small" />
-          </label>
-        </div>
-        <div className="mt-3 flex flex-wrap items-center gap-4">
-          <button
-            type="button"
-            disabled={!ready || busy}
-            onClick={async () => {
-              if (!file) return;
-              setBusy(true);
-              try {
-                const asset = await onUpload(file, { altZh, altEn, credit, license });
-                if (asset) {
-                  onInsert(`\n![${zh ? altZh : altEn}](asset:${asset.id})\n`);
-                  setFile(null);
-                  setAltZh("");
-                  setAltEn("");
-                }
-              } finally {
-                setBusy(false);
-              }
-            }}
-            className="pw-stamp-button text-small [--draft:var(--phylum-ink)] disabled:opacity-40"
-          >
-            {zh ? "上传并插入 · INSERT" : "Upload & insert · 插入"}
-          </button>
-          <span className="text-meta text-ink-3">
-            {ready
-              ? zh
-                ? "插入在正文光标处；新图标为待审，随版本一起审阅许可与署名。"
-                : "Placed at the writing cursor; new figures stay pending and are reviewed with the revision."
-              : zh
-                ? "图注（中英）、署名与许可都要填写。"
-                : "Both alt texts, a credit and a licence are required."}
+    <div className="min-w-0">
+      <p className="pw-label">{zh ? "随版本审核" : "Reviewed with the revision"}</p>
+      <div className="mt-2 grid gap-x-5 gap-y-3 sm:grid-cols-2">
+        <label
+          htmlFor={fileId}
+          className="flex cursor-pointer items-center gap-3 rounded-xs border border-dashed border-rule-strong px-3 py-2.5 text-small text-ink-2 hover:border-ink hover:text-ink sm:col-span-2"
+        >
+          <span aria-hidden="true" className="font-display text-h4 leading-none text-ink-3">
+            ⊕
           </span>
-        </div>
-        {assets.length ? (
-          <details className="mt-4">
-            <summary className="cursor-pointer text-small text-ink-2 hover:text-ink">
-              {zh ? `已有插图 · ${assets.length}` : `Figures on file · ${assets.length}`}
-            </summary>
-            <ul className="mt-2 grid max-h-64 gap-x-4 gap-y-1 overflow-y-auto sm:grid-cols-2">
-              {assets.map((a) => (
-                <li key={a.id} className="flex items-baseline gap-2 border-b border-rule py-1 text-small">
-                  <span className="min-w-0 flex-1 truncate text-ink-2">{a.alt[lang] || a.id}</span>
-                  <button
-                    type="button"
-                    onClick={() => onInsert(`\n![${a.alt[lang]}](asset:${a.id})\n`)}
-                    className="shrink-0 text-meta text-phylum-ink hover:underline"
-                  >
-                    {zh ? "插入" : "Insert"}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </details>
-        ) : null}
+          <span className="min-w-0 truncate">
+            {file ? file.name : zh ? "选择一幅图（JPEG、PNG、WebP、AVIF）" : "Choose an image (JPEG, PNG, WebP, AVIF)"}
+          </span>
+          <input
+            id={fileId}
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/avif"
+            onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+            className="sr-only"
+          />
+        </label>
+        <label className="flex flex-col gap-1">
+          <span className="pw-label">{zh ? "图注 · 中文" : "Alt text · Chinese"}</span>
+          <input
+            value={altZh}
+            onChange={(e) => setAltZh(e.target.value)}
+            lang="zh-CN"
+            className="pw-field text-small"
+          />
+        </label>
+        <label className="flex flex-col gap-1">
+          <span className="pw-label">{zh ? "图注 · 英文" : "Alt text · English"}</span>
+          <input value={altEn} onChange={(e) => setAltEn(e.target.value)} lang="en" className="pw-field text-small" />
+        </label>
+        <label className="flex flex-col gap-1">
+          <span className="pw-label">{zh ? "署名" : "Credit"}</span>
+          <input value={credit} onChange={(e) => setCredit(e.target.value)} className="pw-field text-small" />
+        </label>
+        <label className="flex flex-col gap-1">
+          <span className="pw-label">{zh ? "许可" : "Licence"}</span>
+          <input value={license} onChange={(e) => setLicense(e.target.value)} className="pw-field text-small" />
+        </label>
       </div>
+      <div className="mt-3 flex flex-wrap items-center gap-4">
+        <button
+          type="button"
+          disabled={!ready || busy}
+          onClick={async () => {
+            if (!file) return;
+            setBusy(true);
+            try {
+              const asset = await onUpload(file, { altZh, altEn, credit, license });
+              if (asset) {
+                onInsert(`\n![${zh ? altZh : altEn}](asset:${asset.id})\n`);
+                setFile(null);
+                setAltZh("");
+                setAltEn("");
+              }
+            } finally {
+              setBusy(false);
+            }
+          }}
+          className="pw-stamp-button text-small [--draft:var(--phylum-ink)] disabled:opacity-40"
+        >
+          {zh ? "上传并插入 · INSERT" : "Upload & insert · 插入"}
+        </button>
+        <span className="text-meta text-ink-3">
+          {ready
+            ? zh
+              ? "插入在正文光标处；新图标为待审，随版本一起审阅许可与署名。"
+              : "Placed at the writing cursor; new figures stay pending and are reviewed with the revision."
+            : zh
+              ? "图注（中英）、署名与许可都要填写。"
+              : "Both alt texts, a credit and a licence are required."}
+        </span>
+      </div>
+      {assets.length ? (
+        <details className="mt-4">
+          <summary className="cursor-pointer text-small text-ink-2 hover:text-ink">
+            {zh ? `已有插图 · ${assets.length}` : `Figures on file · ${assets.length}`}
+          </summary>
+          <ul className="mt-2 grid max-h-64 gap-x-4 gap-y-1 overflow-y-auto sm:grid-cols-2">
+            {assets.map((a) => (
+              <li key={a.id} className="flex items-baseline gap-2 border-b border-rule py-1 text-small">
+                <span className="min-w-0 flex-1 truncate text-ink-2">{a.alt[lang] || a.id}</span>
+                <button
+                  type="button"
+                  onClick={() => onInsert(`\n![${a.alt[lang]}](asset:${a.id})\n`)}
+                  className="shrink-0 text-meta text-phylum-ink hover:underline"
+                >
+                  {zh ? "插入" : "Insert"}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : null}
     </div>
   );
 }

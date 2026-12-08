@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Entrance stage frames: public/stage/src/*.png → public/stage/<name>.webp and
- * public/stage/frames.json. The five theme plates (biology, geography, art,
+ * public/stage/frames.json. The four illustrated entrances (geography, art,
  * blueprint, annals) share one composition.
  *
  * Frames are kept opaque (the blueprint ones are blue to the edges), but a

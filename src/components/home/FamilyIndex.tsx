@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import type { Lang, Localized } from "@/lib/model/types";
 import { cn } from "@/lib/utils";
@@ -17,16 +16,8 @@ export interface FamilyRow {
   /** Published specimens filed under the family's genera. */
   count: number;
   genera: Array<{ slug: string; name: Localized; scientificName: string; count: number }>;
-  /** A small engraving of one member of the family, printed straight onto the page. */
-  emblem: { src: string; width: number; height: number; alt: string } | null;
 }
 
-/**
- * The contents page. Seven families as a column of large type; the facing page
- * belongs to whichever family the reader points at: a small engraving of one of
- * its members soaks in, then the family numeral, its Latin name and the systema
- * of its genera, each linked.
- */
 export function FamilyIndex({ rows, lang }: { rows: FamilyRow[]; lang: Lang }) {
   const [at, setAt] = useState(0);
   const cur = rows[at];
@@ -39,21 +30,6 @@ export function FamilyIndex({ rows, lang }: { rows: FamilyRow[]; lang: Lang }) {
       <div data-phylum={cur.id} className="hidden lg:col-span-5 lg:block">
         <div className="sticky top-[calc(var(--shell-header)+2rem)] flex min-h-[34rem] flex-col">
           <div className="flex flex-1 flex-col justify-center">
-            {/* A small engraving, set like a vignette above the family's heading. */}
-            <span aria-hidden={!cur.emblem} className="mb-4 flex h-52 items-end justify-center pl-16">
-              {cur.emblem ? (
-                <span key={`e-${cur.id}`} className="pw-index-emblem pw-print flex size-52 items-end justify-center">
-                  <Image
-                    src={cur.emblem.src}
-                    width={cur.emblem.width}
-                    height={cur.emblem.height}
-                    alt={cur.emblem.alt}
-                    sizes="208px"
-                    className="max-h-full w-auto max-w-full object-contain"
-                  />
-                </span>
-              ) : null}
-            </span>
             <div key={`s-${cur.id}`} className="pw-settle">
               {/* The family numeral in outline, set as the head of its systema rather than behind it. */}
               <p className="flex items-end gap-5">

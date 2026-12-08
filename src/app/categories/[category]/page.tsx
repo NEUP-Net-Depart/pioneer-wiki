@@ -10,8 +10,6 @@ import { getCatalogue } from "@/lib/taxonomy/catalogue";
 import { RunningHead } from "@/components/book/RunningHead";
 import { PageTurn } from "@/components/book/PageTurn";
 import { Markdown } from "@/components/markdown/Markdown";
-import { cataloguePlate } from "@/lib/taxonomy/plates";
-import { CatalogueFigure, PendingPlate } from "@/components/taxonomy/Taxonomy";
 
 export async function generateMetadata({ params }: PageProps<"/categories/[category]">): Promise<Metadata> {
   const { category: slug } = await params;
@@ -72,39 +70,25 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[c
         }
       />
 
-      <header className="mt-(--space-block) grid gap-x-(--space-block) gap-y-8 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <p className="pw-smallcaps text-small text-phylum-ink">
-            {zh ? "门类" : "Genus"} {familyNumeral}.{n} ·{" "}
-            <i className="normal-case">
-              {family.scientificName} › {category.scientificName}
-            </i>
-          </p>
-          <h1 className="mt-4 font-display">
-            <span className="block text-[clamp(2.75rem,6vw,5.25rem)] leading-[0.95] font-[480] tracking-[-0.03em] text-balance">
-              {category.name[lang]}
+      <header className="mt-(--space-block)">
+        <p className="pw-smallcaps text-small text-phylum-ink">
+          {zh ? "门类" : "Genus"} {familyNumeral}.{n} ·{" "}
+          <i className="normal-case">
+            {family.scientificName} › {category.scientificName}
+          </i>
+        </p>
+        <h1 className="mt-4 font-display">
+          <span className="block text-[clamp(2.75rem,6vw,5.25rem)] leading-[0.95] font-[480] tracking-[-0.03em] text-balance">
+            {category.name[lang]}
+          </span>
+          <span className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-h4 font-normal">
+            <i className="text-phylum-ink">{category.scientificName}</i>
+            <span lang={other === "zh" ? "zh-CN" : "en"} className="text-ink-3">
+              {category.name[other]}
             </span>
-            <span className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-h4 font-normal">
-              <i className="text-phylum-ink">{category.scientificName}</i>
-              <span lang={other === "zh" ? "zh-CN" : "en"} className="text-ink-3">
-                {category.name[other]}
-              </span>
-            </span>
-          </h1>
-          {category.intro[lang] ? (
-            <p className="mt-6 max-w-[40ch] text-lead text-ink-2">{category.intro[lang]}</p>
-          ) : null}
-        </div>
-        <div className="lg:col-span-5 lg:pt-4">
-          <CatalogueFigure
-            plate={cataloguePlate("genus", category.id)}
-            lang={lang}
-            subject={category.scientificName}
-            ratio="4 / 3"
-            priority
-            caption
-          />
-        </div>
+          </span>
+        </h1>
+        {category.intro[lang] ? <p className="mt-6 max-w-[40ch] text-lead text-ink-2">{category.intro[lang]}</p> : null}
       </header>
 
       {/* ── The genus's own species ─────────────────────────────── */}
@@ -128,12 +112,7 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[c
             ))}
           </ol>
         ) : (
-          <AwaitingAccession
-            lang={lang}
-            representative={category.representativeSlug}
-            genus={category.scientificName}
-            slug={category.slug}
-          />
+          <AwaitingAccession lang={lang} representative={category.representativeSlug} slug={category.slug} />
         )}
       </section>
 
@@ -227,15 +206,7 @@ function SpeciesCard({ entry, index, lang }: { entry: EntrySummary; index: numbe
   return (
     <li data-reveal="rise" style={{ "--i": index % 3 } as React.CSSProperties}>
       <Link href={`/entries/${entry.slug}`} className="group flex flex-col no-underline">
-        <CatalogueFigure
-          plate={cataloguePlate("species", entry.slug)}
-          lang={lang}
-          subject={entry.species}
-          ratio="4 / 3"
-          sizes="(min-width: 1024px) 28vw, (min-width: 640px) 45vw, 92vw"
-          className="transition-transform duration-(--dur-base) ease-(--ease-grow) group-hover:-translate-y-0.5"
-        />
-        <span className="mt-5 flex items-baseline gap-3 font-mono text-meta text-ink-3">
+        <span className="flex items-baseline gap-3 font-mono text-meta text-ink-3">
           <span className="pw-stamp">{entry.id}</span>
           <span>
             {LEVELS[entry.level][lang]} · {CONTENT_ROLES[entry.contentRole][lang]}
@@ -258,40 +229,31 @@ function SpeciesCard({ entry, index, lang }: { entry: EntrySummary; index: numbe
  */
 function AwaitingAccession({
   lang,
-  genus,
   slug,
   representative,
 }: {
   lang: "zh" | "en";
-  genus: string;
   slug: string;
   representative?: string;
 }) {
   const zh = lang === "zh";
   return (
-    <div className="grid items-center gap-x-(--space-block) gap-y-8 lg:grid-cols-12">
-      <div className="lg:col-span-5">
-        <PendingPlate lang={lang} subject={genus} ratio="4 / 3" className="opacity-80" />
-      </div>
-      <div className="lg:col-span-6 lg:col-start-7">
-        <p className="pw-accession text-lead">{zh ? "待入藏" : "Awaiting accession"}</p>
-        <p className="mt-4 font-display text-h3 leading-snug text-ink">
-          {zh ? "这一属的第一件标本正在制备。" : "The first specimen of this genus is being prepared."}
-        </p>
-        <p className="mt-3 max-w-[44ch] text-small text-ink-2">
-          {zh
-            ? "代表条目的正文、物种核验与图版都在审校中，通过之后会在这里入藏。"
-            : "Its representative entry, species verification and plate are under review; it will be accessioned here once they pass."}
-          {representative ? (
-            <span className="mt-2 block font-mono text-meta tracking-[0.1em] text-ink-3">
-              {zh ? "预定条目" : "Reserved entry"} · {representative}
-            </span>
-          ) : null}
-        </p>
-        <Link href={`/editor/new?genus=${slug}`} className="pw-link mt-6 inline-block text-small text-phylum-ink">
-          {zh ? "为这一属撰写条目" : "Write an entry for this genus"} →
-        </Link>
-      </div>
+    <div>
+      <p className="pw-accession text-lead">{zh ? "待入藏" : "Awaiting accession"}</p>
+      <p className="mt-4 font-display text-h3 leading-snug text-ink">
+        {zh ? "这一属的第一件标本正在制备。" : "The first specimen of this genus is being prepared."}
+      </p>
+      <p className="mt-3 max-w-[44ch] text-small text-ink-2">
+        {zh ? "本属收录的条目将在这里列出。" : "Entries filed under this genus will appear here."}
+        {representative ? (
+          <span className="mt-2 block font-mono text-meta tracking-[0.1em] text-ink-3">
+            {zh ? "预定条目" : "Reserved entry"} · {representative}
+          </span>
+        ) : null}
+      </p>
+      <Link href={`/editor/new?genus=${slug}`} className="pw-link mt-6 inline-block text-small text-phylum-ink">
+        {zh ? "为这一属撰写条目" : "Write an entry for this genus"} →
+      </Link>
     </div>
   );
 }
