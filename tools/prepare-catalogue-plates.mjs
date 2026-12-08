@@ -11,13 +11,8 @@
  * style, species identity and composition all "approved". Each is cut to
  * transparency the same way tools/prepare-plates.mjs cuts specimen plates
  * (divide by its own paper ground, then colour-to-alpha), so it prints straight
- * onto the page with no rectangle, trimmed to the drawing with a narrow margin
- * of paper, and written to public/catalogue/<id>.webp.
- * public/catalogue/plates.json lists them with alt text, caption, credit and
- * licence; anything not listed shows as a plate in preparation on the site.
- *
- * Generation prompts and model names stay in the package: readers never see a
- * provenance label (rule frontendGenerationLabel: false).
+ * without a rectangle. The archive copy and its manifest stay together in
+ * the curation package under archived-catalogue/.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -27,7 +22,7 @@ const args = process.argv.slice(2);
 const at = args.indexOf("--manifest");
 const MANIFEST = at >= 0 ? args[at + 1] : "asset-manifest.json";
 const PKG = args.find((a, i) => !a.startsWith("--") && (at < 0 || i !== at + 1)) ?? "handoff/museum-upgrade";
-const OUT = "public/catalogue";
+const OUT = join(PKG, "archived-catalogue");
 const APPROVED = "approved";
 
 const manifest = JSON.parse(readFileSync(join(PKG, MANIFEST), "utf8").replace(/^﻿/, ""));
@@ -167,7 +162,7 @@ for (const asset of reviewed) {
     id: asset.id,
     rank: asset.rank,
     ownerId: asset.ownerId,
-    src: `/catalogue/${asset.id}.webp`,
+    src: `${asset.id}.webp`,
     width: box.width,
     height: box.height,
     ...words(asset),
@@ -183,5 +178,4 @@ for (const file of readdirSync(OUT).filter((f) => f.endsWith(".webp") && !keep.h
 
 plates.sort((a, b) => a.id.localeCompare(b.id));
 writeFileSync(join(OUT, "plates.json"), JSON.stringify(plates, null, 2) + "\n");
-for (const cache of [".next/cache/images", ".next/dev/cache/images"]) rmSync(cache, { recursive: true, force: true });
-console.log(`${plates.length} of ${manifest.assets.length} plates accessioned; the rest stay in preparation.`);
+console.log(`${plates.length} of ${manifest.assets.length} plates archived.`);

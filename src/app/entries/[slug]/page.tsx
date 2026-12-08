@@ -10,13 +10,11 @@ import { getServices } from "@/lib/services";
 import { formatDate } from "@/lib/format";
 import { extractToc } from "@/lib/markdown/toc";
 import { getCatalogue } from "@/lib/taxonomy/catalogue";
-import { cataloguePlate } from "@/lib/taxonomy/plates";
 import { RunningHead } from "@/components/book/RunningHead";
 import { PageTurn } from "@/components/book/PageTurn";
 import { Markdown } from "@/components/markdown/Markdown";
 import { Bookplate } from "@/components/members/Bookplate";
 import { SpecimenPanel, SPECIMEN_VIEWS, type SpecimenView } from "@/components/entry/SpecimenPanel";
-import { Vignette } from "@/components/book/Vignette";
 import { CopyButton } from "@/components/markdown/CopyButton";
 import { SpecimenLabel } from "@/components/taxonomy/Taxonomy";
 import { opensWithSummary } from "@/lib/markdown/bilingual";
@@ -237,18 +235,19 @@ export default async function EntryPage({ params, searchParams }: PageProps<"/en
             toc={extractToc(entry.body)}
             relations={relations}
             entries={byId}
-            plate={cataloguePlate("species", entry.slug)}
-          />
-          {family && category ? (
-            <SpecimenLabel
-              entry={entry}
-              family={family}
-              category={category}
-              snapshot={entry.species ? snapshots[entry.species] : undefined}
-              lang={lang}
-              className="mt-8"
-            />
-          ) : null}
+          >
+            {family && category ? (
+              <SpecimenLabel
+                entry={entry}
+                family={family}
+                category={category}
+                snapshot={entry.species ? snapshots[entry.species] : undefined}
+                lang={lang}
+              />
+            ) : (
+              <p className="text-lead text-ink-2">{pick(entry.summary, lang)}</p>
+            )}
+          </SpecimenPanel>
           {references_.length ? (
             <section aria-labelledby="cross-genus" className="mt-6">
               <h2 id="cross-genus" className="mb-2 pw-smallcaps text-small text-ink-3">
@@ -282,9 +281,6 @@ export default async function EntryPage({ params, searchParams }: PageProps<"/en
             {entry.body}
           </Markdown>
 
-          <div data-reading-extra aria-hidden="true" className="mt-(--space-block) flex justify-center">
-            <Vignette name="fern-crozier" className="w-16" sizes="64px" />
-          </div>
           <footer className="pw-ink-over mt-(--space-block) pt-6 text-small">
             <h2 className="mb-3 pw-smallcaps text-small text-ink-3">{t("entry.record")}</h2>
             <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[7rem_1fr]">

@@ -332,20 +332,6 @@ html[data-overture="play"] :is(.pw-hero-letters > span > span, .pw-hero-in, .pw-
   }
 }
 
-/* Contents: the facing family plate soaks in each time the reader points at a family. */
-.pw-index-emblem {
-  --ink-x: 50%;
-  --ink-y: 55%;
-  mask-image: radial-gradient(circle at var(--ink-x) var(--ink-y), #000 calc(var(--ink) - 18%), transparent var(--ink));
-  animation: pw-ink-in 900ms cubic-bezier(0.3, 0.1, 0.2, 1) both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .pw-index-emblem {
-    animation: none;
-    mask-image: none;
-  }
-}
-
 /* ── Entrance stage (EntranceStage) ──────────────────────────────────────── */
 
 @property --stage-l {
@@ -477,4 +463,12 @@ html[data-overture="play"] :is(.pw-hero-letters > span > span, .pw-hero-in, .pw-
   .pw-key-dot {
     animation: none;
   }
+}
+
+.pw-stage[data-text-only] {
+  height: auto;
+  min-height: 0;
+}
+.pw-stage[data-text-only] nav {
+  margin-top: var(--space-block);
 }

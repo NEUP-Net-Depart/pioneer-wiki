@@ -238,6 +238,11 @@ describe("mock wiki services", () => {
 
   it("records the whole draft contract in the revision and only publishes it as a whole", async () => {
     const services = createMockServices();
+    const image = await services.references.uploadEntryAsset(
+      { name: "metadata.webp", data: Buffer.from("x"), width: 4, height: 3 },
+      { altZh: "图", altEn: "Figure", credit: "Test", license: "CC BY 4.0" },
+    );
+    await services.references.reviewAsset(image.id, "approved");
     const rev = await services.entries.saveDraft({
       title: { zh: "带元数据的条目", en: "Metadata entry" },
       summary: { zh: "摘要", en: "Summary" },
@@ -254,7 +259,7 @@ describe("mock wiki services", () => {
         relationDrafts: [{ to: "PW-0001", kind: "contrast", strength: 2 }],
         pendingSources: ["A field guide https://example.org/guide"],
         pendingTags: ["流式 / Streaming"],
-        heroAssetId: "plate-os-kernel",
+        heroAssetId: image.id,
       },
     });
     const snapshot = (await services.entries.getRevision(rev.id))!;
@@ -263,7 +268,7 @@ describe("mock wiki services", () => {
       scale: "macro",
       role: "host",
       sourceIds: ["s-ostep18"],
-      heroAssetId: "plate-os-kernel",
+      heroAssetId: image.id,
     });
     expect(snapshot.metadata.pendingTags).toEqual(["流式 / Streaming"]);
     const submitted = await services.entries.transition({
@@ -278,7 +283,7 @@ describe("mock wiki services", () => {
       expectedRevision: submitted.number,
     });
     const entry = (await services.entries.getEntryById(rev.entryId))!;
-    expect(entry).toMatchObject({ scale: "macro", role: "host", heroAssetId: "plate-os-kernel" });
+    expect(entry).toMatchObject({ scale: "macro", role: "host", heroAssetId: image.id });
     const tags = await services.references.listTags();
     expect(tags.find((t) => t.label.en === "Streaming")?.label.zh).toBe("流式");
     expect(entry.tagIds).toEqual(["memory", tags.find((t) => t.label.en === "Streaming")!.id]);

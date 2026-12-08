@@ -4,14 +4,14 @@ The source code of Pioneer Wiki · 先锋维基 is licensed under the Apache Lic
 
 The AI-generated illustrations are licensed separately under the
 **Creative Commons Attribution 4.0 International** licence (CC BY 4.0,
-https://creativecommons.org/licenses/by/4.0/). This covers every image in:
+https://creativecommons.org/licenses/by/4.0/). The following inventory includes previously published illustrations.
 
 - `public/plates/` — specimen plates and the frontispiece
 - `public/vignettes/` — vignettes, phylum emblems, theme sets, bookplate emblems and frames
-- `public/stage/` — the five entrance plates
+- `public/stage/` — the entrance plates, including the archived forest scene
 - `public/overture/` — the opening-titles montage
 - `public/bookplate/` — marbled endpapers
-- `public/catalogue/` — the family, genus and species plates of the catalogue, once reviewed
+- `public/catalogue/` — the archived family, genus and species plates
 
 They were generated with OpenAI-compatible image models (`gpt-image-2` for the
 first four entrance plates and the specimen plates, `gpt-image-2.5-sunburst` for
@@ -31,3 +31,9 @@ public domain (https://www.naturalearthdata.com); see
 Not included in this repository: images uploaded by members at run time
 (stored in `.data/uploads`, never committed) and private, non-AI reference
 material.
+
+The pre-withdrawal inventory and original files are preserved in Git commit
+077604de5d24d4cc227f16926a0707cae7230977. It includes the forest entrance
+(source and WebP), the catalogue, the earlier specimen plates, the seven family
+vignettes and the fern ornament from the entry page. The attribution and licence
+above accompany those archived files.

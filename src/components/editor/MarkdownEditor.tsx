@@ -20,7 +20,7 @@ import type { WorkingDraft, WorkingDraftResult } from "@/lib/services/contracts"
 import { useI18n } from "@/lib/i18n/client";
 import { cn } from "@/lib/utils";
 import { Markdown } from "@/components/markdown/Markdown";
-import { MetadataPanel, type SpeciesPlateState } from "@/components/editor/MetadataPanel";
+import { MetadataPanel } from "@/components/editor/MetadataPanel";
 import { FilingCard } from "@/components/editor/FilingCard";
 import { StatusBadge } from "@/components/archive/StatusBadge";
 import { KeyboardHint } from "@/components/archive/KeyboardHint";
@@ -36,8 +36,6 @@ export interface EditorOptions {
   /** The catalogue to file the entry in (active taxa only). */
   families: Family[];
   categories: Category[];
-  /** Accessioned species plates by entry slug (public/catalogue/plates.json). */
-  speciesPlates?: Record<string, { src: string; width: number; height: number; alt: Localized }>;
 }
 export interface EditorInitial {
   title: Localized;
@@ -64,7 +62,7 @@ interface MarkdownEditorProps {
   accountId: string;
   admin?: boolean;
   entryId?: string;
-  /** The entry's slug, for its species plate; absent for a new entry. */
+  /** The entry's slug, once its first revision exists. */
   slug?: string;
   baseRevision?: number;
   workflow?: EditorWorkflow;
@@ -180,7 +178,6 @@ export function MarkdownEditor({
     assets: [],
     families: [],
     categories: [],
-    speciesPlates: {},
   },
 }: MarkdownEditorProps) {
   const { t, lang } = useI18n();
@@ -601,13 +598,6 @@ export function MarkdownEditor({
       setBusy(null);
     }
   };
-  const speciesPlate: SpeciesPlateState = {
-    species: metadata.species,
-    plate: (() => {
-      const p = slug ? options.speciesPlates?.[slug] : undefined;
-      return p ? { src: p.src, width: p.width, height: p.height, alt: p.alt[lang] } : null;
-    })(),
-  };
   /** Figures the body may reference as asset:<id>, for the proof beside the notebook. */
   const figureMap = Object.fromEntries([...options.assets, ...uploadedAssets].map((a) => [a.id, a]));
   const words = body
@@ -979,7 +969,6 @@ export function MarkdownEditor({
             onNewTagsChange={setNewTags}
             onUpload={uploadAsset}
             onInsert={insertAtCursor}
-            speciesPlate={speciesPlate}
             familyId={options.categories.find((c) => c.id === metadata.categoryId)?.familyId}
           />
         </section>

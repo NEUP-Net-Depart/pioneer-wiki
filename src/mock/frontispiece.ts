@@ -22,13 +22,9 @@ export interface PlateAnnotation {
 }
 
 export const frontispiece: {
-  assetId: string;
-  fallbackAssetId: string;
   seed: { x: number; y: number };
   annotations: PlateAnnotation[];
 } = {
-  assetId: "plate-frontispiece",
-  fallbackAssetId: "plate-gossip-protocol",
   /** Where the hyphae sprout when the spread opens (the white mycelium in the soil). */
   seed: { x: 0.42, y: 0.72 },
   annotations: [

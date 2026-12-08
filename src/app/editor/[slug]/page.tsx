@@ -7,15 +7,8 @@ import { getServices } from "@/lib/services";
 import { RunningHead } from "@/components/book/RunningHead";
 import { MarkdownEditor } from "@/components/editor/MarkdownEditor";
 import { AccessGate, gateReason } from "@/components/states/AccessGate";
-import { cataloguePlate } from "@/lib/taxonomy/plates";
 
 export const metadata: Metadata = { title: "Edit 编辑条目", robots: { index: false } };
-
-/** The entry's accessioned species plate, if any, for the editor's plate sheet. */
-function speciesPlateOf(slug: string) {
-  const plate = cataloguePlate("species", slug);
-  return plate ? { [slug]: { src: plate.src, width: plate.width, height: plate.height, alt: plate.alt } } : {};
-}
 
 /**
  * Opens the entry's latest revision — which may be unpublished — for its
@@ -99,7 +92,6 @@ export default async function EditEntryPage({ params, searchParams }: PageProps<
           assets,
           families,
           categories,
-          speciesPlates: speciesPlateOf(entry.slug),
         }}
         baseRevision={latest.number}
       />

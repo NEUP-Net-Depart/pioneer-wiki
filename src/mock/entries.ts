@@ -51,7 +51,6 @@ const written: Array<Omit<EntryFixture, keyof EntryTaxonomy>> = [
   {
     id: "PW-0001",
     slug: "gossip-protocol",
-    heroAssetId: "plate-gossip-protocol",
     title: { zh: "流言协议", en: "Gossip protocol" },
     analogue: {
       name: { zh: "菌丝网络", en: "Mycelial network" },
@@ -93,7 +92,6 @@ const written: Array<Omit<EntryFixture, keyof EntryTaxonomy>> = [
   {
     id: "PW-0002",
     slug: "raft-consensus",
-    heroAssetId: "plate-raft-consensus",
     analogue: {
       name: { zh: "绿头鸭与小鸭", en: "Mallard and ducklings" },
       note: {
@@ -126,7 +124,6 @@ const written: Array<Omit<EntryFixture, keyof EntryTaxonomy>> = [
   {
     id: "PW-0003",
     slug: "paxos",
-    heroAssetId: "plate-paxos",
     analogue: {
       name: { zh: "反嘴鹬群", en: "A flock of avocets" },
       note: {
@@ -156,7 +153,6 @@ const written: Array<Omit<EntryFixture, keyof EntryTaxonomy>> = [
   {
     id: "PW-0004",
     slug: "garbage-collection",
-    heroAssetId: "plate-garbage-collection",
     title: { zh: "垃圾回收", en: "Garbage collection" },
     analogue: {
       name: { zh: "腐生真菌", en: "Saprotrophic fungi" },
@@ -191,7 +187,6 @@ const written: Array<Omit<EntryFixture, keyof EntryTaxonomy>> = [
   {
     id: "PW-0005",
     slug: "compiler",
-    heroAssetId: "plate-compiler",
     analogue: {
       name: { zh: "树蛙的变态", en: "A tree frog's metamorphosis" },
       note: {
@@ -224,7 +219,6 @@ const written: Array<Omit<EntryFixture, keyof EntryTaxonomy>> = [
   {
     id: "PW-0006",
     slug: "parser",
-    heroAssetId: "plate-parser",
     analogue: {
       name: { zh: "核糖体读取信使 RNA", en: "A ribosome reading messenger RNA" },
       note: {
@@ -257,7 +251,6 @@ const written: Array<Omit<EntryFixture, keyof EntryTaxonomy>> = [
   {
     id: "PW-0007",
     slug: "os-kernel",
-    heroAssetId: "plate-os-kernel",
     title: { zh: "操作系统内核", en: "Operating-system kernel" },
     analogue: {
       name: { zh: "珊瑚礁", en: "Coral reef" },
@@ -287,7 +280,6 @@ const written: Array<Omit<EntryFixture, keyof EntryTaxonomy>> = [
   {
     id: "PW-0008",
     slug: "memory-hierarchy",
-    heroAssetId: "plate-memory-hierarchy",
     analogue: {
       name: { zh: "分层标本柜", en: "A tiered specimen cabinet" },
       note: {
@@ -318,7 +310,6 @@ const written: Array<Omit<EntryFixture, keyof EntryTaxonomy>> = [
   {
     id: "PW-0009",
     slug: "cache-line",
-    heroAssetId: "plate-cache-line",
     analogue: {
       name: { zh: "蜂巢", en: "Honeycomb" },
       note: {
@@ -348,7 +339,6 @@ const written: Array<Omit<EntryFixture, keyof EntryTaxonomy>> = [
   {
     id: "PW-0010",
     slug: "bloom-filter",
-    heroAssetId: "plate-bloom-filter",
     analogue: {
       name: { zh: "柱头辨认花粉", en: "A stigma recognising pollen" },
       note: {
@@ -378,7 +368,6 @@ const written: Array<Omit<EntryFixture, keyof EntryTaxonomy>> = [
   {
     id: "PW-0011",
     slug: "perceptron",
-    heroAssetId: "plate-perceptron",
     title: { zh: "感知机", en: "Perceptron" },
     analogue: {
       name: { zh: "神经元", en: "Neuron" },
@@ -413,7 +402,6 @@ const written: Array<Omit<EntryFixture, keyof EntryTaxonomy>> = [
   {
     id: "PW-0012",
     slug: "backpropagation",
-    heroAssetId: "plate-backpropagation",
     analogue: {
       name: { zh: "叶脉", en: "Leaf venation" },
       note: {
@@ -446,7 +434,6 @@ const written: Array<Omit<EntryFixture, keyof EntryTaxonomy>> = [
   {
     id: "PW-0013",
     slug: "l-system",
-    heroAssetId: "plate-l-system",
     title: { zh: "L 系统", en: "L-system" },
     analogue: {
       name: { zh: "植物形态发生", en: "Plant morphogenesis" },
@@ -476,7 +463,6 @@ const written: Array<Omit<EntryFixture, keyof EntryTaxonomy>> = [
   {
     id: "PW-0014",
     slug: "ant-colony-optimization",
-    heroAssetId: "plate-ant-colony-optimization",
     title: { zh: "蚁群优化", en: "Ant colony optimization" },
     analogue: {
       name: { zh: "兔子踩出的小径", en: "Rabbit runs through a meadow" },
@@ -506,7 +492,6 @@ const written: Array<Omit<EntryFixture, keyof EntryTaxonomy>> = [
   {
     id: "PW-0015",
     slug: "b-tree",
-    heroAssetId: "plate-b-tree",
     analogue: {
       name: { zh: "图书馆卡片目录", en: "A library card catalogue" },
       note: {
@@ -536,7 +521,6 @@ const written: Array<Omit<EntryFixture, keyof EntryTaxonomy>> = [
   {
     id: "PW-0016",
     slug: "tcp-congestion-control",
-    heroAssetId: "plate-tcp-congestion-control",
     analogue: {
       name: { zh: "追浪的三趾滨鹬", en: "Sanderlings chasing the waves" },
       note: {

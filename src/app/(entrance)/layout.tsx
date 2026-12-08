@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { getT } from "@/lib/i18n/server";
 import { getServices } from "@/lib/services";
-import { frontispiece } from "@/mock/frontispiece";
 import { EntranceStage, type StageFrame } from "@/components/home/EntranceStage";
 import { PartTransition } from "@/components/motion/PartTransition";
 
@@ -46,7 +45,7 @@ export default async function EntranceLayout({ children }: LayoutProps<"/">) {
 
   return (
     <div className="flex flex-col">
-      <EntranceStage frames={stageFrames()} lang={lang} meta={meta} seed={frontispiece.seed} />
+      <EntranceStage frames={stageFrames()} lang={lang} meta={meta} />
       <PartTransition>{children}</PartTransition>
     </div>
   );

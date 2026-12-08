@@ -1,6 +1,4 @@
 import { createClient } from "@supabase/supabase-js";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 
 const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -19,7 +17,6 @@ const [{ entries, relations }, { authors, sources, tags }, community, { chronicl
   ]);
 const { bodyAt } = await importFrom("../src/lib/services/mock/body.ts");
 const { museumSnapshots } = await importFrom("../src/mock/museum.ts");
-const sizes = JSON.parse(await readFile(join(process.cwd(), "public", "plates", "web", "sizes.json"), "utf8"));
 
 const includeSamples = process.argv.includes("--include-samples");
 if (includeSamples && !["localhost", "127.0.0.1", "[::1]"].includes(new URL(url).hostname)) {
@@ -32,19 +29,6 @@ async function upsert(table, rows, onConflict = "id") {
   const { error } = await supabase.from(table).upsert(rows, { onConflict, ignoreDuplicates: true });
   if (error) throw new Error(`${table}: ${error.message}`);
 }
-
-const assetSlugs = new Set(entries.map((entry) => entry.slug));
-assetSlugs.add("frontispiece");
-const assets = [...assetSlugs].map((slug) => ({
-  id: `plate-${slug}`,
-  src: `/plates/web/${slug}.webp`,
-  width: sizes[slug]?.width ?? 1536,
-  height: sizes[slug]?.height ?? 1024,
-  alt_zh: `${slug} 的先锋维基标本图`,
-  alt_en: `Pioneer Wiki specimen plate for ${slug}`,
-  credit: "Pioneer Wiki specimen plate · generated with gpt-image-2",
-  license: "CC BY 4.0",
-}));
 
 await upsert(
   "authors",
@@ -77,7 +61,6 @@ await upsert(
   "tags",
   tags.map((tag) => ({ id: tag.id, label_zh: tag.label.zh, label_en: tag.label.en })),
 );
-await upsert("assets", assets);
 
 const taxonRow = (taxon) => ({
   id: taxon.id,

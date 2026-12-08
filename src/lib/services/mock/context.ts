@@ -1,6 +1,5 @@
 import type { Account, AssetRecord, AuditEvent, Author, Source, Tag } from "@/lib/model/types";
 import { authors, sources, tags } from "@/mock/people";
-import { assets } from "@/mock/assets";
 import { ServiceError } from "@/lib/services/contracts";
 
 /*
@@ -34,12 +33,7 @@ export function createMockContext(account: () => Account | null): MockContext {
     authors: structuredClone(authors),
     sources: structuredClone(sources),
     tags: structuredClone(tags),
-    assets: assets.map((asset) => ({
-      ...structuredClone(asset),
-      reviewStatus: "approved",
-      createdAt: "2026-10-01T00:00:00+08:00",
-      usedBy: [],
-    })),
+    assets: [],
     auditLog,
     audit(action, objectType, objectId, before = null, after = null) {
       const actor = account();
