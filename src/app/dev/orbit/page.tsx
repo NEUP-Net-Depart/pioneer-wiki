@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Bookplate } from "@/components/members/Bookplate";
-import { families } from "@/lib/periodic/catalogue";
+import { OrbitAtlas } from "@/components/orbit/OrbitAtlas";
+import "./atlas.css";
 import { getLang } from "@/lib/i18n/server";
 import { getServices } from "@/lib/services";
 import { formatDate } from "@/lib/format";
@@ -38,8 +39,6 @@ export default async function OrbitDemoPage() {
   const friend = friends[0],
     member = authors[0];
   const map = chart(links, "wide", lang);
-  const group = families.find((f) => f.elements.some((item) => item.symbol === "Ru"))!;
-  const element = group.elements.find((item) => item.symbol === "Ru")!;
   const forumURL = thread ? "/forum/" + thread.thread.id : "/forum";
   return (
     <>
@@ -60,45 +59,7 @@ export default async function OrbitDemoPage() {
               </>
             )}
           </h2>
-          <Link
-            className="oc-scene oc-atlas"
-            href="/#contents"
-            aria-label={zh ? "打开博物知识元素表" : "Open the museum periodic atlas"}
-          >
-            <div aria-hidden="true" className="oc-atlas-back">
-              <div className="oc-ui-head">
-                <span>{zh ? "博物" : "Museum"}</span>
-                <span>{zh ? "知识元素表" : "Periodic Atlas"}</span>
-              </div>
-              <div className="oc-mesh">
-                {families.flatMap((f) =>
-                  f.elements.map((el) => (
-                    <span
-                      key={el.number}
-                      data-selected={el.symbol === element.symbol || undefined}
-                      style={{ gridColumn: el.column, gridRow: el.row }}
-                    >
-                      <small>{el.number}</small>
-                      {el.symbol}
-                    </span>
-                  )),
-                )}
-              </div>
-            </div>
-            <div aria-hidden="true" className="oc-atlas-front">
-              <div className="oc-ui-head">
-                <span>{group.field[lang]}</span>
-                <ArrowUpRight size={16} />
-              </div>
-              <div className="oc-element">
-                <small>{element.number}</small>
-                <b>{element.symbol}</b>
-                <span>{element.name[lang]}</span>
-              </div>
-              <strong>{element.topic[lang]}</strong>
-              <p>{element.section[lang]}</p>
-            </div>
-          </Link>
+          <OrbitAtlas />
           <aside className="oc-note">
             <p>
               {entry ? (

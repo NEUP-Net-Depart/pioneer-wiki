@@ -139,8 +139,6 @@
   color: var(--orbit-ink);
   font-weight: 560;
 }
-.oc-atlas-back,
-.oc-atlas-front,
 .oc-map-frame,
 .oc-forum-frame {
   position: absolute;
@@ -148,71 +146,6 @@
   background: var(--case-panel);
   border-radius: clamp(5px, 0.6vw, 11px);
   overflow: hidden;
-}
-.oc-atlas-back {
-  width: 83%;
-  top: 16%;
-  left: 0;
-  opacity: 0.86;
-}
-.oc-mesh {
-  display: grid;
-  grid-template-columns: repeat(18, minmax(0, 1fr));
-  gap: 3px;
-  padding: 4% 3%;
-  font-family: var(--font-mono);
-  color: var(--orbit-muted);
-}
-.oc-mesh span {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  border: 1px solid var(--case-line);
-  min-width: 0;
-  padding: 3px 2px 3px 4px;
-  font-size: clamp(8px, 0.9vw, 16px);
-  line-height: 1.08;
-}
-.oc-mesh small {
-  font: 400 0.54em var(--font-mono);
-}
-.oc-mesh [data-selected] {
-  border-color: var(--orbit-accent);
-  color: var(--orbit-accent);
-}
-.oc-atlas-front {
-  width: 48%;
-  top: 2%;
-  right: 3%;
-  padding-bottom: 5%;
-  box-shadow: 0 20px 68px color-mix(in srgb, var(--orbit-ink) 12%, transparent);
-}
-.oc-element {
-  display: grid;
-  justify-items: start;
-  padding: 7% 8% 3%;
-}
-.oc-element small {
-  font: 500 clamp(0.74rem, 1vw, 1.2rem) var(--font-mono);
-  color: var(--orbit-muted);
-}
-.oc-element b {
-  font: 470 clamp(3.4rem, 7.3vw, 10rem)/1 var(--font-display);
-  letter-spacing: -0.07em;
-}
-.oc-element > span,
-.oc-atlas-front > p {
-  color: var(--orbit-muted);
-  font: 450 clamp(0.7rem, 1.03vw, 1.3rem)/1.45 var(--feature-face);
-}
-.oc-atlas-front > strong {
-  display: block;
-  font: 560 clamp(0.98rem, 1.7vw, 2.3rem)/1.24 var(--feature-face);
-  padding: 4% 8% 1.5%;
-  letter-spacing: -0.035em;
-}
-.oc-atlas-front > p {
-  padding-inline: 8%;
 }
 .oc-map-frame,
 .oc-forum-frame {
@@ -442,15 +375,11 @@
   gap: 0.25rem;
 }
 @media (hover: hover) and (pointer: fine) {
-  .oc-atlas-front,
   .oc-map-frame,
   .oc-forum-frame,
   .oc-bookplates > .pw-plate,
   .oc-paperstack span {
     transition: transform var(--dur-base) var(--ease-grow);
-  }
-  .oc-scene:hover .oc-atlas-front {
-    transform: translateY(-4px);
   }
   .oc-scene:hover :is(.oc-map-frame, .oc-forum-frame) {
     transform: translateY(-3px);
@@ -536,17 +465,6 @@
   }
   .oc-ui-head {
     padding: 8px 10px;
-  }
-  .oc-mesh {
-    gap: 1px;
-  }
-  .oc-mesh span {
-    padding: 1px;
-    font-size: 6px;
-  }
-  .oc-atlas-front {
-    width: 50%;
-    right: 2%;
   }
   .oc-thread-index {
     gap: 0.55rem;

@@ -1,15 +1,9 @@
 import Image from "next/image";
-import {
-  Fragment,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type KeyboardEvent,
-  type PointerEvent,
-} from "react";
+import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import type { Lang } from "@/lib/model/types";
 import { families, type AtlasFamily, type AtlasElement } from "@/lib/periodic/catalogue";
+
+import { moveElementFocus } from "./moveElementFocus";
 
 export interface Target {
   family: AtlasFamily;
@@ -115,28 +109,6 @@ export function PeriodicPlate({ lang, selection, onChoose }: Props) {
 
   function previewTile(family: AtlasFamily, element: AtlasElement) {
     if (!selection) setPreview({ family, anchor: element });
-  }
-
-  function step(event: KeyboardEvent<HTMLButtonElement>, element: AtlasElement) {
-    const direction = {
-      ArrowLeft: [-1, 0],
-      ArrowRight: [1, 0],
-      ArrowUp: [0, -1],
-      ArrowDown: [0, 1],
-    }[event.key];
-    if (!direction) return;
-    event.preventDefault();
-    let column = element.column;
-    let row = element.row;
-    while (column >= 1 && column <= 18 && row >= 1 && row <= 9) {
-      column += direction[0];
-      row += direction[1];
-      const next = mesh.current?.querySelector<HTMLButtonElement>(`[data-slot="${column}-${row}"]`);
-      if (next) {
-        next.focus();
-        return;
-      }
-    }
   }
 
   return (
@@ -257,7 +229,7 @@ export function PeriodicPlate({ lang, selection, onChoose }: Props) {
                   data-target={mark?.number === element.number || undefined}
                   tabIndex={!selection && tabStop === element.symbol ? 0 : -1}
                   aria-label={`${element.number} · ${element.symbol} ${element.name[lang]} · ${element.topic[lang]}`}
-                  onKeyDown={(event) => step(event, element)}
+                  onKeyDown={(event) => moveElementFocus(event, element)}
                   onFocus={() => {
                     setTabStop(element.symbol);
                     previewTile(family, element);
