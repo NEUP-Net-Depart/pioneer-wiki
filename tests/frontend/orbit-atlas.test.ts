@@ -1,3 +1,4 @@
+import { museumIntroduction, topicIntroductions } from "@/lib/periodic/introductions";
 import { describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -41,4 +42,14 @@ describe("orbital entrance element spectra", () => {
     for (const z of [43, 61, 83, 92, 118]) expect(hasNoStableIsotope(z)).toBe(true);
     for (const z of [6, 19, 44, 62, 82]) expect(hasNoStableIsotope(z)).toBe(false);
   });
+});
+
+it("provides a distinct bilingual introduction for every catalogued topic", () => {
+  expect(Object.keys(topicIntroductions).sort()).toEqual(elements.map((e) => e.symbol).sort());
+  for (const lang of ["zh", "en"] as const) {
+    const intros = elements.map((e) => topicIntroductions[e.symbol][lang]);
+    expect(intros.every((text) => text.trim().length > 0)).toBe(true);
+    expect(new Set(intros).size).toBe(118);
+    expect(renderToStaticMarkup(createElement(OrbitAtlas))).toContain(museumIntroduction.zh);
+  }
 });

@@ -2,7 +2,8 @@ import type { Account, Author, Lang, Member } from "@/lib/model/types";
 import { translate } from "@/lib/i18n/dictionary";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { RevealObserver } from "@/components/motion/RevealObserver";
-import { SiteHeader } from "./SiteHeader";
+import { SiteNavigationLayout } from "./SiteHeader";
+import { UserMenu } from "./UserMenu";
 import { Colophon } from "./Colophon";
 import { SearchPalette } from "./SearchPalette";
 
@@ -15,14 +16,12 @@ export function ArchiveShell({
   account,
   user,
   me,
-  entryCount,
   children,
 }: {
   lang: Lang;
   account: Account | null;
   user: Author | null;
   me: Member | null;
-  entryCount: number;
   children: React.ReactNode;
 }) {
   return (
@@ -33,15 +32,16 @@ export function ArchiveShell({
       >
         {translate(lang, "nav.skipToContent")}
       </a>
-      <SiteHeader lang={lang} account={account} user={user} me={me} />
-      <main
-        id="content"
-        tabIndex={-1}
-        className="mx-auto w-full max-w-(--content-max) flex-1 px-4 pt-8 pb-16 outline-none sm:px-6 sm:pt-10"
-      >
-        <PageTransition>{children}</PageTransition>
-      </main>
-      <Colophon lang={lang} entryCount={entryCount} />
+      <SiteNavigationLayout accountMenu={<UserMenu account={account} user={user} me={me} />}>
+        <main
+          id="content"
+          tabIndex={-1}
+          className="mx-auto w-full max-w-(--content-max) flex-1 px-4 pt-8 pb-16 outline-none sm:px-6 sm:pt-10"
+        >
+          <PageTransition>{children}</PageTransition>
+        </main>
+        <Colophon lang={lang} />
+      </SiteNavigationLayout>
       <SearchPalette />
       <RevealObserver />
     </div>

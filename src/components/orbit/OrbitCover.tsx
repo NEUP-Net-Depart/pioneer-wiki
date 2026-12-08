@@ -1,17 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Menu, MoveHorizontal, Pause, Play } from "lucide-react";
+import { ArrowDown, ArrowRight, MoveHorizontal, Pause, Play } from "lucide-react";
 import { useI18n } from "@/lib/i18n/client";
 import { type PartId } from "@/lib/parts";
 import { angularDistance, createView, destinations, projectPoint, radians, TURN } from "@/lib/orbit/projection";
-import { AppearanceToggle, useAppearance } from "@/components/shell/Appearance";
-import { LanguageToggle } from "@/components/shell/LanguageToggle";
-import { SearchTrigger } from "@/components/shell/SearchTrigger";
+import { useAppearance } from "@/components/shell/Appearance";
 import { mountRenderer, type OrbitRenderer } from "./renderer";
 import { loadOrbitImages, watchLocalFilm, type OrbitImages } from "./belt-images";
-import { useOrbitNavigation } from "./useOrbitNavigation";
+import { SiteHeader } from "@/components/shell/SiteHeader";
 
 export function OrbitCover() {
   const { lang } = useI18n();
@@ -21,12 +19,11 @@ export function OrbitCover() {
   const [paused, setPaused] = useState(false);
   const [farView, setFarView] = useState(false);
   const [ready, setReady] = useState(false);
-  const navigation = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const paintHost = useRef<HTMLDivElement>(null);
-  const menu = useRef<HTMLDetailsElement>(null);
   const readout = useRef<HTMLOutputElement>(null);
   const wake = useRef<() => void>(() => {});
+  const appearanceChanged = useRef<() => void>(() => {});
   const motion = useRef({
     yaw: 0,
     wind: 0,
@@ -49,11 +46,9 @@ export function OrbitCover() {
     time: number;
   } | null>(null);
 
-  useOrbitNavigation(navigation, stage);
-
-  useEffect(() => {
+  useLayoutEffect(() => {
     motion.current.night = appearance === "dark";
-    wake.current();
+    appearanceChanged.current();
   }, [appearance]);
 
   useEffect(() => {
@@ -74,20 +69,49 @@ export function OrbitCover() {
       previous = 0;
     let lastDegree = "";
     let firstPaint = true;
+    let paintedBlend: number | null = null;
     let warmth: ReturnType<typeof setTimeout> | undefined;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     state.reduced = reduced.matches;
     const schedule = () => {
-      if (mounted && inView && !document.hidden && !frame) frame = requestAnimationFrame(tick);
+      if (mounted && !document.hidden && !frame && (inView || box.hasAttribute("data-awaiting-theme"))) {
+        frame = requestAnimationFrame(tick);
+      }
     };
     wake.current = () => {
       dirty = true;
       schedule();
     };
 
+    function settleTheme() {
+      state.blend = state.night ? 1 : 0;
+      if (paintedBlend !== state.blend) box.setAttribute("data-awaiting-theme", "");
+    }
+    appearanceChanged.current = () => {
+      const rect = box.getBoundingClientRect();
+      if (!renderer || document.hidden || rect.bottom <= 0 || rect.top >= window.innerHeight) settleTheme();
+      wake.current();
+    };
+
+    function paintSurface() {
+      if (!renderer?.paint(state.yaw, state.wind, state.blend)) return false;
+      paintedBlend = state.blend;
+      box.removeAttribute("data-awaiting-theme");
+      if (firstPaint) {
+        firstPaint = false;
+        setReady(true);
+      }
+      return true;
+    }
+
     function tick(time: number) {
       frame = 0;
-      if (!mounted || !inView || document.hidden) return;
+      if (!mounted || document.hidden) return;
+      if (!inView) {
+        // Update the parked surface once its new tiles arrive, without restarting rotation.
+        if (box.hasAttribute("data-awaiting-theme")) paintSurface();
+        return;
+      }
       const dt = previous ? Math.min((time - previous) / 1000, 0.1) : 0;
       if (!dirty && dt > 0 && dt < 1 / (renderer?.fps ?? 30)) {
         schedule();
@@ -113,14 +137,10 @@ export function OrbitCover() {
       const target = state.night ? 1 : 0;
       state.blend += (target - state.blend) * (state.reduced ? 1 : 1 - Math.exp(-12 * dt));
       if (Math.abs(target - state.blend) < 0.006) state.blend = target;
-      if (renderer && !renderer.paint(state.yaw, state.wind, state.blend)) {
+      if (renderer && !paintSurface()) {
         previous = 0;
         dirty = false;
         return;
-      }
-      if (renderer && firstPaint) {
-        firstPaint = false;
-        setReady(true);
       }
       points.forEach((point, i) => {
         const stop = destinations[i];
@@ -147,6 +167,10 @@ export function OrbitCover() {
       previous = 0;
       wake.current();
     }
+    function visibilityChanged() {
+      if (document.hidden) settleTheme();
+      restore();
+    }
     function motionPreference() {
       state.reduced = reduced.matches;
       restore();
@@ -161,12 +185,13 @@ export function OrbitCover() {
     }
     const viewport = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
+      if (!inView) settleTheme();
       restore();
     });
     const sizing = new ResizeObserver(resize);
     viewport.observe(box);
     sizing.observe(box);
-    document.addEventListener("visibilitychange", restore);
+    document.addEventListener("visibilitychange", visibilityChanged);
     reduced.addEventListener("change", motionPreference);
     container.addEventListener("webglcontextlost", lost, true);
     let generation = 0;
@@ -189,7 +214,7 @@ export function OrbitCover() {
             previousImages = images;
           renderer = mountRenderer(container, maps);
           images = maps;
-          renderer.paint(state.yaw, state.wind, state.blend);
+          paintSurface();
           previousRenderer?.dispose();
           previousImages?.dispose();
           container.dataset.engine = renderer.kind;
@@ -217,24 +242,17 @@ export function OrbitCover() {
       stopWatching();
       cancelAnimationFrame(frame);
       wake.current = () => {};
+      appearanceChanged.current = () => {};
       renderer?.dispose();
       images?.dispose();
       clearTimeout(warmth);
       container.replaceChildren();
       viewport.disconnect();
       sizing.disconnect();
-      document.removeEventListener("visibilitychange", restore);
+      document.removeEventListener("visibilitychange", visibilityChanged);
       reduced.removeEventListener("change", motionPreference);
       container.removeEventListener("webglcontextlost", lost, true);
     };
-  }, []);
-
-  useEffect(() => {
-    const close = (e: globalThis.PointerEvent) => {
-      if (menu.current?.open && e.target instanceof Node && !menu.current.contains(e.target)) menu.current.open = false;
-    };
-    document.addEventListener("pointerdown", close);
-    return () => document.removeEventListener("pointerdown", close);
   }, []);
 
   function highlight(id: PartId | null, locate = false) {
@@ -319,59 +337,9 @@ export function OrbitCover() {
     motion.current.speed = 0;
     wake.current();
   }
-  function quickLink(stop: (typeof destinations)[number]) {
-    return (
-      <Link
-        key={stop.id}
-        data-quick={stop.id}
-        data-lit={active === stop.id || undefined}
-        href={stop.href}
-        onPointerEnter={(e) => {
-          if (e.pointerType === "mouse") highlight(stop.id, true);
-        }}
-        onPointerLeave={() => highlight(null)}
-        onFocus={() => highlight(stop.id, true)}
-        onBlur={() => highlight(null)}
-      >
-        {stop.name[lang]}
-      </Link>
-    );
-  }
-
   return (
     <section className="orbit-cover" aria-labelledby="orbit-title">
-      <div className="orbit-nav" ref={navigation}>
-        <nav className="orbit-wing orbit-left" aria-label={zh ? "栏目目录" : "Directory"}>
-          {destinations.slice(0, 3).map(quickLink)}
-        </nav>
-        <details
-          className="orbit-mobile-menu"
-          ref={menu}
-          onKeyDown={(e) => {
-            if (e.key === "Escape" && menu.current) {
-              menu.current.open = false;
-              menu.current.querySelector("summary")?.focus();
-            }
-          }}
-        >
-          <summary>
-            <Menu size={18} />
-            {zh ? "目录" : "Menu"}
-          </summary>
-          <nav aria-label={zh ? "栏目目录" : "Directory"}>
-            {destinations.map(quickLink)}
-            <LanguageToggle />
-          </nav>
-        </details>
-        <div className="orbit-wing orbit-right">
-          <nav aria-label={zh ? "社区栏目" : "Community"}>{destinations.slice(3).map(quickLink)}</nav>
-          <div className="orbit-tools">
-            <SearchTrigger compact />
-            <AppearanceToggle />
-            <LanguageToggle className="orbit-desktop-lang" />
-          </div>
-        </div>
-      </div>
+      <SiteHeader stage={stage} active={active} onHighlight={highlight} />
       <div
         ref={stage}
         className="orbit-stage"

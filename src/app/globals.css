@@ -8,7 +8,8 @@
 @import "../styles/motion.css";
 @import "../styles/phylum.css";
 @import "../styles/manuscript.css";
-@import "../styles/home.css";
+@import "../styles/directory.css";
+@import "../styles/navigation.css";
 @import "../styles/parts.css";
 @import "../styles/sheets.css";
 @import "../styles/bookplate.css";
@@ -37,7 +38,7 @@
   --secondary-foreground: var(--color-ink);
   --muted: var(--color-paper-deep);
   --muted-foreground: var(--color-ink-3);
-  --accent: rgb(36 34 30 / 0.06);
+  --accent: color-mix(in srgb, var(--color-ink) 6%, transparent);
   --accent-foreground: var(--color-ink);
   --destructive: var(--color-brick-ink);
   --border: var(--color-rule);
@@ -89,6 +90,10 @@
     /* Every page scrolls anyway: reserve the gutter so overlays that lock the
        body (dialogs, selects) never shift the layout by a scrollbar width. */
     scrollbar-gutter: stable;
+    background-color: var(--color-paper);
+    --page-scroll-thumb: color-mix(in srgb, var(--color-ink) 42%, var(--color-paper));
+    scrollbar-width: thin;
+    scrollbar-color: var(--page-scroll-thumb) var(--color-paper);
   }
 
   /*
@@ -158,8 +163,12 @@
    */
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgb(36 34 30 / 0.3) transparent;
+    scrollbar-color: color-mix(in srgb, var(--color-ink) 30%, transparent) transparent;
   }
+  html::-webkit-scrollbar { width: 0.625rem; }
+  html::-webkit-scrollbar-track, html::-webkit-scrollbar-corner { background-color: var(--color-paper); }
+  html::-webkit-scrollbar-thumb { background-color: var(--page-scroll-thumb); }
+  html::-webkit-scrollbar-thumb:hover { background-color: var(--color-ink-3); }
   ::-webkit-scrollbar {
     width: 0.625rem;
     height: 0.625rem;
@@ -171,11 +180,11 @@
   ::-webkit-scrollbar-thumb {
     border: 0.125rem solid transparent;
     border-radius: 0.3125rem;
-    background-color: rgb(36 34 30 / 0.3);
+    background-color: color-mix(in srgb, var(--color-ink) 30%, transparent);
     background-clip: content-box;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background-color: rgb(36 34 30 / 0.45);
+    background-color: color-mix(in srgb, var(--color-ink) 45%, transparent);
   }
 
   /* One focus treatment everywhere: indigo ink ring, offset from the edge. */

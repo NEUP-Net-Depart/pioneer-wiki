@@ -17,11 +17,19 @@ function watchCompact(notify: () => void) {
 const readCompact = () => window.matchMedia(compactQuery).matches;
 const desktop = () => false;
 
-export function PeriodicAtlas({ lang }: { lang: Lang }) {
+export function PeriodicAtlas({ lang, initialSymbol }: { lang: Lang; initialSymbol?: string }) {
   const zh = lang === "zh";
   const compact = useSyncExternalStore(watchCompact, readCompact, desktop);
   const [mode, setMode] = useState<"table" | "index" | "auto">("auto");
-  const [selection, setSelection] = useState<Selection | null>(null);
+  const [selection, setSelection] = useState<Selection | null>(() => {
+    if (initialSymbol) {
+      for (const family of families) {
+        const element = family.elements.find((item) => item.symbol === initialSymbol);
+        if (element) return { family, anchor: element, element };
+      }
+    }
+    return null;
+  });
   const root = useRef<HTMLElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const opener = useRef<HTMLElement | null>(null);

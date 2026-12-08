@@ -63,16 +63,16 @@ export default async function ChroniclesPart({ searchParams }: PageProps<"/chron
   }
 
   return (
-    <div data-part="chronicles" className="mt-(--space-block) flex flex-col">
+    <div data-part="chronicles" className="flex flex-col">
       <header className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b-2 border-part pb-4">
         <div>
           <p className="font-mono text-meta tracking-[0.18em] text-part-ink uppercase">{t("chronicles.subtitle")}</p>
-          <h2 className="mt-2 font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-none tracking-[-0.03em]">
+          <h1 className="mt-2 font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-none tracking-[-0.03em]">
             {zh ? "纪行" : "Chronicles"}{" "}
             <span lang={zh ? "en" : "zh-CN"} className="ml-2 align-middle text-h3 font-normal text-ink-3">
               {zh ? "Chronicles" : "纪行"}
             </span>
-          </h2>
+          </h1>
         </div>
         {archive?.facets.total ? (
           <p className="font-mono text-meta tracking-[0.14em] text-ink-3 uppercase">

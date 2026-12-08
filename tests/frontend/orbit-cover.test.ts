@@ -24,7 +24,13 @@ describe("orbital cover", () => {
   });
   it("projects every navigation point onto the same texture coordinate, including across the longitude seam", () => {
     const view = createView(1440, 360);
-    expect(destinations.map((p) => p.href)).toEqual(["/#contents", "/links", "/members", "/forum", "/chronicles"]);
+    expect(destinations.map((p) => p.href)).toEqual([
+      "/museum#contents",
+      "/links",
+      "/members",
+      "/forum",
+      "/chronicles",
+    ]);
     for (const p of destinations) {
       const meridian = p.longitude + TURN + radians(3);
       const screen = projectPoint(p.longitude, p.latitude, meridian, view);

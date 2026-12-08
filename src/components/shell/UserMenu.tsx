@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { UserRound } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import type { Account, Author, Member } from "@/lib/model/types";
@@ -26,17 +27,9 @@ export function UserMenu({ account, me }: { account: Account | null; user: Autho
   const router = useRouter();
   const pathname = usePathname();
   const [busy, setBusy] = useState(false);
-  if (!account)
-    return (
-      <Link
-        href={`/login?next=${encodeURIComponent(pathname)}`}
-        className="pw-link inline-flex min-h-11 items-center text-small text-ink-2"
-      >
-        {t("user.signIn")}
-      </Link>
-    );
-  const displayName = pick(account.name);
-  const writes = (account.status ?? "active") === "active" && (Boolean(account.authorId) || account.role === "admin");
+  const displayName = account ? pick(account.name) : t("user.signIn");
+  const writes =
+    account && (account.status ?? "active") === "active" && (Boolean(account.authorId) || account.role === "admin");
   const signOut = async () => {
     setBusy(true);
     await fetch("/api/auth/logout", { method: "POST" }).catch(() => undefined);
@@ -49,78 +42,90 @@ export function UserMenu({ account, me }: { account: Account | null; user: Autho
         className="inline-flex size-11 items-center justify-center rounded-full"
         aria-label={`${t("user.menu")} — ${displayName}`}
       >
-        <AuthorSigil seed={account.sigil} />
+        {account ? <AuthorSigil seed={account.sigil} /> : <UserRound size={18} aria-hidden="true" />}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-56">
-        <DropdownMenuLabel className="flex flex-col">
-          <span className="text-small text-ink">{displayName}</span>
-          <span className="font-mono text-meta font-normal text-ink-3">
-            {account.role === "admin"
-              ? zh
-                ? "管理员"
-                : "Administrator"
-              : account.authorId
-                ? zh
-                  ? "作者"
-                  : "Author"
-                : zh
-                  ? "读者"
-                  : "Reader"}
-            {account.status === "suspended"
-              ? zh
-                ? " · 已停用"
-                : " · suspended"
-              : !account.emailVerified
-                ? zh
-                  ? " · 未验证"
-                  : " · unverified"
-                : ""}
-          </span>
-        </DropdownMenuLabel>
-        <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
-          <Link href="/account">{t("user.account")}</Link>
+          <Link href="/">{zh ? "回首页" : "Home"}</Link>
         </DropdownMenuItem>
-        {writes ? (
-          <DropdownMenuItem asChild>
-            <Link href="/account/entries">{zh ? "我的文章" : "My entries"}</Link>
-          </DropdownMenuItem>
-        ) : null}
-        {writes ? (
-          <DropdownMenuItem asChild>
-            <Link href="/editor/new">{t("nav.create")}</Link>
-          </DropdownMenuItem>
-        ) : null}
-        {me ? (
-          <DropdownMenuItem asChild>
-            <Link href={`/members/${me.handle}`}>{zh ? "我的主页" : "My page"}</Link>
-          </DropdownMenuItem>
-        ) : (
-          <DropdownMenuItem asChild>
-            <Link href="/account/identity">{zh ? "申请作者或主页" : "Apply to write or for a page"}</Link>
-          </DropdownMenuItem>
-        )}
-        {account.role === "admin" ? (
+        <DropdownMenuSeparator />
+        {account ? (
           <>
+            <DropdownMenuLabel className="flex flex-col">
+              <span className="text-small text-ink">{displayName}</span>
+              <span className="font-mono text-meta font-normal text-ink-3">
+                {account.role === "admin"
+                  ? zh
+                    ? "管理员"
+                    : "Administrator"
+                  : account.authorId
+                    ? zh
+                      ? "作者"
+                      : "Author"
+                    : zh
+                      ? "读者"
+                      : "Reader"}
+                {account.status === "suspended"
+                  ? zh
+                    ? " · 已停用"
+                    : " · suspended"
+                  : !account.emailVerified
+                    ? zh
+                      ? " · 未验证"
+                      : " · unverified"
+                    : ""}
+              </span>
+            </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
-              <Link href="/admin">{t("user.admin")}</Link>
+              <Link href="/account">{t("user.account")}</Link>
             </DropdownMenuItem>
-            <DropdownMenuItem asChild>
-              <Link href="/admin/review">{zh ? "审核队列" : "Review queue"}</Link>
+            {writes ? (
+              <DropdownMenuItem asChild>
+                <Link href="/account/entries">{zh ? "我的文章" : "My entries"}</Link>
+              </DropdownMenuItem>
+            ) : null}
+            {writes ? (
+              <DropdownMenuItem asChild>
+                <Link href="/editor/new">{t("nav.create")}</Link>
+              </DropdownMenuItem>
+            ) : null}
+            {me ? (
+              <DropdownMenuItem asChild>
+                <Link href={`/members/${me.handle}`}>{zh ? "我的主页" : "My page"}</Link>
+              </DropdownMenuItem>
+            ) : (
+              <DropdownMenuItem asChild>
+                <Link href="/account/identity">{zh ? "申请作者或主页" : "Apply to write or for a page"}</Link>
+              </DropdownMenuItem>
+            )}
+            {account.role === "admin" ? (
+              <>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                  <Link href="/admin">{t("user.admin")}</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/admin/review">{zh ? "审核队列" : "Review queue"}</Link>
+                </DropdownMenuItem>
+              </>
+            ) : null}
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              onSelect={(event) => {
+                event.preventDefault();
+                void signOut();
+              }}
+              disabled={busy}
+            >
+              {busy ? (zh ? "正在退出…" : "Signing out…") : t("user.signOut")}
             </DropdownMenuItem>
           </>
-        ) : null}
-        <DropdownMenuSeparator />
-        <DropdownMenuItem
-          onSelect={(event) => {
-            event.preventDefault();
-            void signOut();
-          }}
-          disabled={busy}
-        >
-          {busy ? (zh ? "正在退出…" : "Signing out…") : t("user.signOut")}
-        </DropdownMenuItem>
+        ) : (
+          <DropdownMenuItem asChild>
+            <Link href={`/login?next=${encodeURIComponent(pathname)}`}>{t("user.signIn")}</Link>
+          </DropdownMenuItem>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );

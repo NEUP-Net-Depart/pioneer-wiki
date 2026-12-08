@@ -1,0 +1,81 @@
+/* Only the entrance sheet has a camera. The directory keeps its printed layout. */
+.oc-scene.oc-friend-map {
+  aspect-ratio: auto;
+  max-height: none;
+  border: 1px solid var(--case-line);
+  border-radius: 8px;
+  background: var(--orbit-paper);
+}
+.oc-friend-map::after { content: none; }
+.oc-friend-map .oc-ui-head {
+  color: var(--orbit-muted);
+  background: var(--orbit-paper);
+  border-color: var(--case-line);
+  min-height: 44px;
+  padding: .5rem clamp(12px, 1.5vw, 26px);
+}
+.oc-friend-map .oc-ui-head strong { color: var(--orbit-ink); }
+.oc-friend-map button, .oc-map-record a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  cursor: pointer;
+}
+.oc-friend-map button:hover, .oc-map-record a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.oc-map-window {
+  position: relative;
+  overflow: hidden;
+  background: var(--orbit-paper);
+}
+.oc-map-window .pw-chart {
+  overflow: hidden;
+}
+.oc-map-camera[data-sheet="tall"], .oc-grid-tall { display: none; }
+.oc-map-camera {
+  /* Animate a composited HTML layer rather than repainting each SVG glyph per frame. */
+  transform-origin: 0 0;
+  transform: translate(var(--wide-x), var(--wide-y)) scale(var(--map-scale));
+  transition: transform 460ms cubic-bezier(.24,.76,.2,1);
+}
+.oc-friend-map .pw-chart-place { cursor: zoom-in; }
+.oc-friend-map .pw-chart-place[aria-pressed="true"] { cursor: zoom-out; }
+.oc-friend-map .pw-chart-place:is(:hover, :focus-visible, [aria-pressed="true"]) .pw-chart-name {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.oc-friend-map .pw-chart-place:focus-visible .pw-chart-hit {
+  stroke: var(--orbit-ink);
+  stroke-width: 2px;
+  stroke-dasharray: 4 2;
+}
+.oc-map-drawing > :not(.pw-chart-place) { pointer-events: none; }
+.oc-friend-map[data-focused="false"] :is(.pw-chart-soundings, .pw-chart-relief > use:nth-child(3n + 1), .pw-chart-relief > use:nth-child(3n + 2)) { display: none; }
+.oc-friend-map[data-focused="true"] :is(.pw-chart-title, .pw-chart-rose) { opacity: 0; }
+.oc-map-record {
+  position: absolute;
+  inset: auto clamp(8px, 1vw, 18px) clamp(8px, 1vw, 18px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .55rem .85rem;
+  border: 1px solid var(--case-line);
+  border-radius: 4px;
+  background: var(--orbit-paper);
+  color: var(--orbit-ink);
+  font-size: clamp(.8rem, 1vw, 1.05rem);
+}
+.oc-map-record > div { display: grid; gap: .15rem; }
+.oc-map-record > div + div { justify-items: end; }
+.oc-map-record small { color: var(--orbit-muted); font-size: .73em; }
+.oc-map-record strong { font-weight: 560; }
+@media (max-width: 620px) {
+  .oc-map-camera[data-sheet="wide"], .oc-grid-wide { display: none; }
+  .oc-map-camera[data-sheet="tall"] { display: block; }
+  .oc-grid-tall { display: inline; }
+  .oc-map-camera { transform: translate(var(--tall-x), var(--tall-y)) scale(var(--map-scale)); }
+  .oc-map-record a, .oc-friend-map button { min-height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oc-friend-map * { transition: none !important; }
+}
