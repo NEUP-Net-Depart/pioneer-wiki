@@ -616,11 +616,7 @@ function PlatesSheet({
             ⊕
           </span>
           <span className="min-w-0 truncate">
-            {file
-              ? file.name
-              : zh
-                ? "选择一幅图（JPEG、PNG、WebP、AVIF）"
-                : "Choose an image (JPEG, PNG, WebP, AVIF)"}
+            {file ? file.name : zh ? "选择一幅图（JPEG、PNG、WebP、AVIF）" : "Choose an image (JPEG, PNG, WebP, AVIF)"}
           </span>
           <input
             id={fileId}

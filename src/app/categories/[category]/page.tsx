@@ -88,9 +88,7 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[c
             </span>
           </span>
         </h1>
-        {category.intro[lang] ? (
-          <p className="mt-6 max-w-[40ch] text-lead text-ink-2">{category.intro[lang]}</p>
-        ) : null}
+        {category.intro[lang] ? <p className="mt-6 max-w-[40ch] text-lead text-ink-2">{category.intro[lang]}</p> : null}
       </header>
 
       {/* ── The genus's own species ─────────────────────────────── */}
@@ -114,11 +112,7 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[c
             ))}
           </ol>
         ) : (
-          <AwaitingAccession
-            lang={lang}
-            representative={category.representativeSlug}
-            slug={category.slug}
-          />
+          <AwaitingAccession lang={lang} representative={category.representativeSlug} slug={category.slug} />
         )}
       </section>
 
@@ -250,9 +244,7 @@ function AwaitingAccession({
         {zh ? "这一属的第一件标本正在制备。" : "The first specimen of this genus is being prepared."}
       </p>
       <p className="mt-3 max-w-[44ch] text-small text-ink-2">
-        {zh
-          ? "本属收录的条目将在这里列出。"
-          : "Entries filed under this genus will appear here."}
+        {zh ? "本属收录的条目将在这里列出。" : "Entries filed under this genus will appear here."}
         {representative ? (
           <span className="mt-2 block font-mono text-meta tracking-[0.1em] text-ink-3">
             {zh ? "预定条目" : "Reserved entry"} · {representative}

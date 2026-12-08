@@ -46,7 +46,9 @@ export function SpecimenPanel({ entry, view, lang, toc, relations, entries, chil
         ))}
       </nav>
 
-      {view === "macro" ? children : view === "micro" ? (
+      {view === "macro" ? (
+        children
+      ) : view === "micro" ? (
         <section aria-label={t("entry.anatomy")}>
           <h2 className="mb-4 pw-smallcaps text-small text-ink-3">{t("entry.anatomy")}</h2>
           <ol className="flex flex-col">

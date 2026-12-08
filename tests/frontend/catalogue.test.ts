@@ -61,9 +61,15 @@ describe("public museum illustrations", () => {
     expect(frames.map((frame) => frame.name)).not.toContain("biology");
     for (const frame of frames) expect(existsSync(join(root, "stage", frame.name + ".webp"))).toBe(true);
     for (const file of [
-      "stage/biology.webp", "stage/src/biology.png", "catalogue/plates.json",
-      "catalogue/species-b-tree.webp", "plates/web/b-tree.webp", "plates/b-tree.png",
-      "vignettes/fam-corvidae.png", "vignettes/web/fam-corvidae.webp", "vignettes/web/fern-crozier.webp",
+      "stage/biology.webp",
+      "stage/src/biology.png",
+      "catalogue/plates.json",
+      "catalogue/species-b-tree.webp",
+      "plates/web/b-tree.webp",
+      "plates/b-tree.png",
+      "vignettes/fam-corvidae.png",
+      "vignettes/web/fam-corvidae.webp",
+      "vignettes/web/fern-crozier.webp",
     ]) {
       expect(existsSync(join(root, file)), file).toBe(false);
     }

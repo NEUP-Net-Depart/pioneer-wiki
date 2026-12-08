@@ -187,20 +187,22 @@ export function EntranceStage({
             <PlateLoupe src={src(shown)} className="relative size-full">
               <div className="pw-stage-layers">
                 <div className="pw-hero-ink absolute inset-0">
-                  {layers.map((name, i) => frames[name] ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- frame-by-frame plate, preloaded and swapped by hand
-                    <img
-                      key={i}
-                      src={src(name)}
-                      alt={i === front ? `${part.manner[lang]} — ${part.lede[lang]}` : ""}
-                      aria-hidden={i === front ? undefined : true}
-                      width={frames[name]?.width ?? 1600}
-                      height={frames[name]?.height ?? 1067}
-                      fetchPriority={i === 0 ? "high" : "auto"}
-                      draggable={false}
-                      data-front={i === front || undefined}
-                    />
-                  ) : null)}
+                  {layers.map((name, i) =>
+                    frames[name] ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- frame-by-frame plate, preloaded and swapped by hand
+                      <img
+                        key={i}
+                        src={src(name)}
+                        alt={i === front ? `${part.manner[lang]} — ${part.lede[lang]}` : ""}
+                        aria-hidden={i === front ? undefined : true}
+                        width={frames[name]?.width ?? 1600}
+                        height={frames[name]?.height ?? 1067}
+                        fetchPriority={i === 0 ? "high" : "auto"}
+                        draggable={false}
+                        data-front={i === front || undefined}
+                      />
+                    ) : null,
+                  )}
                 </div>
               </div>
             </PlateLoupe>
