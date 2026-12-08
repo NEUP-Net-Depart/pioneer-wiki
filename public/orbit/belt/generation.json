@@ -1,0 +1,365 @@
+{
+  "generator": "OpenAI ImageGen (built-in)",
+  "credit": "Pioneer Wiki · 先锋维基 (github.com/puresky271)",
+  "license": "CC BY 4.0",
+  "width": 1728,
+  "height": 864,
+  "overlap": 288,
+  "sequence": [
+    {
+      "theme": "day",
+      "id": 0,
+      "masters": [
+        "masters/noon.png"
+      ],
+      "guide": null,
+      "neighbours": [],
+      "prompt": "Make a NEW, full-bleed, extremely detailed photographic surface panel for a continuous orbital panorama. Output a wide 2:1 landscape image (request 3072 by 1536 native, highest available detail). Reference image 1 is the master for the world, materials, realistic photographic lighting and exposure. The deliverable is the SURFACE ONLY: fill even the bottom row with terrain. No sky, matte, atmospheric horizon, globe silhouette, vignette, titles or borders. This is one small local longitude swath of a huge fictional world. North-up, overhead satellite mosaic with consistent scale across the frame, to be projected optically in the renderer later. Avoid a map of an entire world; resolve mountain crests, sediment seams, individual tiny cloudlets or tiny impacts with photographic sharpness. Distinct natural features must extend through both vertical boundaries so adjacent images can continue them.\nA very large orbital photograph of original ocean geography. Reinterpret the master coast at ground level in this UV tile: a long discontinuous bone-shaped chain of green/ochre volcanic uplands and milky turquoise channels cuts diagonally through the CENTRAL HALF, horizontal deep-blue water currents, distant brown river mouths and pale sandy shoals, a thin articulated white lace of marine cumulus, a long soft but detailed high cloud front along the northern edge. At least half deep navy open water, lively local detail even in water. Fine morning directional light from upper left. Plausible global-scale spatial frequencies and mineral colors; no known coast or place. Continue terrain into all four edges."
+    },
+    {
+      "theme": "day",
+      "id": 1,
+      "masters": [
+        "masters/noon.png"
+      ],
+      "guide": "guides/day-1.png",
+      "neighbours": [
+        0
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The LEFTMOST ONE SIXTH is the previous panel’s actual right edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature EAST to the right. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: Continue the narrow island chain into a broken volcanic shelf and cobalt tidal race. Northern cloud bands split into smaller streets; the land gradually broadens."
+    },
+    {
+      "theme": "day",
+      "id": 13,
+      "masters": [
+        "masters/noon.png"
+      ],
+      "guide": "guides/day-13.png",
+      "neighbours": [
+        0
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The RIGHTMOST ONE SIXTH is the adjacent panel’s actual left edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature WEST into the area to its left. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: Expand the inherited turquoise fan west into a new fractured coastline with deep ocean channels, scattered tiny cumulus and cool banded water."
+    },
+    {
+      "theme": "day",
+      "id": 2,
+      "masters": [
+        "masters/noon.png"
+      ],
+      "guide": "guides/day-2.png",
+      "neighbours": [
+        1
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The LEFTMOST ONE SIXTH is the previous panel’s actual right edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature EAST to the right. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: Follow the shelf into a long braided gulf. Deposit ochre sediment and light jade deltas, a very gradual warming of light while preserving the inherited blue."
+    },
+    {
+      "theme": "day",
+      "id": 12,
+      "masters": [
+        "masters/noon.png"
+      ],
+      "guide": "guides/day-12.png",
+      "neighbours": [
+        13
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The RIGHTMOST ONE SIXTH is the adjacent panel’s actual left edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature WEST into the area to its left. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: Continue the marine front west into a deep clear ocean trench and an intermittent oceanic ridge. Fewer islands; currents, small sharp weather filaments and wind streaks."
+    },
+    {
+      "theme": "day",
+      "id": 3,
+      "masters": [
+        "masters/noon.png",
+        "masters/dusk.png"
+      ],
+      "guide": "guides/day-3.png",
+      "neighbours": [
+        2
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The LEFTMOST ONE SIXTH is the previous panel’s actual right edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature EAST to the right. Image 2 is the overall art direction for this same fictional world. Image 3 is the warm-light reference for new ground, gradually entering that light from the inherited edge. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: From the inherited gulf reach a copper-sand estuary with long sandbars and a thinning weather front. Warm low-angle light, with fine crests distinguishable in the shoals."
+    },
+    {
+      "theme": "day",
+      "id": 11,
+      "masters": [
+        "masters/noon.png"
+      ],
+      "guide": "guides/day-11.png",
+      "neighbours": [
+        12
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The RIGHTMOST ONE SIXTH is the adjacent panel’s actual left edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature WEST into the area to its left. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: A long blue abyss with thin high-altitude bands and a dispersed volcanic archipelago, distant stratified layers in fine authentic photographic texture."
+    },
+    {
+      "theme": "day",
+      "id": 4,
+      "masters": [
+        "masters/noon.png",
+        "masters/dusk.png"
+      ],
+      "guide": "guides/day-4.png",
+      "neighbours": [
+        3
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The LEFTMOST ONE SIXTH is the previous panel’s actual right edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature EAST to the right. Image 2 is the overall art direction for this same fictional world. Image 3 is the warm-light reference for new ground, gradually entering that light from the inherited edge. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: An amber sun-glint crosses a branching delta into deep petrol-blue open sea, as in the low-sun master. Keep most highlights restrained and leave the rivers precise."
+    },
+    {
+      "theme": "day",
+      "id": 10,
+      "masters": [
+        "masters/noon.png"
+      ],
+      "guide": "guides/day-10.png",
+      "neighbours": [
+        11
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The RIGHTMOST ONE SIXTH is the adjacent panel’s actual left edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature WEST into the area to its left. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: Beyond the calm basin, dramatic scattered sea stacks, deep indigo channels and a mineral-green plateau. Individual weather cells stay sharply resolved."
+    },
+    {
+      "theme": "day",
+      "id": 5,
+      "masters": [
+        "masters/noon.png",
+        "masters/dusk.png"
+      ],
+      "guide": "guides/day-5.png",
+      "neighbours": [
+        4
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The LEFTMOST ONE SIXTH is the previous panel’s actual right edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature EAST to the right. Image 2 is the overall art direction for this same fictional world. Image 3 is the warm-light reference for new ground, gradually entering that light from the inherited edge. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: Carry that warm sun glitter into attenuated stratus over a dark narrow sea. A basalt promontory and incised dry riverbeds emerge further east."
+    },
+    {
+      "theme": "day",
+      "id": 9,
+      "masters": [
+        "masters/noon.png"
+      ],
+      "guide": "guides/day-9.png",
+      "neighbours": [
+        10
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The RIGHTMOST ONE SIXTH is the adjacent panel’s actual left edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature WEST into the area to its left. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: A cliff-edged olive landmass enters, isolated turquoise lagoons and feathered cirrus. Continue the existing broad storm structures."
+    },
+    {
+      "theme": "day",
+      "id": 6,
+      "masters": [
+        "masters/noon.png"
+      ],
+      "guide": "guides/day-6.png",
+      "neighbours": [
+        5
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The LEFTMOST ONE SIXTH is the previous panel’s actual right edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature EAST to the right. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: Rotate toward a high arid plateau broken by cobalt inland water. The hot light gently cools, scattered convection clouds and fine alluvial fans."
+    },
+    {
+      "theme": "day",
+      "id": 8,
+      "masters": [
+        "masters/noon.png"
+      ],
+      "guide": "guides/day-8.png",
+      "neighbours": [
+        9
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The RIGHTMOST ONE SIXTH is the adjacent panel’s actual left edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature WEST into the area to its left. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: Trace a rugged coast and broad drowned canyon gradually toward an arid upland, olive and tawny with crisp braided drainage."
+    },
+    {
+      "theme": "day",
+      "id": 7,
+      "masters": [
+        "masters/noon.png"
+      ],
+      "guide": "guides/day-7.png",
+      "neighbours": [
+        6,
+        8
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. Both leftmost and rightmost 1/6 are registered excerpts from the two neighbours. KEEP BOTH fixed and fill the middle 2/3, connecting each branching structure at both boundaries. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: Bridge the two inherited ends with a single believable shore: narrow dry ranges transiting into a new deep gulf, subdued ochre light and blue water. Join both weather systems smoothly."
+    },
+    {
+      "theme": "moon",
+      "id": 0,
+      "masters": [
+        "masters/moon.png"
+      ],
+      "guide": null,
+      "neighbours": [],
+      "prompt": "Make a NEW, full-bleed, extremely detailed photographic surface panel for a continuous orbital panorama. Output a wide 2:1 landscape image (request 3072 by 1536 native, highest available detail). Reference image 1 is the master for the world, materials, realistic photographic lighting and exposure. The deliverable is the SURFACE ONLY: fill even the bottom row with terrain. No sky, matte, atmospheric horizon, globe silhouette, vignette, titles or borders. This is one small local longitude swath of a huge fictional world. North-up, overhead satellite mosaic with consistent scale across the frame, to be projected optically in the renderer later. Avoid a map of an entire world; resolve mountain crests, sediment seams, individual tiny cloudlets or tiny impacts with photographic sharpness. Distinct natural features must extend through both vertical boundaries so adjacent images can continue them.\nA single original lunar region in extraordinarily sharp silver/ash orbital photography. Wide charcoal basalt-flooded basin crossing the left middle, overlapping low ancient terraces at its shoreline, a modest bright ray crater below centre and fine subordinate grooves and impact pits; airy negative contrast in the dark plains, pale ridges in oblique sunlight from upper left. Neutral greys and faint warm regolith. Make the actual lunar ground continuous into all four edges. No atmosphere, no stars and no familiar lunar sites."
+    },
+    {
+      "theme": "moon",
+      "id": 1,
+      "masters": [
+        "masters/moon.png"
+      ],
+      "guide": "guides/moon-1.png",
+      "neighbours": [
+        0
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The LEFTMOST ONE SIXTH is the previous panel’s actual right edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature EAST to the right. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: Continue the inherited raised rim into stepped charcoal highlands scored by a long branching rille; small pit clusters, the same sun angle."
+    },
+    {
+      "theme": "moon",
+      "id": 13,
+      "masters": [
+        "masters/moon.png"
+      ],
+      "guide": "guides/moon-13.png",
+      "neighbours": [
+        0
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The RIGHTMOST ONE SIXTH is the adjacent panel’s actual left edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature WEST into the area to its left. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: Follow the broad mare out through its irregular western rim into overlapping smaller craters and softly sunlit fault lines."
+    },
+    {
+      "theme": "moon",
+      "id": 2,
+      "masters": [
+        "masters/moon.png"
+      ],
+      "guide": "guides/moon-2.png",
+      "neighbours": [
+        1
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The LEFTMOST ONE SIXTH is the previous panel’s actual right edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature EAST to the right. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: Widen into a low-relief dusty lava plain with a subtle diagonal chain of collapsed tubes and one worn impact wall."
+    },
+    {
+      "theme": "moon",
+      "id": 12,
+      "masters": [
+        "masters/moon.png"
+      ],
+      "guide": "guides/moon-12.png",
+      "neighbours": [
+        13
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The RIGHTMOST ONE SIXTH is the adjacent panel’s actual left edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature WEST into the area to its left. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: Expand the basin westwards into an oblong volcanic depression with sharp distant escarpments and several hairline rilles."
+    },
+    {
+      "theme": "moon",
+      "id": 3,
+      "masters": [
+        "masters/moon.png"
+      ],
+      "guide": "guides/moon-3.png",
+      "neighbours": [
+        2
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The LEFTMOST ONE SIXTH is the previous panel’s actual right edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature EAST to the right. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: Broken overlapping ancient terraces emerge from the dark plain, with sharp silver ridges angled across the centre."
+    },
+    {
+      "theme": "moon",
+      "id": 11,
+      "masters": [
+        "masters/moon.png"
+      ],
+      "guide": "guides/moon-11.png",
+      "neighbours": [
+        12
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The RIGHTMOST ONE SIXTH is the adjacent panel’s actual left edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature WEST into the area to its left. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: A long dust-filled lunar valley, polished basalt flats interrupted by sharply resolved small impact bowls."
+    },
+    {
+      "theme": "moon",
+      "id": 4,
+      "masters": [
+        "masters/moon.png"
+      ],
+      "guide": "guides/moon-4.png",
+      "neighbours": [
+        3
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The LEFTMOST ONE SIXTH is the previous panel’s actual right edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature EAST to the right. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: A ray field from one bright, off-centre northern impact cuts across undulating darker ejecta, tiny secondary crater chains."
+    },
+    {
+      "theme": "moon",
+      "id": 10,
+      "masters": [
+        "masters/moon.png"
+      ],
+      "guide": "guides/moon-10.png",
+      "neighbours": [
+        11
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The RIGHTMOST ONE SIXTH is the adjacent panel’s actual left edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature WEST into the area to its left. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: Explore the fragments of an ancient multi-ring basin, sparse bright secondary chains contrasting smooth darker material."
+    },
+    {
+      "theme": "moon",
+      "id": 5,
+      "masters": [
+        "masters/moon.png"
+      ],
+      "guide": "guides/moon-5.png",
+      "neighbours": [
+        4
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The LEFTMOST ONE SIXTH is the previous panel’s actual right edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature EAST to the right. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: Continue the rays into an extensive basalt sea and two delicate sinuous rilles."
+    },
+    {
+      "theme": "moon",
+      "id": 9,
+      "masters": [
+        "masters/moon.png"
+      ],
+      "guide": "guides/moon-9.png",
+      "neighbours": [
+        10
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The RIGHTMOST ONE SIXTH is the adjacent panel’s actual left edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature WEST into the area to its left. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: A diagonal massif of an old crater and soft highland regolith, a meandering darker strip at lower latitude."
+    },
+    {
+      "theme": "moon",
+      "id": 6,
+      "masters": [
+        "masters/moon.png"
+      ],
+      "guide": "guides/moon-6.png",
+      "neighbours": [
+        5
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The LEFTMOST ONE SIXTH is the previous panel’s actual right edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature EAST to the right. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: A broken basalt scarp leads into finely stippled highlands, varying crater sizes and a narrow dark forked valley."
+    },
+    {
+      "theme": "moon",
+      "id": 8,
+      "masters": [
+        "masters/moon.png"
+      ],
+      "guide": "guides/moon-8.png",
+      "neighbours": [
+        9
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. The RIGHTMOST ONE SIXTH is the adjacent panel’s actual left edge. Keep its pixels, scale, shape and exact vertical positions fixed; continue every feature WEST into the area to its left. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: Continue a luminous mountain rim as folded terraces descending into a dark embayment."
+    },
+    {
+      "theme": "moon",
+      "id": 7,
+      "masters": [
+        "masters/moon.png"
+      ],
+      "guide": "guides/moon-7.png",
+      "neighbours": [
+        6,
+        8
+      ],
+      "prompt": "Use case: compositing / photorealistic natural. IMAGE 1 IS THE EDIT TARGET. Full rectangular landscape 2:1, preserve its framing exactly. Outpaint 100% of the smooth gray missing canvas. Both leftmost and rightmost 1/6 are registered excerpts from the two neighbours. KEEP BOTH fixed and fill the middle 2/3, connecting each branching structure at both boundaries. Image 2 is the overall art direction for this same fictional world. Output one complete, fully photographic, extremely sharp full-bleed local orbital terrain texture. A whole photographic surface all the way to every border, including top and bottom. Do not reintroduce the horizon or any sky, blank margins, straight artificial land boundaries, labels, or artificial maps. Keep camera altitude, local scale, colors and the incoming edges of clouds/rivers/ridges congruent across the seam. Invent new ground continuing the neighbour. No large Earth-like continents or known crater patterns. Independent finely resolved ridges, grain, and microdetail; keep them sharp throughout. Request highest native resolution, 3072×1536 if available. Local continuation: Close the terrain gracefully between the two inherited rims through connected rugged highlands and a mare embayment, consistent raking light."
+    }
+  ],
+  "repairs": [
+    {
+      "theme": "day",
+      "sector": 5,
+      "source": "repairs/day-5.png",
+      "guide": "repairs/day-5-guide.png",
+      "master": "masters/dusk.png",
+      "prompt": "Precision orbital photograph inpainting. Image 1 is the registered EDIT canvas. Preserve ALL visible original photographic material identically on both sides of the narrow gray vertical gap; keep the exact framing, altitude, orientation, colors, exposure and local feature scale, no translation nor zoom. Repair only the central gray 11% of width by continuously joining the exact landforms, crater-wall or coastline shapes, fine rays, clouds, and illumination from BOTH real neighboring edges of this panorama. Make every entering line continue naturally across the gap, with matching fine photographic resolution and no vertical join. Image 2 is the master photographic reference for this world, NOT a new scene. Entire output is surface terrain, edge-to-edge in the 2:1 ratio of image 1. No horizon, text or border. Output highest native detail, same size or larger than image 1."
+    },
+    {
+      "theme": "moon",
+      "sector": 0,
+      "source": "repairs/moon-0.png",
+      "guide": "repairs/moon-0-guide.png",
+      "master": "masters/moon.png",
+      "prompt": "Precision orbital photograph inpainting. Image 1 is the registered EDIT canvas. Preserve ALL visible original photographic material identically on both sides of the narrow gray vertical gap; keep the exact framing, altitude, orientation, colors, exposure and local feature scale, no translation nor zoom. Repair only the central gray 11% of width by continuously joining the exact landforms, crater-wall or coastline shapes, fine rays, clouds, and illumination from BOTH real neighboring edges of this panorama. Make every entering line continue naturally across the gap, with matching fine photographic resolution and no vertical join. Image 2 is the master photographic reference for this world, NOT a new scene. Entire output is surface terrain, edge-to-edge in the 2:1 ratio of image 1. No horizon, text or border. Output highest native detail, same size or larger than image 1."
+    }
+  ]
+}

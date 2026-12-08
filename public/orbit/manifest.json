@@ -1,0 +1,37 @@
+{
+  "generator": "OpenAI ImageGen (built-in)",
+  "credit": "Pioneer Wiki · 先锋维基 (github.com/puresky271)",
+  "license": "CC BY 4.0",
+  "preparation": "tools/prepare-orbit.mjs",
+  "sources": [
+    {
+      "file": "noon.png",
+      "prompt": "Use case: photorealistic-natural. A single finished, premium orbital photograph as an art-direction study for a modern editorial website. Landscaped ULTRAWIDE panoramic framing, as close to 2.6:1 as possible. The camera is rolled 180 degrees: the giant celestial SURFACE FILLS THE TOP of the frame, empty space is BELOW. The distant center of the sphere is far above the top edge. The lower silhouette is a nearly flat DOWNWARD-bowed horizon. The middle of the horizon is barely lower than its two ends (roughly 1/12 of the frame WIDTH). Across all three horizontal thirds, surface is visible at the top including both top corners, blank negative space at the bottom. Horizon near middle height, with visible surface depth. No full globe, no sphere floating in the center, no ordinary ground-at-bottom landscape. No typography, icons, letters, interface, satellites, buildings, labels, borders, or watermarks. Physically convincing foreshortening perpendicular to the limb, finely observed photographic microcontrast and tactile scale. Fictional newly invented geography only; no real world continent outlines.\nMarine daylight. In the upper field photograph an invented oceanic world from very high orbit: rich but natural deep marine blue water, branching ivory chalk shoals, amber-sage ridges and an asymmetric broken ribbon of islands continuing diagonally toward the upper right. Clouds are translucent fragmented white marine stratocumulus flecks and a soft arcing weather front, fine enough to see the water through gaps; shadows gently fall across the sea. Very thin pale cyan scattering at the lower limb. BELOW the curved edge is luminous warm porcelain-white negative space, like a museum fine-art photographic print on a gallery wall. This white matte is absolutely intentional. Use local inky navy shadows within the sea and daylight brilliance in the clouds. The photo has a palpable ocean surface; it is not a diagram or fantasy painting."
+    },
+    {
+      "file": "dusk.png",
+      "prompt": "Use case: photorealistic-natural. A single finished, premium orbital photograph as an art-direction study for a modern editorial website. Landscaped ULTRAWIDE panoramic framing, as close to 2.6:1 as possible. The camera is rolled 180 degrees: the giant celestial SURFACE FILLS THE TOP of the frame, empty space is BELOW. The distant center of the sphere is far above the top edge. The lower silhouette is a nearly flat DOWNWARD-bowed horizon. The middle of the horizon is barely lower than its two ends (roughly 1/12 of the frame WIDTH). Across all three horizontal thirds, surface is visible at the top including both top corners, blank negative space at the bottom. Horizon near middle height, with visible surface depth. No full globe, no sphere floating in the center, no ordinary ground-at-bottom landscape. No typography, icons, letters, interface, satellites, buildings, labels, borders, or watermarks. Physically convincing foreshortening perpendicular to the limb, finely observed photographic microcontrast and tactile scale. Fictional newly invented geography only; no real world continent outlines.\nLow sun on a different, entirely invented longitude. The surface at the TOP is smoky petrol blue ocean, a delicate bifurcated storm front, a sunlit fan of copper-sand river deltas, a few long brass-gold highlights puncturing the cloud shadow. Left upper terrain in cool shade, the glint is off-centre right. An extremely fine gold-white-to-blue hairline follows the long low horizon. BELOW is a smooth, nearly white warm-grey negative field for a light-mode page. Moody yet luminous, an austere observational large-format orbital photograph, not sci-fi concept brushwork. No sun disk or lens flare."
+    },
+    {
+      "file": "moon.png",
+      "prompt": "Use case: photorealistic-natural. A single finished, premium orbital photograph as an art-direction study for a modern editorial website. Landscaped ULTRAWIDE panoramic framing, as close to 2.6:1 as possible. The camera is rolled 180 degrees: the giant celestial SURFACE FILLS THE TOP of the frame, empty space is BELOW. The distant center of the sphere is far above the top edge. The lower silhouette is a nearly flat DOWNWARD-bowed horizon. The middle of the horizon is barely lower than its two ends (roughly 1/12 of the frame WIDTH). Across all three horizontal thirds, surface is visible at the top including both top corners, blank negative space at the bottom. Horizon near middle height, with visible surface depth. No full globe, no sphere floating in the center, no ordinary ground-at-bottom landscape. No typography, icons, letters, interface, satellites, buildings, labels, borders, or watermarks. Physically convincing foreshortening perpendicular to the limb, finely observed photographic microcontrast and tactile scale. Fictional newly invented geography only; no real world continent outlines.\nAirless moon surface. Neutral ash, pale warm limestone, charcoal, silhouettes of small overlapping original impact bowls and subtle radial ejecta, vast dark lava plains, shadows evenly cast by a low oblique sun. Detail of numerous tiny craters at the near upper edge; progressively compressed, delicate relief toward the nearly straight downward horizon. No continents or clouds. The lower limb itself almost dissolves at its shadow end. The negative space BELOW is perfectly unadorned carbon-black near #0d1011, no stars or blue atmospheric halo. High-end unretouched monochrome science photography, not artist-painted or metallic glowing CGI. A few brilliant ridges catch the light against velvety charcoal plains."
+    },
+    {
+      "file": "clouds.png",
+      "prompt": "Use case: scientific-educational. Grayscale satellite CLOUD OPACITY TEXTURE, 2:1 landscape equirectangular flat rectangular wrap map for a planet. Pure black indicates open sky and white indicates a thick cloud. Fill the whole rectangular frame. Sparse and delicate weather on roughly thirty percent of the surface: a few wide sweeping diagonal comma-shaped midlatitude fronts made of countless highly resolved tiny cumulus puffs and wispy filaments, a couple of small cyclonic eyes, areas with intricate contrasting marine cell clouds, long stretches of clear black sky. The southern middle latitudes across the center should have both one graceful front and plenty of black gaps for oceans to be seen. Only clouds, no surface, continent, ocean detail, globe boundary, stars, light source, atmospheric outline or labels. Shading within clouds only for local variation of density. The left and right border join on repeating black or faint cover to wrap horizontally on a sphere. Realistic atmospheric satellite close detail, no giant painted swirls, no repeated stamps. Pure neutral greyscale."
+    }
+  ],
+  "outputs": {
+    "noon.webp": ["noon.png"],
+    "dusk.webp": ["dusk.png"],
+    "moon.webp": ["moon.png"],
+    "clouds.webp": ["clouds.png"]
+  },
+  "continuousSurfaces": {
+    "index": "belt/index.json",
+    "sourceSizesAndSeams": "belt/sources.json",
+    "promptsAndGuides": "belt/generation.json",
+    "sourceDirectory": "output/homepage-planet/belt-sources",
+    "preparation": "node tools/prepare-orbit.mjs output/homepage-planet/belt-sources public/orbit/belt"
+  }
+}

@@ -7,6 +7,7 @@ import { useI18n } from "@/lib/i18n/client";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { LanguageToggle } from "./LanguageToggle";
 import { NavLinks } from "./NavLinks";
+import { AppearanceToggle } from "./Appearance";
 
 /** Small screens: navigation, language and "new entry" move into a drawer. */
 export function MobileNav() {
@@ -29,7 +30,10 @@ export function MobileNav() {
           <NavLinks orientation="column" onNavigate={() => setOpen(false)} />
         </nav>
         <div className="mt-4 flex flex-col gap-3 border-t border-rule px-4 pt-4">
-          <LanguageToggle className="self-start" />
+          <div className="flex items-center gap-4">
+            <LanguageToggle />
+            <AppearanceToggle />
+          </div>
           <Link
             href="/editor/new"
             onClick={() => setOpen(false)}

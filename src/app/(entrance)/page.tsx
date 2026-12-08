@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import Link from "next/link";
-import { otherLang, translate } from "@/lib/i18n/dictionary";
+import { PeriodicAtlas } from "@/components/periodic/PeriodicAtlas";
+import { otherLang } from "@/lib/i18n/dictionary";
 import { getT } from "@/lib/i18n/server";
 import { formatDate } from "@/lib/format";
 import { getCatalogue } from "@/lib/taxonomy/catalogue";
@@ -17,11 +18,6 @@ function overtureCuts(): OvertureCut[] {
   }
 }
 
-/**
- * Part I · 博物 Wiki — the natural-history book. Below the entrance stage: the
- * contents of the seven families and the latest revisions. On the first visit
- * of a session the opening titles play over everything first.
- */
 export default async function WikiPart() {
   const { lang, t } = await getT();
   const zh = lang === "zh";
@@ -56,21 +52,13 @@ export default async function WikiPart() {
     <div className="flex flex-col">
       <Overture cuts={overtureCuts()} birds={birds} />
 
-      {/* ── Contents: the seven families ─────────────────────────── */}
-      <nav aria-labelledby="contents" className="mt-(--space-block)">
-        <div className="pw-double-rule mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
-          <h2 id="contents" className="font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-none tracking-[-0.03em]">
-            {t("book.contents")}{" "}
-            <span lang={zh ? "en" : "zh-CN"} className="ml-2 align-middle text-h3 font-normal text-ink-3">
-              {translate(otherLang(lang), "book.contents")}
-            </span>
-          </h2>
-          <span className="font-mono text-meta tracking-[0.14em] text-ink-3 uppercase">
-            {families.length} {zh ? "科" : "families"} · {catalogue.categories.length} {zh ? "属" : "genera"}
-          </span>
-        </div>
-        <FamilyIndex rows={families} lang={lang} />
-      </nav>
+      <PeriodicAtlas lang={lang} />
+      {families.length > 0 && (
+        <details className="atlas-legacy">
+          <summary>{zh ? "浏览原博物目录" : "Browse the original museum catalogue"}</summary>
+          <FamilyIndex rows={families} lang={lang} />
+        </details>
+      )}
 
       {/* ── Latest revisions ─────────────────────────────────────── */}
       <section aria-labelledby="recent" className="mt-(--space-section)">

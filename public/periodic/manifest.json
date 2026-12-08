@@ -1,0 +1,15 @@
+{
+  "generator": "OpenAI ImageGen (built-in)",
+  "credit": "Pioneer Wiki · 先锋维基 (github.com/puresky271)",
+  "license": "CC BY 4.0",
+  "assets": [
+    {
+      "file": "brass-loupe.webp",
+      "prompt": "Use case: product-mockup. Isolated transparent foreground asset for an interactive natural philosophy museum folio. One splendid, historically plausible antique brass desktop linen tester / botanical magnifying loupe, a large circular clear magnifying lens on a short articulated brass microscope mount and horseshoe foot, viewed close up from a high three-quarter angle. The face of its double-rimmed lens is turned up towards us, strongest silhouette spans the upper two thirds, delightful crisp radial knurling and a tiny dial and tension screw; compact, nearly square composition, fully contained, modest fine real shadows touching the feet, no pedestal table. Hand-coloured 1880s catalogue engraving, extremely fine brown ink hatching, restrained honey brass and verdigris wash, softly reflective glass revealing transparency, warm light from upper left. Exact object edges on a genuinely transparent alpha background, including surrounding negative space; no paper sheet, backdrop, text, labels, letters, numbers, logo, border, additional objects, white halo or external rectangular margin. Elegant scientific instrument, tactile and credible, not a laboratory diagram. Intended to be placed beside live typography inside the top central opening of a periodic table and to lean and catch light when a region is hovered."
+    },
+    {
+      "file": "paper-grain.webp",
+      "prompt": "Use case: historical-scene. Production background plate for a museum's interactive periodic-table folio: a single very wide landscape, orthographic, straight overhead macro photograph of a large sheet of pale warm ivory rag paper resting on layered archival paper stock in a daylight conservation studio. Nearly the entire field, especially the top center and middle 85%, is an evenly illuminated beautifully quiet cream writing surface, very subtle fibre, faint graphite construction marks and vestiges of erased drafting lines near the margins. Along the far bottom edge two narrow exposed layers of paper and extremely fine brass straightedge segments casting shallow realistic shadows, a slight deckle and charcoal-colored margin at the extreme edge. Weak warm sunlight from upper left, dignified analogue scientific atlas material. Material realism, low contrast, ivory, faded sepia and antique brass. Flat front-facing image to go UNDER a live HTML table and physically respond to the camera; absolutely no text, numerals, grid of cells, squares, periodic table, symbols, stamped seals, drawings, graphics, central object, standing instruments, or hands. Edge-to-edge, widest landscape possible, unframed."
+    }
+  ]
+}

@@ -24,10 +24,8 @@ function stageFrames(): Record<string, StageFrame> {
 export default async function EntranceLayout({ children }: LayoutProps<"/">) {
   const { lang } = await getT();
   const zh = lang === "zh";
-  const { entries, taxonomy, community, chronicles } = getServices();
-  const [all, families, links, members, threads, annals] = await Promise.all([
-    entries.listEntries({ status: ["published"] }),
-    taxonomy.listFamilies(),
+  const { community, chronicles } = getServices();
+  const [links, members, threads, annals] = await Promise.all([
     community.listLinks(),
     community.listMembers(),
     community.listThreads(),
@@ -35,7 +33,7 @@ export default async function EntranceLayout({ children }: LayoutProps<"/">) {
     chronicles.countChronicles().catch(() => null),
   ]);
   const meta = {
-    wiki: zh ? `${all.length} 件标本 · ${families.length} 科` : `${all.length} specimens · ${families.length} families`,
+    wiki: zh ? "知识元素周期表" : "Periodic atlas of knowledge",
     links: zh ? `${links.length} 处疆域` : `${links.length} territories`,
     members: zh ? `${members.length} 位成员` : `${members.length} in the cast`,
     forum: zh ? `${threads.length} 张图纸` : `${threads.length} sheets on the register`,

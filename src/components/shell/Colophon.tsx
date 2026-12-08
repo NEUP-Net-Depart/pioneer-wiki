@@ -31,8 +31,8 @@ export function Colophon({ lang, entryCount }: { lang: Lang; entryCount: number 
           <dd>Newsreader · Source Sans 3 · IM Fell · Noto Serif SC</dd>
         </dl>
         <nav aria-label={zh ? "页脚" : "Footer"} className="flex flex-col gap-1 sm:col-span-3 sm:items-end">
-          <Link href="/graph" className="pw-link text-ink-2">
-            {zh ? "生命之树" : "Tree of life"}
+          <Link href="/#contents" className="pw-link text-ink-2">
+            {zh ? "元素周期表" : "Periodic table"}
           </Link>
           <Link href="/search" className="pw-link text-ink-2">
             {zh ? "检索档案" : "Search the archive"}
