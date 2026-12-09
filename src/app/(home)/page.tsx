@@ -1,18 +1,18 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { LandingFragment } from "@/components/shell/LandingFragment";
 import { ArrowUpRight } from "lucide-react";
 import { Bookplate } from "@/components/members/Bookplate";
+import { OrbitInvitation } from "@/components/orbit/OrbitFooter";
+import { ForumConversation } from "@/components/orbit/ForumConversation";
 import { OrbitAtlas } from "@/components/orbit/OrbitAtlas";
 import "./atlas.css";
 import { getLang } from "@/lib/i18n/server";
 import { getServices } from "@/lib/services";
 import { formatDate } from "@/lib/format";
-import { chart } from "@/lib/links/chart";
-import { realmSvg } from "@/lib/links/realm-svg";
+import { EntranceLinksChart } from "@/components/links/LinksChart";
+import "./friendship.css";
 
-export const metadata: Metadata = { title: "轨道首页 · Orbital cover", robots: { index: false, follow: false } };
-
-export default async function OrbitDemoPage() {
+export default async function HomePage() {
   const lang = await getLang();
   const zh = lang === "zh";
   const { entries, community, chronicles } = getServices();
@@ -24,22 +24,9 @@ export default async function OrbitDemoPage() {
     chronicles.listChronicles({ limit: 1 }),
   ]);
   const entry = articles[0];
-  const sentence = (text: string) =>
-    [...new Intl.Segmenter(zh ? "zh" : "en", { granularity: "sentence" }).segment(text)][0]?.segment.trim() ?? text;
-  const introduction = entry ? sentence(entry.summary[lang]) : "";
-  const continuation =
-    entry && introduction.startsWith(entry.title[lang])
-      ? introduction.slice(entry.title[lang].length)
-      : (zh ? "。" : " — ") + introduction;
-  const thread = threads[0] ? await community.getThread(threads[0].id) : null;
-  const visiblePosts = thread?.posts.filter((post) => !post.hiddenAt) ?? [];
-  const posts = visiblePosts.length > 1 ? [visiblePosts[0], visiblePosts[visiblePosts.length - 1]] : visiblePosts;
   const friends = [...links].sort((a, b) => b.since.localeCompare(a.since));
   const authors = [...members].sort((a, b) => b.joined.localeCompare(a.joined));
-  const friend = friends[0],
-    member = authors[0];
-  const map = chart(links, "wide", lang);
-  const forumURL = thread ? "/forum/" + thread.thread.id : "/forum";
+  const member = authors[0];
   return (
     <>
       <div className="orbit-journal" id="orbit-journal">
@@ -59,18 +46,7 @@ export default async function OrbitDemoPage() {
               </>
             )}
           </h2>
-          <OrbitAtlas />
-          <aside className="oc-note">
-            <p>
-              {entry ? (
-                <>
-                  <Link href={"/entries/" + entry.slug}>{entry.title[lang]}</Link>
-                  <span>{continuation}</span>
-                </>
-              ) : (
-                <Link href="/#contents">{zh ? "沿元素家族查看所有专题。" : "Browse topics by element family."}</Link>
-              )}
-            </p>
+          <OrbitAtlas>
             <div className="oc-list">
               <small>{zh ? "最近修订" : "Recent revisions"}</small>
               {articles.slice(0, 3).map((article) => (
@@ -78,11 +54,14 @@ export default async function OrbitDemoPage() {
                   {article.title[lang]}
                 </Link>
               ))}
-              <Link href="/#contents">
+              <Link href="/entries">
+                {zh ? "查看全部文章" : "View all articles"} <ArrowUpRight size={13} />
+              </Link>
+              <Link href="/museum#contents">
                 {zh ? "博物目录" : "Museum directory"} <ArrowUpRight size={13} />
               </Link>
             </div>
-          </aside>
+          </OrbitAtlas>
         </section>
         <section className="orbit-case oc-reverse" aria-labelledby="oc-neighbours">
           <h2 id="oc-neighbours">
@@ -100,39 +79,7 @@ export default async function OrbitDemoPage() {
               </>
             )}
           </h2>
-          <Link
-            className="oc-scene oc-map"
-            href="/links"
-            aria-label={zh ? "打开友邻疆域图" : "Open the friendship map"}
-          >
-            <div className="oc-map-frame" aria-hidden="true">
-              <div className="oc-ui-head">
-                <strong>{zh ? "友邻疆域" : "Friendly lands"}</strong>
-                <span>
-                  {links.length} {zh ? "处疆域" : "territories"}
-                </span>
-              </div>
-              <svg viewBox={"0 0 " + map.size.join(" ")} preserveAspectRatio="xMidYMid slice">
-                <use href={"/links/realm.svg?v=" + realmSvg().version + "#pw-realm-base"} transform={map.transform} />
-                {map.places
-                  .filter((p) => p.link && p.label)
-                  .map((p) => (
-                    <g key={p.seat}>
-                      <circle cx={p.pole[0]} cy={p.pole[1]} r="3.5" />
-                      <text x={p.label!.at[0]} y={p.label!.at[1]} textAnchor="middle">
-                        {p.link!.name[lang]}
-                      </text>
-                    </g>
-                  ))}
-                <circle cx={map.capital.at[0]} cy={map.capital.at[1]} r="5" />
-              </svg>
-            </div>
-          </Link>
-          <aside className="oc-note">
-            <p>
-              <Link href="/links">{friend?.name[lang] ?? (zh ? "友链目录" : "Links directory")}</Link>
-              {friend && <span>{(zh ? "。" : " — ") + sentence(friend.description[lang])}</span>}
-            </p>
+          <EntranceLinksChart links={links} lang={lang}>
             <div className="oc-list">
               <small>{zh ? "新近结识" : "Recent neighbours"}</small>
               {friends.slice(0, 3).map((f) => (
@@ -144,48 +91,32 @@ export default async function OrbitDemoPage() {
                 {zh ? "查看全部友链" : "All neighbours"} <ArrowUpRight size={13} />
               </Link>
             </div>
-          </aside>
+          </EntranceLinksChart>
         </section>
         <section className="orbit-case" aria-labelledby="oc-forum">
-          <h2 id="oc-forum">{thread?.thread.title || (zh ? "交流区里的新讨论" : "New discussions in the forum")}</h2>
-          <Link
-            className="oc-scene oc-forum"
-            href={forumURL}
-            aria-label={zh ? "进入交流区讨论" : "Open the discussion"}
-          >
-            <div className="oc-forum-frame" aria-hidden="true">
-              <div className="oc-ui-head">
-                <strong>{zh ? "交流区" : "Forum"}</strong>
-                <span>{zh ? "讨论" : "Discussions"}</span>
-              </div>
-              <div className="oc-conversation">
-                <div className="oc-thread-index">
-                  {threads.map((t) => (
-                    <span key={t.id}>{t.title}</span>
-                  ))}
-                </div>
-                <div className="oc-transcript">
-                  {posts.map((post) => (
-                    <figure key={post.id}>
-                      <figcaption>{post.authorName}</figcaption>
-                      <blockquote>{post.body}</blockquote>
-                    </figure>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </Link>
+          <h2 id="oc-forum">
+            {zh ? (
+              <>
+                在交流区提问
+                <br />
+                一起把问题想清楚
+              </>
+            ) : (
+              <>
+                Ask a question
+                <br />
+                and think it through together
+              </>
+            )}
+          </h2>
+          <ForumConversation />
           <aside className="oc-note">
             <p>
-              <Link href={forumURL}>{thread?.thread.authorName || (zh ? "交流区" : "Forum")}</Link>
+              {zh ? "读到有疑问的地方？" : "Something in an article made you pause?"}{" "}
               <span>
-                {thread
-                  ? zh
-                    ? "发起了这场讨论。"
-                    : " started this discussion."
-                  : zh
-                    ? "等待新的公开讨论。"
-                    : " is awaiting a public discussion."}
+                {zh
+                  ? "带着那一段来交流区。画个小例子，贴一段代码，或接着别人的思路往下问。"
+                  : "Bring that passage to the forum. Sketch an example, share a snippet, or pick up where another reader left off."}
               </span>
             </p>
             <div className="oc-list">
@@ -231,7 +162,7 @@ export default async function OrbitDemoPage() {
                   ))}
               </div>
             </Link>
-            <Link className="oc-card oc-revision" href={entry ? "/entries/" + entry.slug : "/#contents"}>
+            <Link className="oc-card oc-revision" href={entry ? "/entries/" + entry.slug : "/museum#contents"}>
               <div className="oc-paperstack" aria-hidden="true">
                 {articles
                   .slice(0, 3)
@@ -252,21 +183,8 @@ export default async function OrbitDemoPage() {
           </div>
         </section>
       </div>
-      <footer className="orbit-colophon">
-        <span>{zh ? "构图原画" : "Image studies"}</span>
-        <div>
-          {[
-            ["noon", zh ? "日照海岸" : "Sunlit coast"],
-            ["dusk", zh ? "晨昏海域" : "Dusk coast"],
-            ["moon", zh ? "月面" : "Lunar relief"],
-          ].map(([file, label]) => (
-            <a href={"/orbit/" + file + ".webp"} key={file} target="_blank" rel="noreferrer">
-              {label}
-              <ArrowUpRight size={12} />
-            </a>
-          ))}
-        </div>
-      </footer>
+      <LandingFragment />
+      <OrbitInvitation lang={lang} />
     </>
   );
 }

@@ -1,29 +1,22 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import Link from "next/link";
+import { LandingFragment } from "@/components/shell/LandingFragment";
+import type { Metadata } from "next";
 import { PeriodicAtlas } from "@/components/periodic/PeriodicAtlas";
 import { otherLang } from "@/lib/i18n/dictionary";
 import { getT } from "@/lib/i18n/server";
 import { formatDate } from "@/lib/format";
 import { getCatalogue } from "@/lib/taxonomy/catalogue";
-import { vignetteAsset } from "@/components/book/Vignette";
-import { Overture, type OvertureCut } from "@/components/home/Overture";
 import { FamilyIndex, type FamilyRow } from "@/components/home/FamilyIndex";
 
-function overtureCuts(): OvertureCut[] {
-  try {
-    return JSON.parse(readFileSync(join(process.cwd(), "public", "overture", "cuts.json"), "utf8")) as OvertureCut[];
-  } catch {
-    return [];
-  }
-}
+export const metadata: Metadata = { title: "博物目录 · Museum" };
 
-export default async function WikiPart() {
+export default async function MuseumPage({ searchParams }: PageProps<"/museum">) {
+  const { element } = await searchParams;
+  const symbol = typeof element === "string" ? element : undefined;
   const { lang, t } = await getT();
   const zh = lang === "zh";
   const catalogue = await getCatalogue();
   const recent = [...catalogue.entries].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 3);
-  const birds = ["fly-finch", "fly-swallow", "fly-tit", "fly-wren"].map(vignetteAsset).filter((b) => b !== null);
 
   const families: FamilyRow[] = catalogue.families.map((f) => {
     const genera = catalogue.genera(f).map((c) => ({
@@ -50,9 +43,10 @@ export default async function WikiPart() {
 
   return (
     <div className="flex flex-col">
-      <Overture cuts={overtureCuts()} birds={birds} />
+      <LandingFragment />
+      <h1 className="sr-only">{zh ? "博物目录" : "Museum catalogue"}</h1>
 
-      <PeriodicAtlas lang={lang} />
+      <PeriodicAtlas key={symbol} lang={lang} initialSymbol={symbol} />
       {families.length > 0 && (
         <details className="atlas-legacy">
           <summary>{zh ? "浏览原博物目录" : "Browse the original museum catalogue"}</summary>

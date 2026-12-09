@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import { ElementCard, tileBySymbol } from "./ElementDisplay";
+import { topicIntroductions } from "@/lib/periodic/introductions";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowLeft, ArrowRight, ChevronRight, List, Table2 } from "lucide-react";
 import type { Lang } from "@/lib/model/types";
@@ -17,11 +18,19 @@ function watchCompact(notify: () => void) {
 const readCompact = () => window.matchMedia(compactQuery).matches;
 const desktop = () => false;
 
-export function PeriodicAtlas({ lang }: { lang: Lang }) {
+export function PeriodicAtlas({ lang, initialSymbol }: { lang: Lang; initialSymbol?: string }) {
   const zh = lang === "zh";
   const compact = useSyncExternalStore(watchCompact, readCompact, desktop);
   const [mode, setMode] = useState<"table" | "index" | "auto">("auto");
-  const [selection, setSelection] = useState<Selection | null>(null);
+  const [selection, setSelection] = useState<Selection | null>(() => {
+    if (initialSymbol) {
+      for (const family of families) {
+        const element = family.elements.find((item) => item.symbol === initialSymbol);
+        if (element) return { family, anchor: element, element };
+      }
+    }
+    return null;
+  });
   const root = useRef<HTMLElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -34,17 +43,28 @@ export function PeriodicAtlas({ lang }: { lang: Lang }) {
     : [];
 
   useEffect(() => {
-    if (!selection) return;
+    if (!family) return;
     heading.current?.focus({ preventScroll: true });
     if (root.current && root.current.getBoundingClientRect().top < 0) {
       root.current.scrollIntoView({ block: "start", behavior: "instant" });
     }
-  }, [selection]);
+  }, [family, element]);
 
   function choose(next: AtlasFamily, tile?: AtlasElement) {
+    if (tile && element === tile) {
+      back();
+      return;
+    }
     if (!selection) opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const anchor = tile ?? next.elements[Math.floor((next.elements.length - 1) / 2)];
-    setSelection({ family: next, anchor, element: selection?.family === next ? tile : undefined });
+    setSelection((current) => {
+      if (tile && current?.family === next && !current.element) {
+        // Reframe the chosen tile at family scale until the reader confirms it.
+        if (current.pending !== tile) return { ...current, anchor: tile, pending: tile };
+        return { family: next, anchor: tile, element: tile };
+      }
+      return { family: next, anchor };
+    });
   }
 
   function overview() {
@@ -80,7 +100,7 @@ export function PeriodicAtlas({ lang }: { lang: Lang }) {
   return (
     <section
       id="contents"
-      className="pw-atlas"
+      className="pw-atlas element-display"
       ref={root}
       aria-label={zh ? "博物知识元素表" : "Museum periodic atlas"}
       data-mode={mode}
@@ -142,24 +162,7 @@ export function PeriodicAtlas({ lang }: { lang: Lang }) {
         {zh ? "左右滑动查看全表，轻点元素进入家族。" : "Swipe across the table. Tap an element to enter its family."}
       </p>
       <div className="atlas-stage">
-        <div className="atlas-material" aria-hidden="true" />
         <PeriodicPlate lang={lang} selection={selection} onChoose={choose} />
-        {selection && (
-          <div className="atlas-optics" aria-hidden="true" data-discipline={selection.family.discipline}>
-            <span className="atlas-witness" />
-            {element && (
-              <Image
-                className="atlas-focus-loupe"
-                src="/periodic/brass-loupe.webp"
-                width={640}
-                height={640}
-                unoptimized
-                alt=""
-                draggable={false}
-              />
-            )}
-          </div>
-        )}
         {!selection && (
           <div className="atlas-index">
             <header className="atlas-index-head">
@@ -170,7 +173,6 @@ export function PeriodicAtlas({ lang }: { lang: Lang }) {
                   {zh ? "Periodic Atlas of Knowledge" : "知识元素表"}
                 </p>
               </div>
-              <Image src="/periodic/brass-loupe.webp" width={640} height={640} unoptimized alt="" draggable={false} />
             </header>
             {subjects.map((key) => (
               <section className="atlas-index-group" data-discipline={key} key={key}>
@@ -201,39 +203,26 @@ export function PeriodicAtlas({ lang }: { lang: Lang }) {
         )}
         {family && (
           <section
+            id="atlas-inspector"
             className="atlas-inspector"
             data-discipline={family.discipline}
-            aria-labelledby="atlas-focus-title"
+            aria-labelledby={element ? "atlas-specimen-topic" : "atlas-focus-title"}
             key={family.group}
           >
-            <div className="atlas-focus-header">
-              <p className="atlas-edition">
-                <i className="atlas-swatch" aria-hidden="true" />
-                {groupLabel(family, lang)}
-              </p>
-              <h3 id="atlas-focus-title" ref={heading} tabIndex={-1}>
-                {element ? element.topic[lang] : family.field[lang]}
-              </h3>
-              <p className="atlas-focus-path">{path.filter((label, i) => label !== path[i - 1]).join(" / ")}</p>
-            </div>
             {element ? (
-              <div className="atlas-record" key={element.symbol}>
-                <div className="atlas-record-id">
-                  <div>
-                    <small>{zh ? "原子序数" : "Atomic number"}</small>
-                    <b>{element.number}</b>
-                  </div>
-                  <div>
-                    <small>{zh ? "元素" : "Element"}</small>
-                    <b>
-                      {element.symbol} · {element.name[lang]}
-                    </b>
-                  </div>
-                  <div>
-                    <small>{zh ? "周期" : "Period"}</small>
-                    <b>{element.period}</b>
-                  </div>
-                </div>
+              <div key={element.symbol}>
+                <ElementCard
+                  tile={tileBySymbol.get(element.symbol)!}
+                  lang={lang}
+                  id="atlas-specimen"
+                  onClose={back}
+                  returnOnSymbol
+                  headingRef={heading}
+                />
+                <p className="atlas-topic-intro">{topicIntroductions[element.symbol][lang]}</p>
+                <p className="atlas-focus-path">
+                  {[...path, zh ? `第 ${element.period} 周期` : `Period ${element.period}`].join(" / ")}
+                </p>
                 <dl className="atlas-holdings">
                   <div>
                     <dt>{zh ? "代表文章 · 同位素" : "Representative articles · Isotopes"}</dt>
@@ -250,18 +239,44 @@ export function PeriodicAtlas({ lang }: { lang: Lang }) {
                 </button>
               </div>
             ) : (
-              <ol className="atlas-family-list">
-                {family.elements.map((item, i) => (
-                  <li key={item.symbol}>
-                    {family.elements[i - 1]?.section.zh !== item.section.zh && <h4>{item.section[lang]}</h4>}
-                    <button type="button" data-inspect={item.symbol} onClick={() => choose(family, item)}>
-                      <span>{item.symbol}</span>
-                      <strong>{item.topic[lang]}</strong>
-                      <ArrowRight size={15} />
-                    </button>
-                  </li>
-                ))}
-              </ol>
+              <>
+                <div className="atlas-focus-header">
+                  <p className="atlas-edition">
+                    <i className="atlas-swatch" aria-hidden="true" />
+                    {groupLabel(family, lang)}
+                  </p>
+                  <h3 id="atlas-focus-title" ref={heading} tabIndex={-1}>
+                    {family.field[lang]}
+                  </h3>
+                  <p className="atlas-focus-path">{path.filter((label, i) => label !== path[i - 1]).join(" / ")}</p>
+                  <p className="atlas-pick-hint" role="status">
+                    {selection?.pending
+                      ? zh
+                        ? `已选 ${selection.pending.symbol}，再次点选可进入专题。`
+                        : `${selection.pending.symbol} selected. Select it again to open the topic.`
+                      : zh
+                        ? "点选一个元素，再点一次进入专题。"
+                        : "Select an element, then select it again to open its topic."}
+                  </p>
+                </div>
+                <ol className="atlas-family-list">
+                  {family.elements.map((item, i) => (
+                    <li key={item.symbol}>
+                      {family.elements[i - 1]?.section.zh !== item.section.zh && <h4>{item.section[lang]}</h4>}
+                      <button
+                        type="button"
+                        data-inspect={item.symbol}
+                        aria-pressed={selection?.pending === item}
+                        onClick={() => choose(family, item)}
+                      >
+                        <span>{item.symbol}</span>
+                        <strong>{item.topic[lang]}</strong>
+                        <ArrowRight size={15} />
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </>
             )}
           </section>
         )}

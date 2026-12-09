@@ -1,10 +1,10 @@
 .orbit-demo {
   --orbit-theme-duration: 260ms;
-  --orbit-paper: #f8f8f3;
-  --orbit-ink: #1c292b;
-  --orbit-muted: #526364;
-  --orbit-accent: #176573;
-  --orbit-fine: #c1ccca;
+  --orbit-paper: var(--color-paper);
+  --orbit-ink: var(--color-ink);
+  --orbit-muted: var(--color-ink-3);
+  --orbit-accent: var(--color-indigo);
+  --orbit-fine: var(--color-rule);
   --orbit-depth: clamp(17rem, 25vw, 27.5rem);
   --orbit-margin: clamp(1.25rem, 5.4vw, 6.5rem);
   color: var(--orbit-ink);
@@ -13,16 +13,10 @@
   overflow: clip;
   min-height: 100svh;
 }
-html[data-appearance="dark"] .orbit-demo {
-  --orbit-paper: #101315;
-  --orbit-ink: #e4e7e5;
-  --orbit-muted: #a5b0b0;
-  --orbit-accent: #99c7cf;
-  --orbit-fine: #3b4548;
+body:has(.orbit-demo) .site-directory {
+  border-top: 0;
 }
-body:has(.orbit-demo) :is(header, footer)[data-reading-shell] {
-  display: none;
-}
+body:has(.orbit-demo) .oc-footer-directory { padding-top: 0; }
 body:has(.orbit-demo) #content {
   width: 100%;
   max-width: none;
@@ -71,6 +65,14 @@ body:has(.orbit-demo) #content {
 .orbit-stage[data-ready] .orbit-paint {
   opacity: 1;
 }
+.orbit-stage[data-awaiting-theme] .orbit-paint {
+  opacity: 0;
+  transition: none;
+}
+.orbit-stage[data-awaiting-theme] .orbit-fallback {
+  opacity: 1;
+  transition: none;
+}
 .orbit-paint canvas {
   width: 100%;
   height: 100%;
@@ -89,70 +91,6 @@ html[data-appearance="dark"] .orbit-fallback {
   html[data-appearance="dark"] .orbit-fallback {
     background-image: url("/orbit/belt/poster-moon-mobile.webp");
   }
-}
-.orbit-nav {
-  position: fixed;
-  z-index: 5;
-  inset: 0 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding: 0.86rem clamp(1.2rem, 2.8vw, 3.5rem) 0;
-  pointer-events: none;
-}
-.orbit-wing,
-.orbit-wing nav,
-.orbit-tools {
-  display: flex;
-  align-items: center;
-}
-.orbit-wing {
-  gap: 1.5rem;
-  pointer-events: auto;
-}
-.orbit-wing nav {
-  gap: 1.5rem;
-}
-.orbit-tools {
-  gap: 0.5rem;
-}
-.orbit-nav [data-quick] {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-height: 42px;
-  white-space: nowrap;
-  font-size: 0.93rem;
-  font-weight: 550;
-  color: inherit;
-}
-.orbit-nav [data-quick]::after {
-  content: "";
-  position: absolute;
-  bottom: 7px;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--dur-quick) var(--ease-grow);
-}
-.orbit-nav [data-quick][data-lit]::after,
-.orbit-nav [data-quick]:focus-visible::after {
-  transform: scaleX(1);
-}
-.orbit-nav .orbit-tools :is(.pw-appearance, a, button) {
-  color: inherit;
-}
-.orbit-nav .orbit-tools > a {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 36px;
-}
-.orbit-mobile-menu {
-  display: none;
 }
 .orbit-points {
   pointer-events: none;
@@ -268,7 +206,7 @@ html[data-appearance="dark"] .orbit-fallback {
 .orbit-instruments,
 .orbit-scroll,
 .orbit-jump,
-.orbit-colophon a {
+.oc-invite-actions a {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
@@ -309,57 +247,10 @@ html[data-appearance="dark"] .orbit-fallback {
   .orbit-demo {
     --orbit-margin: clamp(1.2rem, 4.5vw, 2.5rem);
   }
-  .orbit-wing,
-  .orbit-wing nav {
-    gap: 1rem;
-  }
 }
 @media (max-width: 680px) {
   .orbit-demo {
     --orbit-depth: min(56vw, 17rem);
-  }
-  .orbit-nav {
-    padding: 0.48rem 1rem 0;
-  }
-  .orbit-left,
-  .orbit-right nav,
-  .orbit-tools .orbit-desktop-lang {
-    display: none;
-  }
-  .orbit-mobile-menu {
-    display: block;
-    pointer-events: auto;
-  }
-  .orbit-mobile-menu summary {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    list-style: none;
-    cursor: pointer;
-    font-size: 0.88rem;
-    min-height: 42px;
-    color: inherit;
-  }
-  .orbit-mobile-menu summary::-webkit-details-marker {
-    display: none;
-  }
-  .orbit-mobile-menu nav {
-    display: grid;
-    gap: 0.1rem;
-    position: absolute;
-    top: 3.2rem;
-    left: 1rem;
-    min-width: 10rem;
-    padding: 0.65rem 1rem;
-    background: var(--orbit-paper);
-    border: 1px solid var(--orbit-fine);
-    box-shadow: 0 10px 28px #0e202723;
-  }
-  .orbit-mobile-menu nav .group {
-    justify-self: start;
-  }
-  .orbit-mobile-menu nav [data-quick] {
-    min-height: 38px;
   }
   .orbit-brand h1 {
     font-size: clamp(3.75rem, 15vw, 5.5rem);
@@ -422,46 +313,8 @@ html[data-appearance="dark"] .orbit-fallback {
   }
 }
 
-.orbit-nav {
-  z-index: 15;
-  min-height: 3.6rem;
-  padding-bottom: 0.25rem;
-  color: white;
-  border-bottom: 1px solid transparent;
-  transition: transform 170ms var(--ease-grow);
-}
-.orbit-nav[data-hidden]:not(:has(:focus-visible, details[open])) {
-  transform: translateY(-101%);
-}
-.orbit-nav :is([data-quick], .orbit-tools a, button, summary) {
-  color: inherit;
-}
-.orbit-nav:not([data-docked]) :is(.orbit-wing, .orbit-mobile-menu > summary) {
-  text-shadow: 0 1px 2px #081018bf;
-}
-.orbit-nav:not([data-docked]) :is(.orbit-tools, summary) svg {
-  filter: drop-shadow(0 1px 1px #081018b3);
-}
-.orbit-nav .bg-ink,
-.orbit-nav .bg-rule-strong {
-  background-color: currentColor;
-}
-.orbit-nav[data-docked],
-.orbit-mobile-menu[open] nav {
-  background-color: var(--orbit-paper);
-  border-color: var(--orbit-fine);
-  color: var(--orbit-ink);
-}
-.orbit-nav[data-docked] {
-  pointer-events: auto;
-}
 .orbit-stage:focus-visible {
   outline-offset: -3px;
-}
-@media (max-width: 680px) {
-  .orbit-nav {
-    min-height: 3.15rem;
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -469,12 +322,5 @@ html[data-appearance="dark"] .orbit-fallback {
     transition:
       background-color var(--orbit-theme-duration),
       color var(--orbit-theme-duration);
-  }
-  .orbit-nav {
-    transition:
-      transform 170ms var(--ease-grow),
-      background-color var(--orbit-theme-duration),
-      color var(--orbit-theme-duration),
-      border-color var(--orbit-theme-duration);
   }
 }

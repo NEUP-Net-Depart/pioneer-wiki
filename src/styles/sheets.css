@@ -27,14 +27,14 @@
     z-index: -1;
     border: 1px solid var(--color-rule);
     border-radius: 2px;
-    background: #efe8db;
+    background: var(--color-paper-deep);
     box-shadow: var(--shadow-sheet);
   }
   .pw-notebook::before {
     transform: rotate(-0.9deg) translate(-5px, 7px);
   }
   .pw-notebook::after {
-    background: #f1ebdf;
+    background: var(--color-paper-sheet);
     transform: rotate(0.55deg) translate(6px, 4px);
   }
 
@@ -42,7 +42,7 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    border: 1px solid rgb(36 34 30 / 0.16);
+    border: 1px solid var(--color-rule);
     border-radius: 2px;
     background-color: var(--color-paper-sheet);
     /* Foxing and a little warmth toward the edges: old paper, not a flat fill. */
@@ -73,7 +73,7 @@
     bottom: -1px;
     width: 1.75rem;
     height: 1.75rem;
-    background: linear-gradient(315deg, var(--color-paper) 0 49%, #ddd3c0 50%, #f6f1e7 100%);
+    background: linear-gradient(315deg, var(--color-paper) 0 49%, var(--color-rule) 50%, var(--color-paper-sheet) 100%);
     box-shadow: -2px -2px 3px -2px rgb(36 34 30 / 0.25);
     border-top-left-radius: 3px;
     pointer-events: none;
@@ -123,7 +123,7 @@
     display: inline-block;
     min-width: 5rem;
     padding: 0 0.4rem;
-    border-bottom: 1px dotted rgb(36 34 30 / 0.45);
+    border-bottom: 1px dotted var(--color-rule-strong);
     font-family: var(--font-mono);
     font-size: 0.75rem;
     color: var(--color-ink);
@@ -186,7 +186,7 @@
   /* A printer's proof beside the notebook: crop marks at the corners. */
   .pw-proof {
     position: relative;
-    background-color: #f7f3ea;
+    background-color: var(--color-paper-sheet);
     box-shadow: var(--shadow-lifted);
   }
   .pw-proof > i {
@@ -194,7 +194,7 @@
     width: 1.25rem;
     height: 1.25rem;
     pointer-events: none;
-    border-color: rgb(36 34 30 / 0.45);
+    border-color: var(--color-rule-strong);
     border-style: solid;
     border-width: 0;
   }
@@ -229,10 +229,10 @@
     --draft: var(--part, #1f4e86);
     position: relative;
     padding: 1.4rem;
-    background-color: #f4f1ea;
+    background-color: var(--color-paper-sheet);
     border: 2px solid var(--draft);
     box-shadow:
-      inset 0 0 0 5px #f4f1ea,
+      inset 0 0 0 5px var(--color-paper-sheet),
       inset 0 0 0 6px var(--draft),
       var(--shadow-lifted);
     color: var(--color-ink);
@@ -427,7 +427,7 @@
   .pw-stamp-button:active:not(:disabled),
   .pw-stamp-button[data-busy] {
     background: var(--draft, var(--part));
-    color: #f4f1ea;
+    color: var(--color-paper-sheet);
     transform: rotate(-1.5deg) scale(0.95);
   }
   .pw-stamp-button:disabled {
@@ -464,7 +464,7 @@
   /* The office header heads the title block in reversed ink. */
   .pw-titleblock-office {
     background: var(--draft);
-    color: #f4f1ea;
+    color: var(--color-paper-sheet);
   }
   .pw-titleblock-office small {
     color: rgb(244 241 234 / 0.75);

@@ -8,10 +8,10 @@ import type { Lang } from "@/lib/model/types";
  * in the outer loading shell remains operable when that script cannot run. */
 export function StaticOrbitFallback({ lang }: { lang: Lang }) {
   const pathname = usePathname();
-  if (pathname !== "/dev/orbit") return null;
+  if (pathname !== "/") return null;
   const zh = lang === "zh";
   const link = (part: (typeof PARTS)[number]) => (
-    <a href={part.id === "wiki" ? "/#contents" : part.href} key={part.id} data-quick={part.id}>
+    <a href={part.id === "wiki" ? "/museum#contents" : part.href} key={part.id} data-quick={part.id}>
       {part.name[lang]}
     </a>
   );

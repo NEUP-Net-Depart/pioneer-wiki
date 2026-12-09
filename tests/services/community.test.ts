@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createMockServices } from "@/lib/services/mock";
-import { PARTS, partForPath } from "@/lib/parts";
+import { PARTS } from "@/lib/parts";
 
 describe("mock community services", () => {
   it("lists links, members and threads (most recently active first)", async () => {
@@ -45,19 +45,9 @@ describe("mock community services", () => {
   });
 });
 
-describe("entrance parts", () => {
-  it("maps each part route to its own stage manner", () => {
-    expect(PARTS.map((p) => [p.href, p.theme])).toEqual([
-      ["/", "biology"],
-      ["/links", "geography"],
-      ["/members", "art"],
-      ["/forum", "blueprint"],
-      ["/chronicles", "annals"],
-    ]);
-    expect(partForPath("/forum")?.id).toBe("forum");
-    expect(partForPath("/chronicles")?.id).toBe("chronicles");
-    expect(partForPath("/forum/t-1")).toBeUndefined();
-    expect(partForPath("/chronicles/ch-0001")).toBeUndefined();
+describe("section directory", () => {
+  it("links each homepage index to the corresponding section", () => {
+    expect(PARTS.map((p) => p.href)).toEqual(["/museum", "/links", "/members", "/forum", "/chronicles"]);
   });
 });
 

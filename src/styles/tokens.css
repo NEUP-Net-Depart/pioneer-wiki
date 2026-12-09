@@ -16,14 +16,14 @@
   --color-black: #000000;
 
   /* Paper — page background and the archive sheets laid on it. */
-  --color-paper: #e9e1d1;
-  --color-paper-sheet: #f3eee4;
-  --color-paper-deep: #e0d7c5;
+  --color-paper: #f8f8f3;
+  --color-paper-sheet: #f4f5f0;
+  --color-paper-deep: #e9ece7;
 
-  /* Ink — text hierarchy. Contrast on paper: 12.2 / 7.3 / 5.2. */
-  --color-ink: #24221e;
-  --color-ink-2: #4a453c;
-  --color-ink-3: #5c5548;
+  /* Ink — primary text, secondary text and quiet labels. */
+  --color-ink: #1c292b;
+  --color-ink-2: #39494a;
+  --color-ink-3: #526364;
 
   /* Accents from DESIGN_PROMPT.md, each with a text-safe ink variant. */
   --color-moss: #65745a;
@@ -31,14 +31,14 @@
   --color-sage: #9da889;
   --color-brick: #b96a59;
   --color-brick-ink: #94493a;
-  --color-indigo: #34465a;
+  --color-indigo: #176573;
   --color-gold: #b99a63;
   --color-gold-ink: #6e5829;
 
   /* Lines and marks. */
-  --color-rule: rgb(36 34 30 / 0.14);
-  --color-rule-strong: rgb(36 34 30 / 0.3);
-  --color-mark: rgb(185 154 99 / 0.34);
+  --color-rule: #c1ccca;
+  --color-rule-strong: #8e9c9c;
+  --color-mark: rgb(23 101 115 / 0.20);
   --color-veil: rgb(36 34 30 / 0.28);
 
   /* Radii: archive sheets are almost square-cornered. */

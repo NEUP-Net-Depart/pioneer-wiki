@@ -17,7 +17,7 @@ const coordinates: Record<PartId, [number, number]> = {
 export const destinations = PARTS.map((part) => ({
   id: part.id,
   name: part.name,
-  href: part.id === "wiki" ? "/#contents" : part.href,
+  href: part.id === "wiki" ? "/museum#contents" : part.href,
   longitude: radians(coordinates[part.id][0]),
   latitude: radians(coordinates[part.id][1]),
 }));

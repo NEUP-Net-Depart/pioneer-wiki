@@ -1,52 +1,13 @@
-/* A complete table stays in place beneath the removable specimen card. */
-.oc-scene.oc-atlas {
+.element-display {
   --line-a: #a0a5a8;
   --line-b: #aeb1b3;
   --line-c: #8d9294;
-  aspect-ratio: auto;
-  max-height: none;
-  overflow: visible;
-  background: transparent;
-  container-type: inline-size;
-  line-height: 1.5;
-}
-.oc-scene.oc-atlas::after {
-  content: none;
-}
-.oc-atlas-back {
-  border: 1px solid var(--case-line);
-  border-radius: 7px;
-  background: var(--orbit-paper);
-}
-.oc-atlas-back .oc-ui-head {
-  padding: 0.68rem clamp(14px, 2.6cqi, 32px);
-}
-.oc-table-scroll {
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--orbit-fine) transparent;
-}
-.oc-mesh {
-  display: grid;
-  min-width: 36rem;
-  grid-template-columns: 1.05rem repeat(18, minmax(0, 1fr));
-  grid-template-rows: 1rem repeat(7, auto) 0.25rem repeat(2, auto);
-  align-items: stretch;
-  gap: clamp(2px, 0.38cqi, 5px);
-  padding: clamp(12px, 2.4cqi, 28px) clamp(12px, 2.4cqi, 28px) clamp(18px, 2.7cqi, 32px) 0.4rem;
-}
-.oc-axis,
-.oc-series {
-  align-self: center;
-  text-align: center;
-  color: var(--orbit-muted);
-  font: 450 clamp(9px, 1.08cqi, 13px)/1.1 var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-.oc-series {
-  text-align: end;
-  padding-inline-end: 0.6rem;
+  --orbit-paper: var(--color-paper);
+  --orbit-ink: var(--color-ink);
+  --orbit-muted: var(--color-ink-3);
+  --orbit-theme-duration: var(--dur-base);
+  --case-line: color-mix(in srgb, var(--color-paper) 77%, var(--color-ink));
+  --feature-face: var(--font-source-sans), "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
 }
 .oc-atlas-readout {
   grid-column: 4 / 14;
@@ -105,7 +66,7 @@
 .oc-tile b {
   font-weight: 520;
 }
-.oc-tile:is(:focus-visible, [aria-expanded="true"]) {
+.oc-tile:focus-visible {
   z-index: 1;
   border-color: color-mix(in oklab, var(--line-a) 70%, var(--orbit-ink));
   background-color: color-mix(in oklab, var(--line-a) 12%, var(--orbit-paper));
@@ -123,6 +84,22 @@
     background-color: color-mix(in oklab, var(--line-a) 12%, var(--orbit-paper));
     box-shadow: none;
   }
+}
+.oc-tile:is([aria-expanded="true"], [aria-pressed="true"]) {
+  --selected-color: oklch(from var(--line-a) min(l, 0.52) c h);
+  z-index: 1;
+  color: white;
+  background-color: var(--selected-color);
+  border-color: var(--selected-color);
+  box-shadow: none;
+}
+html[data-appearance="dark"] .oc-tile:is([aria-expanded="true"], [aria-pressed="true"]) {
+  color: var(--selected-color);
+  background-color: white;
+  border-color: white;
+}
+.oc-tile:is([aria-expanded="true"], [aria-pressed="true"]) :is(small, b, .oc-tile-decay) {
+  color: inherit;
 }
 .oc-atlas-front {
   position: absolute;
@@ -498,9 +475,6 @@ html[data-appearance="dark"] :is(.oc-edge-tracks, .oc-rim-tracks) {
   }
 }
 @media (pointer: coarse) {
-  .oc-mesh {
-    min-width: 47rem;
-  }
   .oc-card-head button {
     min-height: 42px;
   }
@@ -591,7 +565,7 @@ html[data-appearance="dark"] :is(.oc-edge-tracks, .oc-rim-tracks) {
   .oc-tracks path {
     transition: stroke var(--orbit-theme-duration);
   }
-  .oc-atlas :is(.oc-axis, .oc-card-head, .oc-atomic-line, .oc-spectrum, .oc-element-name, p, .oc-tile small) {
+  .element-display :is(.oc-axis, .oc-card-head, .oc-atomic-line, .oc-spectrum, .oc-element-name, p, .oc-tile small) {
     transition:
       color var(--orbit-theme-duration),
       border-color var(--orbit-theme-duration);
@@ -606,4 +580,14 @@ html[data-appearance="dark"] :is(.oc-edge-tracks, .oc-rim-tracks) {
       opacity 160ms ease,
       visibility 0s linear 160ms;
   }
+}
+.oc-atlas .oc-topic-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25em;
+}
+.oc-topic-link svg { flex-shrink: 0; }
+.oc-atlas .oc-topic-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
 }

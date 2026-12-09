@@ -11,7 +11,7 @@ import { getServices } from "@/lib/services";
 export async function GET(request: NextRequest, { params }: RouteContext<"/domains/[domain]">) {
   const { domain } = await params;
   const target = LEGACY_DOMAINS[domain as DomainId];
-  if (!target) return NextResponse.redirect(new URL("/#contents", request.url), 308);
+  if (!target) return NextResponse.redirect(new URL("/museum#contents", request.url), 308);
   const { taxonomy } = getServices();
   // Follow a later rename: the stable id resolves to the taxon's current slug.
   const taxon = target.kind === "family" ? await taxonomy.getFamily(target.id) : await taxonomy.getCategory(target.id);

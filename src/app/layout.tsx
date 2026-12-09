@@ -24,13 +24,18 @@ export async function generateViewport(): Promise<Viewport> {
   return { themeColor: themeColors[appearance] };
 }
 
-/**
- * Runs before first paint: `data-js` (an attribute React does not manage, so
- * hydration keeps it) lets scroll reveals hide content that JS will
- * reveal (never without JS); `data-overture="play"` arms the opening montage on
- * the first home visit. Direct catalogue links and reduced motion skip the montage.
- */
-const BOOT = `(function(){var d=document.documentElement;d.setAttribute("data-js","");try{if(location.pathname==="/"&&location.hash!=="#contents"&&!sessionStorage.getItem("pw:overture")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.overture="play"}catch(e){}})();`;
+/** Enable progressive reveals and forward legacy catalogue bookmarks before first paint. */
+const BOOT = `(function(){
+  var root=document.documentElement;
+  root.setAttribute("data-js","");
+  function oldContents(url){
+    if(url.pathname!=="/"||url.hash!=="#contents")return false;
+    location.replace("/museum"+url.search+"#contents");
+    return true;
+  }
+  if(oldContents(location))return;
+  window.addEventListener("hashchange",function(event){oldContents(new URL(event.newURL))});
+})();`;
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const lang = await getLang();
@@ -38,12 +43,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const textOnly = preferences.get(READING_COOKIE)?.value === "text";
   const appearance = readAppearance(preferences.get(APPEARANCE_COOKIE)?.value);
   const services = getServices();
-  const [account, user, entries] = await Promise.all([
-    services.auth.getCurrentAccount(),
-    services.auth.getCurrentUser(),
-    // A failing data store must not take the whole shell down; pages report their own errors.
-    services.entries.listEntries().catch(() => []),
-  ]);
+  const [account, user] = await Promise.all([services.auth.getCurrentAccount(), services.auth.getCurrentUser()]);
   // The page the signed-in account owns, for the header's "Me" entry (archived pages included: the owner still sees them).
   const me = account?.memberId
     ? await services.community.getMember(account.memberId, { includeArchived: true }).catch(() => null)
@@ -65,7 +65,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <LanguageProvider initialLang={lang}>
           <AppearanceProvider initial={appearance}>
             <ReadingProvider initialTextOnly={textOnly}>
-              <ArchiveShell lang={lang} account={account} user={user} me={me} entryCount={entries.length}>
+              <ArchiveShell lang={lang} account={account} user={user} me={me}>
                 {children}
               </ArchiveShell>
             </ReadingProvider>

@@ -42,6 +42,7 @@
 > 已发布插图的许可见 [插图许可证 / Illustration licence](LICENSE-ILLUSTRATIONS.md)。
 
 <table align="center">
+  <caption>已归档的栏目封面 · Archived section covers</caption>
   <tr>
     <td align="center"><sub>I · 博物 Wiki · Natural history</sub></td>
     <td align="center"><img src="public/stage/geography.webp" width="180" alt="Geography entrance: layered coast, compass and lighthouse" /><br /><sub>II · 友链 Links · Geography</sub></td>
@@ -87,7 +88,7 @@
 
 算法、系统与概念之间有怎样的联系？Pioneer Wiki 用自然史图鉴的方式整理计算机科学：为条目记录尺度、角色、来源和关系，让阅读既能深入一份档案，也能沿着关联继续探索。
 
-这是一座使用 Next.js App Router 构建的中英双语知识维基，也是供成员展示作品、交流和记录活动的共同空间。五个入口分别借用博物、地理、艺术、蓝图与编年册的视觉语言，将知识与参与者放在同一份目录里。
+这是一座使用 Next.js App Router 构建的中英双语知识维基，也是供成员展示作品、交流和记录活动的共同空间。首页 `/` 的星球标记和栏目索引可直接打开五个栏目。各页底部共用分栏站点目录。
 
 条目保留双语正文、来源、作者和版本历史。公共读者只读取已发布修订；作者可以继续编写自己的草稿，管理员负责审核与发布。
 
@@ -95,7 +96,7 @@
 
 | 部分 | 路由 | 内容组织方式 |
 | --- | --- | --- |
-| I · 博物 Wiki | `/` | 按领域、尺度、角色与关系浏览条目 |
+| I · 博物 Wiki | `/museum` | 通过元素周期表浏览知识专题和文章 |
 | II · 友链 Links | `/links` | 以地理图志方式维护外部站点目录 |
 | III · 成员 Members | `/members` | 成员名录与个人档案页 |
 | IV · 交流 Forum | `/forum` | 主题、回复和分类讨论 |
@@ -303,7 +304,7 @@ supabase/migrations/      数据库与 Row Level Security 迁移
 
 How do algorithms, systems and concepts connect? Pioneer Wiki catalogues computer science as a natural history, recording each entry's scale, role, sources and relations. Read an individual archive, then follow its connections into the wider subject.
 
-Built with the Next.js App Router, this bilingual wiki also gives members a shared space for projects, discussions and records of activity. Its five entrances draw on natural history, geography, fine art, blueprints and annals to bring knowledge and its contributors into one catalogue.
+Built with the Next.js App Router, this bilingual wiki also gives members a shared space for projects, discussions and records of activity. The planet markers and navigation on the home page (`/`) open the five sections directly. A shared footer lists the site destinations.
 
 Entries retain bilingual bodies, sources, authors and revision history. Public readers see published revisions; authors continue their own drafts, while administrators review and publish them.
 
@@ -311,7 +312,7 @@ Entries retain bilingual bodies, sources, authors and revision history. Public r
 
 | Area | Route | Organisation |
 | --- | --- | --- |
-| I · Wiki | `/` | Entries by domain, scale, role and relation |
+| I · Wiki | `/museum` | Knowledge topics and articles, indexed by the periodic table |
 | II · Links | `/links` | An external-site directory presented as a gazetteer |
 | III · Members | `/members` | Member index and individual profile pages |
 | IV · Forum | `/forum` | Categorised threads and replies |

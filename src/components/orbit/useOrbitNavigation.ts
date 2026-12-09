@@ -4,13 +4,13 @@ import { useEffect, type RefObject } from "react";
 import { createView } from "@/lib/orbit/projection";
 
 export function useOrbitNavigation(
-  navigation: RefObject<HTMLDivElement | null>,
-  stage: RefObject<HTMLDivElement | null>,
+  navigation: RefObject<HTMLElement | null>,
+  stage?: RefObject<HTMLDivElement | null>,
 ) {
   useEffect(() => {
     const nav = navigation.current;
-    const surface = stage.current;
-    if (!nav || !surface) return;
+    const surface = stage?.current;
+    if (!nav) return;
     const bar = nav;
     const photo = surface;
     const wings = Array.from(bar.querySelectorAll<HTMLElement>(".orbit-wing, .orbit-mobile-menu > summary"));
@@ -23,10 +23,14 @@ export function useOrbitNavigation(
 
     function paint() {
       bar.toggleAttribute("data-hidden", hidden);
-      bar.toggleAttribute("data-docked", window.scrollY >= horizon);
+      bar.toggleAttribute("data-docked", !photo || window.scrollY >= horizon);
     }
 
     function measure() {
+      if (!photo) {
+        paint();
+        return;
+      }
       const box = photo.getBoundingClientRect();
       const view = createView(box.width, box.height);
       const middle = box.left + box.width / 2;
@@ -97,7 +101,8 @@ export function useOrbitNavigation(
     window.addEventListener("pointercancel", endPointer, options);
     window.addEventListener("blur", endPointer, options);
     const observer = new ResizeObserver(measure);
-    [bar, photo, ...wings].forEach((node) => observer.observe(node));
+    if (photo) observer.observe(photo);
+    [bar, ...wings].forEach((node) => observer.observe(node));
     measure();
     return () => {
       observer.disconnect();

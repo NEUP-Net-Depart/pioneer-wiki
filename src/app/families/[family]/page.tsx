@@ -51,7 +51,7 @@ export default async function FamilyPage({ params }: PageProps<"/families/[famil
       <RunningHead
         left={
           <>
-            <Link href="/#contents" className="no-underline hover:text-ink">
+            <Link href="/museum#contents" className="no-underline hover:text-ink">
               {t("book.contents")}
             </Link>{" "}
             · {zh ? "科" : "Family"} {numeral}

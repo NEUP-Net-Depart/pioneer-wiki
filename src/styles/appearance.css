@@ -17,22 +17,22 @@
 }
 :root[data-appearance="dark"] {
   color-scheme: dark;
-  --color-paper: #121618;
-  --color-paper-sheet: #1e2527;
-  --color-paper-deep: #293032;
-  --color-ink: #e7e9e6;
-  --color-ink-2: #c9cdca;
-  --color-ink-3: #abb4b1;
+  --color-paper: #000000;
+  --color-paper-sheet: #101314;
+  --color-paper-deep: #1b2021;
+  --color-ink: #e4e7e5;
+  --color-ink-2: #c8cfce;
+  --color-ink-3: #a5b0b0;
   --color-moss: #a9b79b;
   --color-moss-ink: #bdcba8;
   --color-sage: #a8b6a1;
   --color-brick: #d69e89;
   --color-brick-ink: #e4ab99;
-  --color-indigo: #9fc5d5;
+  --color-indigo: #99c7cf;
   --color-gold: #c3af86;
   --color-gold-ink: #d7be92;
-  --color-rule: rgb(229 237 231 / 0.19);
-  --color-rule-strong: rgb(229 237 231 / 0.36);
+  --color-rule: #3b4548;
+  --color-rule-strong: #627073;
   --color-veil: rgb(0 5 9 / 0.67);
   --color-mark: rgb(133 178 183 / 0.31);
   --accent: rgb(225 235 231 / 0.09);
@@ -92,16 +92,4 @@
 }
 [data-appearance="dark"] .atlas-focus-loupe {
   mix-blend-mode: normal;
-}
-[data-appearance="dark"] :is(.pw-proof, .pw-drafting, .pw-notebook-sheet) {
-  background-color: var(--color-paper-sheet);
-}
-[data-appearance="dark"] .pw-drafting {
-  box-shadow:
-    inset 0 0 0 5px var(--color-paper-sheet),
-    var(--shadow-sheet);
-}
-[data-appearance="dark"] .pw-notebook::before,
-[data-appearance="dark"] .pw-notebook::after {
-  background: var(--color-paper-deep);
 }

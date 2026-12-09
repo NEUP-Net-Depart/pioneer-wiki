@@ -9,7 +9,11 @@ import type { MessageKey } from "@/lib/i18n/dictionary";
 
 /** The five parts; the museum link opens its catalogue directly. */
 export const NAV_ITEMS: Array<{ href: string; key: MessageKey; match: (p: string) => boolean }> = [
-  { href: "/#contents", key: "nav.index", match: (p) => p === "/" || /^\/(domains|entries|editor)(\/|$)/.test(p) },
+  {
+    href: "/museum#contents",
+    key: "nav.index",
+    match: (p) => p === "/museum" || /^\/(domains|families|categories|entries|editor)(\/|$)/.test(p),
+  },
   { href: "/links", key: "nav.links", match: (p) => p.startsWith("/links") },
   { href: "/members", key: "nav.members", match: (p) => p.startsWith("/members") },
   { href: "/forum", key: "nav.forum", match: (p) => p.startsWith("/forum") },

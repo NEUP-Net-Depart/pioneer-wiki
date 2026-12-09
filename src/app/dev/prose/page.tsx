@@ -7,11 +7,11 @@ export const metadata: Metadata = { title: "Prose specimen 样张", robots: { in
 
 /** Every Markdown element the article body supports, in one place — the stable review entry for typography. */
 const SPECIMEN = `:::zh
-**样张**用来检查正文里每一种元素的排版：段落、\`行内代码\`、[链接](/#contents)、脚注[^1]、列表、引用、表格、代码、公式与分隔。
+**样张**用来检查正文里每一种元素的排版：段落、\`行内代码\`、[链接](/museum#contents)、脚注[^1]、列表、引用、表格、代码、公式与分隔。
 :::
 
 :::en
-This **specimen** exercises every element an entry body may contain: paragraphs, \`inline code\`, [links](/#contents), footnotes[^1], lists, quotations, tables, code, maths and breaks.
+This **specimen** exercises every element an entry body may contain: paragraphs, \`inline code\`, [links](/museum#contents), footnotes[^1], lists, quotations, tables, code, maths and breaks.
 :::
 
 ## 列表 | Lists

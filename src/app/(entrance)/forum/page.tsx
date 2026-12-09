@@ -40,15 +40,15 @@ export default async function ForumPart({ searchParams }: PageProps<"/forum">) {
   };
 
   return (
-    <div data-part="forum" className="mt-(--space-block) flex flex-col gap-8">
+    <div data-part="forum" className="flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-6 border-b-2 border-part pb-4">
         <div>
           <p className="font-mono text-meta tracking-[0.18em] text-part-ink uppercase">
             {zh ? "交流 · 讨论区" : "Forum · Discussions"}
           </p>
-          <h2 className="mt-2 font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-none tracking-[-0.03em]">
+          <h1 className="mt-2 font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-none tracking-[-0.03em]">
             {zh ? "讨论" : "Discussions"}
-          </h2>
+          </h1>
           <p className="mt-3 max-w-prose text-small text-ink-2">
             {zh
               ? "提问、分享作品、讨论条目或站务。讨论条目时写上编号，例如 PW-0001。"
