@@ -1,9 +1,8 @@
-import Image from "next/image";
-import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import type { Lang } from "@/lib/model/types";
 import { families, type AtlasFamily, type AtlasElement } from "@/lib/periodic/catalogue";
 
-import { moveElementFocus } from "./moveElementFocus";
+import { ElementTile, tileBySymbol } from "./ElementDisplay";
 
 export interface Target {
   family: AtlasFamily;
@@ -11,6 +10,7 @@ export interface Target {
 }
 
 export interface Selection extends Target {
+  pending?: AtlasElement;
   element?: AtlasElement;
 }
 
@@ -25,8 +25,7 @@ function gridPosition(column: number, row: number): CSSProperties {
   return {
     gridColumn: column + 1,
     gridRow: row + (row > 7 ? 2 : 1),
-    "--ink-delay": `${column * 7 + row * 8}ms`,
-  } as CSSProperties;
+  };
 }
 
 function middle(family: AtlasFamily) {
@@ -43,14 +42,11 @@ export function PeriodicPlate({ lang, selection, onChoose }: Props) {
   const zh = lang === "zh";
   const viewport = useRef<HTMLDivElement>(null);
   const mesh = useRef<HTMLDivElement>(null);
-  const instrument = useRef<HTMLDivElement>(null);
-  const masthead = useRef<HTMLDivElement>(null);
-  const beam = useRef<SVGLineElement>(null);
   const [preview, setPreview] = useState<Target | null>(null);
   const [tabStop, setTabStop] = useState("H");
   const subject = selection ?? preview;
-  const mark = subject?.anchor;
-  const visibleElement = selection?.element ?? mark;
+  const mark = selection?.anchor;
+  const focused = selection?.element;
   const active = subject?.family;
 
   useLayoutEffect(() => {
@@ -66,22 +62,10 @@ export function PeriodicPlate({ lang, selection, onChoose }: Props) {
       }
       const x = tile.offsetLeft + tile.offsetWidth / 2;
       const y = tile.offsetTop + tile.offsetHeight / 2;
-      const head = masthead.current;
-      const loupe = instrument.current;
-      if (head && loupe && beam.current) {
-        beam.current.setAttribute("x1", String(head.offsetLeft + loupe.offsetLeft + loupe.offsetWidth * 0.38));
-        beam.current.setAttribute("y1", String(head.offsetTop + loupe.offsetTop + loupe.offsetHeight * 0.28));
-        beam.current.setAttribute("x2", String(x));
-        beam.current.setAttribute("y2", String(y));
-      }
-      if (!selection) {
-        board.style.transform = "";
-        return;
-      }
       // Measure the untransformed tile so repeated zooms and resizes never compound.
       frame.scrollLeft = 0;
       const compact = window.matchMedia("(max-width: 760px)").matches;
-      const scale = selection.element ? 2.85 : 1.42;
+      const scale = focused ? 2.85 : 1.42;
       const tx = frame.clientWidth * (compact ? 0.5 : 0.26) - scale * x;
       const ty = frame.clientHeight * 0.5 - scale * y;
       board.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
@@ -91,21 +75,7 @@ export function PeriodicPlate({ lang, selection, onChoose }: Props) {
     observer.observe(frame);
     observer.observe(board);
     return () => observer.disconnect();
-  }, [selection, mark]);
-
-  function point(event: PointerEvent<HTMLDivElement>) {
-    if (
-      selection ||
-      event.pointerType !== "mouse" ||
-      !instrument.current ||
-      !window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches
-    )
-      return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    instrument.current.style.transform = `translate3d(${x * 13}px, ${y * 8}px, 0) rotate(${x * 6}deg)`;
-  }
+  }, [mark, focused]);
 
   function previewTile(family: AtlasFamily, element: AtlasElement) {
     if (!selection) setPreview({ family, anchor: element });
@@ -116,51 +86,32 @@ export function PeriodicPlate({ lang, selection, onChoose }: Props) {
       <div
         ref={mesh}
         className="atlas-mesh"
-        onPointerMove={point}
-        onPointerLeave={() => {
-          setPreview(null);
-          if (instrument.current) instrument.current.style.transform = "";
-        }}
+        onPointerLeave={() => setPreview(null)}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setPreview(null);
         }}
         data-lit={active ? "" : undefined}
       >
-        <div className="atlas-cartouche" ref={masthead}>
-          <div className="atlas-title-block">
-            <p className="atlas-edition">
-              {zh ? "博物图谱" : "Museum folio"} <span aria-hidden="true">/</span> 118
-            </p>
-            <h2>{zh ? "知识元素表" : "Periodic Atlas"}</h2>
-            <p className="atlas-countertitle" lang={zh ? "en" : "zh-CN"}>
-              {zh ? "Periodic Atlas of Knowledge" : "知识元素表"}
-            </p>
-            <p className="atlas-caption" data-discipline={active?.discipline}>
-              {active
-                ? active.field[lang]
-                : zh
-                  ? "悬停辨认领域，点击聚焦"
-                  : "Hover to identify a field. Click to focus."}
-            </p>
-          </div>
-          <div className="atlas-instrument" ref={instrument} aria-hidden="true">
-            <Image
-              src="/periodic/brass-loupe.webp"
-              width={640}
-              height={640}
-              sizes="(max-width: 760px) 106px, 170px"
-              unoptimized
-              alt=""
-              draggable={false}
-            />
-            <span className="atlas-glass" data-discipline={active?.discipline}>
-              {visibleElement?.symbol ?? "P"}
-            </span>
-          </div>
+        <div
+          className="atlas-cartouche oc-atlas-readout"
+          aria-hidden="true"
+          style={preview && !selection ? tileBySymbol.get(preview.anchor.symbol)?.light : undefined}
+        >
+          {preview && !selection ? (
+            <>
+              <span className="oc-readout-symbol">{preview.anchor.symbol}</span>
+              <div>
+                <small>{preview.family.field[lang]}</small>
+                <strong>{preview.anchor.topic[lang]}</strong>
+              </div>
+            </>
+          ) : (
+            <div>
+              <strong>{zh ? "知识元素周期表" : "Periodic Atlas of Knowledge"}</strong>
+              <small>{zh ? "选择家族，再探索元素专题" : "Choose a family, then explore its topics"}</small>
+            </div>
+          )}
         </div>
-        <svg className="atlas-sightline" data-discipline={active?.discipline} aria-hidden="true">
-          <line ref={beam} x1="0" y1="0" x2="0" y2="0" />
-        </svg>
         {Array.from({ length: 7 }, (_, i) => (
           <span
             key={i}
@@ -217,19 +168,16 @@ export function PeriodicPlate({ lang, selection, onChoose }: Props) {
                 </button>
               )}
               {family.elements.map((element) => (
-                <button
+                <ElementTile
                   key={element.symbol}
-                  type="button"
+                  tile={tileBySymbol.get(element.symbol)!}
+                  lang={lang}
                   className="atlas-tile"
-                  style={gridPosition(element.column, element.row)}
-                  data-slot={`${element.column}-${element.row}`}
-                  data-symbol={element.symbol}
-                  data-discipline={family.discipline}
                   data-active={lit || undefined}
-                  data-target={mark?.number === element.number || undefined}
+                  aria-expanded={focused === element}
+                  aria-pressed={selection && !focused ? selection.pending === element : undefined}
+                  aria-controls={focused === element ? "atlas-inspector" : undefined}
                   tabIndex={!selection && tabStop === element.symbol ? 0 : -1}
-                  aria-label={`${element.number} · ${element.symbol} ${element.name[lang]} · ${element.topic[lang]}`}
-                  onKeyDown={(event) => moveElementFocus(event, element)}
                   onFocus={() => {
                     setTabStop(element.symbol);
                     previewTile(family, element);
@@ -238,11 +186,7 @@ export function PeriodicPlate({ lang, selection, onChoose }: Props) {
                     if (event.pointerType === "mouse") previewTile(family, element);
                   }}
                   onClick={() => onChoose(family, element)}
-                >
-                  <span className="atlas-atomic">{element.number}</span>
-                  <strong>{element.symbol}</strong>
-                  <span className="atlas-chemical">{element.name[lang]}</span>
-                </button>
+                />
               ))}
             </Fragment>
           );
