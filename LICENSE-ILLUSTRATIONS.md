@@ -10,6 +10,8 @@ https://creativecommons.org/licenses/by/4.0/). The following inventory includes 
 - `public/vignettes/` — vignettes, phylum emblems, theme sets, bookplate emblems and frames
 - `public/stage/` — the entrance plates, including the archived forest scene
 - `public/overture/` — the opening-titles montage
+- `public/periodic/` — the brass loupe and paper fibre used by the interactive periodic atlas (OpenAI ImageGen; prompts and credit in `public/periodic/manifest.json`)
+- `public/orbit/` — original orbital photographs and edge-conditioned continuous planetary and lunar surfaces for the home demo (OpenAI ImageGen; credits and source inventory in `public/orbit/manifest.json`, panel prompts and edge references in `public/orbit/belt/generation.json`)
 - `public/bookplate/` — marbled endpapers
 - `public/catalogue/` — the archived family, genus and species plates
 

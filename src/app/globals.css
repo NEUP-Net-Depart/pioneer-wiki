@@ -13,11 +13,12 @@
 @import "../styles/sheets.css";
 @import "../styles/bookplate.css";
 @import "../styles/taxonomy.css";
+@import "../styles/periodic.css";
 @import "../styles/chart.css";
 @import "../styles/office.css";
+@import "../styles/appearance.css";
 
-/* Light paper only for now; `dark:` utilities in shadcn primitives stay inert. */
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is([data-appearance="dark"] *));
 
 /*
  * shadcn/ui semantic colours, mapped onto Pioneer tokens so stock primitives

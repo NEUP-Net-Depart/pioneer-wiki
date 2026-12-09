@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
+import { APPEARANCE_COOKIE, readAppearance, themeColors } from "@/lib/appearance";
+import { AppearanceProvider } from "@/components/shell/Appearance";
 import "@fontsource/noto-serif-sc/600.css";
 import "katex/dist/katex.min.css";
 import "./globals.css";
@@ -17,21 +19,24 @@ export const metadata: Metadata = {
   description: "A bilingual natural history of computer science. 一座按尺度、角色与关系编目的计算机科学博物馆。",
 };
 
-export const viewport: Viewport = {
-  themeColor: "#e9e1d1",
-};
+export async function generateViewport(): Promise<Viewport> {
+  const appearance = readAppearance((await cookies()).get(APPEARANCE_COOKIE)?.value);
+  return { themeColor: themeColors[appearance] };
+}
 
 /**
  * Runs before first paint: `data-js` (an attribute React does not manage, so
  * hydration keeps it) lets scroll reveals hide content that JS will
  * reveal (never without JS); `data-overture="play"` arms the opening montage on
- * the first home visit of a session unless the reader prefers reduced motion.
+ * the first home visit. Direct catalogue links and reduced motion skip the montage.
  */
-const BOOT = `(function(){var d=document.documentElement;d.setAttribute("data-js","");try{if(location.pathname==="/"&&!sessionStorage.getItem("pw:overture")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.overture="play"}catch(e){}})();`;
+const BOOT = `(function(){var d=document.documentElement;d.setAttribute("data-js","");try{if(location.pathname==="/"&&location.hash!=="#contents"&&!sessionStorage.getItem("pw:overture")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.overture="play"}catch(e){}})();`;
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const lang = await getLang();
-  const textOnly = (await cookies()).get(READING_COOKIE)?.value === "text";
+  const preferences = await cookies();
+  const textOnly = preferences.get(READING_COOKIE)?.value === "text";
+  const appearance = readAppearance(preferences.get(APPEARANCE_COOKIE)?.value);
   const services = getServices();
   const [account, user, entries] = await Promise.all([
     services.auth.getCurrentAccount(),
@@ -47,6 +52,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang={lang === "zh" ? "zh-CN" : "en"}
+      data-appearance={appearance}
       data-reading={textOnly ? "text" : "illustrated"}
       className={`${newsreader.variable} ${sourceSans.variable} ${plexMono.variable} ${fell.variable}`}
       suppressHydrationWarning
@@ -57,11 +63,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <PlateTones />
         <LanguageProvider initialLang={lang}>
-          <ReadingProvider initialTextOnly={textOnly}>
-            <ArchiveShell lang={lang} account={account} user={user} me={me} entryCount={entries.length}>
-              {children}
-            </ArchiveShell>
-          </ReadingProvider>
+          <AppearanceProvider initial={appearance}>
+            <ReadingProvider initialTextOnly={textOnly}>
+              <ArchiveShell lang={lang} account={account} user={user} me={me} entryCount={entries.length}>
+                {children}
+              </ArchiveShell>
+            </ReadingProvider>
+          </AppearanceProvider>
         </LanguageProvider>
       </body>
     </html>

@@ -1,0 +1,107 @@
+.pw-appearance {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  flex: none;
+  cursor: pointer;
+  color: var(--color-ink-2);
+  border-radius: 50%;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pw-appearance:hover {
+    color: var(--color-ink);
+    background: color-mix(in srgb, currentColor 8%, transparent);
+  }
+}
+:root[data-appearance="dark"] {
+  color-scheme: dark;
+  --color-paper: #121618;
+  --color-paper-sheet: #1e2527;
+  --color-paper-deep: #293032;
+  --color-ink: #e7e9e6;
+  --color-ink-2: #c9cdca;
+  --color-ink-3: #abb4b1;
+  --color-moss: #a9b79b;
+  --color-moss-ink: #bdcba8;
+  --color-sage: #a8b6a1;
+  --color-brick: #d69e89;
+  --color-brick-ink: #e4ab99;
+  --color-indigo: #9fc5d5;
+  --color-gold: #c3af86;
+  --color-gold-ink: #d7be92;
+  --color-rule: rgb(229 237 231 / 0.19);
+  --color-rule-strong: rgb(229 237 231 / 0.36);
+  --color-veil: rgb(0 5 9 / 0.67);
+  --color-mark: rgb(133 178 183 / 0.31);
+  --accent: rgb(225 235 231 / 0.09);
+  --rule-ink: linear-gradient(var(--color-rule), var(--color-rule));
+  --rule-ink-strong: linear-gradient(var(--color-rule-strong), var(--color-rule-strong));
+}
+[data-appearance="dark"] [data-part="links"] {
+  --part: #85bdc9;
+  --part-ink: #b0dbe2;
+}
+[data-appearance="dark"] [data-part="members"] {
+  --part: #d994b1;
+  --part-ink: #edb3c9;
+}
+[data-appearance="dark"] [data-part="forum"] {
+  --part: #8bbde5;
+  --part-ink: #a6cfee;
+}
+[data-appearance="dark"] [data-part="chronicles"] {
+  --part: #c8aa80;
+  --part-ink: #e0c29d;
+}
+[data-appearance="dark"] [data-part] {
+  --part-wash: color-mix(in srgb, var(--part) 9%, transparent);
+}
+[data-appearance="dark"] [data-phylum] {
+  --phylum-ink: color-mix(in srgb, var(--phylum) 42%, #fff);
+}
+[data-appearance="dark"] .pw-chart {
+  --chart-land: #293437;
+}
+[data-appearance="dark"] .pw-atlas {
+  --atlas-tint: var(--color-paper-deep);
+}
+[data-appearance="dark"] .pw-atlas [data-discipline="computing"] {
+  --atlas-ink: #a3d8d4;
+  --atlas-tint: #264446;
+}
+[data-appearance="dark"] .pw-atlas [data-discipline="nature"] {
+  --atlas-ink: #c4d6a6;
+  --atlas-tint: #35402e;
+}
+[data-appearance="dark"] .pw-atlas [data-discipline="humanities"] {
+  --atlas-ink: #edc3a6;
+  --atlas-tint: #4c3c32;
+}
+[data-appearance="dark"] .pw-atlas [data-discipline="arts"] {
+  --atlas-ink: #ddbfdb;
+  --atlas-tint: #443849;
+}
+[data-appearance="dark"] .pw-atlas [data-discipline="engineering"] {
+  --atlas-ink: #ebd29d;
+  --atlas-tint: #4b402c;
+}
+[data-appearance="dark"] .atlas-tile[data-target] {
+  color: #172125;
+}
+[data-appearance="dark"] .atlas-focus-loupe {
+  mix-blend-mode: normal;
+}
+[data-appearance="dark"] :is(.pw-proof, .pw-drafting, .pw-notebook-sheet) {
+  background-color: var(--color-paper-sheet);
+}
+[data-appearance="dark"] .pw-drafting {
+  box-shadow:
+    inset 0 0 0 5px var(--color-paper-sheet),
+    var(--shadow-sheet);
+}
+[data-appearance="dark"] .pw-notebook::before,
+[data-appearance="dark"] .pw-notebook::after {
+  background: var(--color-paper-deep);
+}

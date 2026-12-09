@@ -126,6 +126,7 @@ export function EntranceStage({
     <section
       aria-labelledby="stage-title"
       data-text-only={!f || undefined}
+      data-atlas={part.id === "wiki" || undefined}
       data-dark={dark || undefined}
       className="pw-stage relative -mt-8 ml-[calc(50%-50vw)] w-screen overflow-hidden sm:-mt-10"
       style={

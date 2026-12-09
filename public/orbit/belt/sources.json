@@ -1,0 +1,520 @@
+{
+  "generator": "OpenAI ImageGen (built-in)",
+  "credit": "Pioneer Wiki · 先锋维基 (github.com/puresky271)",
+  "license": "CC BY 4.0",
+  "panelWidth": 1728,
+  "overlap": 288,
+  "feather": 20,
+  "worlds": {
+    "day": {
+      "sources": [
+        {
+          "id": 0,
+          "source": "day/0.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "3a078b4fbfec5241c8ba6518c9ce89ee79ae7a3b7f1ec761c593b12c5d0469d4",
+          "neighbours": []
+        },
+        {
+          "id": 1,
+          "source": "day/1.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "3d1596de7becde5437d28e70b675b2a43006e6e23ecb0f8928adcf2de71fbca4",
+          "neighbours": [
+            0
+          ]
+        },
+        {
+          "id": 2,
+          "source": "day/2.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "d3813ea73c3fc21e87a010f3156b0bcb71544e15159c281a61faeb8769b8475e",
+          "neighbours": [
+            1
+          ]
+        },
+        {
+          "id": 3,
+          "source": "day/3.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "0f4262a38dd35059cdf2347a9ad430f20c0e28a0a8ded2c08eb687a9abd5c297",
+          "neighbours": [
+            2
+          ]
+        },
+        {
+          "id": 4,
+          "source": "day/4.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "9c4de0a4b6518d7815806380ca024c0fa5244936edea0dea74f9ed7114d32200",
+          "neighbours": [
+            3
+          ]
+        },
+        {
+          "id": 5,
+          "source": "day/5.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "dbf309d1031695bfba4f5eaab87e9a760e6671a3639eafe67759fb892c2308de",
+          "neighbours": [
+            4
+          ]
+        },
+        {
+          "id": 6,
+          "source": "day/6.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "d998bb1fe2d986f4781989ce8cc99acbfeca02df10c7e3cb6f3a4edeaae0d72f",
+          "neighbours": [
+            5
+          ]
+        },
+        {
+          "id": 7,
+          "source": "day/7.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "bbb5f9588a8c3bf95944d680ed38a054e31ef992468d882c137c2a38882e1704",
+          "neighbours": [
+            6,
+            8
+          ]
+        },
+        {
+          "id": 8,
+          "source": "day/8.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "b9885a50f4c7281aceddbfe724bd9577f27d385bfc81ca4879ee47c605a9db5c",
+          "neighbours": [
+            9
+          ]
+        },
+        {
+          "id": 9,
+          "source": "day/9.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "7474bf1ee08838d25a971b1b88f095ca79f216f84868a7d4cc2a7156f689c1fa",
+          "neighbours": [
+            10
+          ]
+        },
+        {
+          "id": 10,
+          "source": "day/10.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "02e455f0688728ab6702b52ebdda60aa1015a276b2bf764552b691c40aab71cb",
+          "neighbours": [
+            11
+          ]
+        },
+        {
+          "id": 11,
+          "source": "day/11.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "9bd5512bb91e05ee0f23aaa0376812dd08afb41e479049ccfb23dcf917cf4cd6",
+          "neighbours": [
+            12
+          ]
+        },
+        {
+          "id": 12,
+          "source": "day/12.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "916f314bc4356a60f93aff3d206a97fd5fe2a6e2d6bda631be62618bbd3fd8dd",
+          "neighbours": [
+            13
+          ]
+        },
+        {
+          "id": 13,
+          "source": "day/13.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "423e090a007c628c89a8710d164def64b882e774c89e9d0e634cb13a4d2ca4be",
+          "neighbours": [
+            0
+          ]
+        }
+      ],
+      "seams": [
+        {
+          "sector": 0,
+          "adjacentPixelDifference": 5.92,
+          "nearbyDifference": 6.14
+        },
+        {
+          "sector": 1,
+          "adjacentPixelDifference": 6,
+          "nearbyDifference": 6.64
+        },
+        {
+          "sector": 2,
+          "adjacentPixelDifference": 6.82,
+          "nearbyDifference": 7.17
+        },
+        {
+          "sector": 3,
+          "adjacentPixelDifference": 6.54,
+          "nearbyDifference": 6.9
+        },
+        {
+          "sector": 4,
+          "adjacentPixelDifference": 4.98,
+          "nearbyDifference": 4.84
+        },
+        {
+          "sector": 5,
+          "adjacentPixelDifference": 3.18,
+          "nearbyDifference": 3.12
+        },
+        {
+          "sector": 6,
+          "adjacentPixelDifference": 6.56,
+          "nearbyDifference": 6.38
+        },
+        {
+          "sector": 7,
+          "adjacentPixelDifference": 5.17,
+          "nearbyDifference": 5.23
+        },
+        {
+          "sector": 8,
+          "adjacentPixelDifference": 6.73,
+          "nearbyDifference": 8.45
+        },
+        {
+          "sector": 9,
+          "adjacentPixelDifference": 8.16,
+          "nearbyDifference": 7.79
+        },
+        {
+          "sector": 10,
+          "adjacentPixelDifference": 9.64,
+          "nearbyDifference": 8.96
+        },
+        {
+          "sector": 11,
+          "adjacentPixelDifference": 4.26,
+          "nearbyDifference": 6.27
+        },
+        {
+          "sector": 12,
+          "adjacentPixelDifference": 5.06,
+          "nearbyDifference": 4.58
+        },
+        {
+          "sector": 13,
+          "adjacentPixelDifference": 8.45,
+          "nearbyDifference": 8.25
+        }
+      ],
+      "repairs": [
+        {
+          "sector": 5,
+          "source": "repairs/day-5.png",
+          "guide": "repairs/day-5-guide.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "1f0b489508aa694d1c0a38918c76d7c347b7d5090905392cce202731e06e49f5"
+        }
+      ]
+    },
+    "moon": {
+      "sources": [
+        {
+          "id": 0,
+          "source": "moon/0.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "8d077b2a7d1a31735c3c361e5b56d2b2281f895cc045e460c780e3adff1b475a",
+          "neighbours": []
+        },
+        {
+          "id": 1,
+          "source": "moon/1.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "00dad7bed27443c2259d4ff58b7ab149e07c83728fb5419292abdc1790dc9cf5",
+          "neighbours": [
+            0
+          ]
+        },
+        {
+          "id": 2,
+          "source": "moon/2.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "e3777b94af01e7833225cd83613b4e6c40aaa3e799129be32ebea364a4c53f98",
+          "neighbours": [
+            1
+          ]
+        },
+        {
+          "id": 3,
+          "source": "moon/3.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "35ff2820a6980cfbf4737d38177a27446ee327cc821d6a29f88ca94965098805",
+          "neighbours": [
+            2
+          ]
+        },
+        {
+          "id": 4,
+          "source": "moon/4.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "c20e048ce9cfcff48360938134e524d053fb49b3bcbb3ce9e6de10bf41c5b7be",
+          "neighbours": [
+            3
+          ]
+        },
+        {
+          "id": 5,
+          "source": "moon/5.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "c53f28a7451dcd78c2d050f1fdaa765e133b92230e5b2ca9779389539b4051ff",
+          "neighbours": [
+            4
+          ]
+        },
+        {
+          "id": 6,
+          "source": "moon/6.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "ae6782ac3a92e7059537a1198336fb21a477e2d6a04b9a85b3fdf8cd5f466e83",
+          "neighbours": [
+            5
+          ]
+        },
+        {
+          "id": 7,
+          "source": "moon/7.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "12049f65a0d2a95a9f47d41db92cbc1bcc066917afa6374febbf86e050daa001",
+          "neighbours": [
+            6,
+            8
+          ]
+        },
+        {
+          "id": 8,
+          "source": "moon/8.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "9d2e3749cbf137464ac6244c36a9e40a1cd742fb782c785d7ab9278dae979162",
+          "neighbours": [
+            9
+          ]
+        },
+        {
+          "id": 9,
+          "source": "moon/9.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "719244fc56896e5601b66f63d2c39dae9608084bb55bc3d04908073b1a43979c",
+          "neighbours": [
+            10
+          ]
+        },
+        {
+          "id": 10,
+          "source": "moon/10.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "3616e17fa90ffbabd5f44e4affd2a65b31f383e4e50b9d81ba29c954794bed95",
+          "neighbours": [
+            11
+          ]
+        },
+        {
+          "id": 11,
+          "source": "moon/11.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "1eeda19230f7e721dd8a1e69ba9c85da5976f92e383f54ad8eafb81bf69ceb1c",
+          "neighbours": [
+            12
+          ]
+        },
+        {
+          "id": 12,
+          "source": "moon/12.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "f7278d705b95ce88800095bb9756d419d1551f6870a2dbaaf621e35896c66925",
+          "neighbours": [
+            13
+          ]
+        },
+        {
+          "id": 13,
+          "source": "moon/13.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "0fa868794c7f9d5a7b4ba7da090ff52dc8c48a7bb1b645ac3f12bcbbbea96bce",
+          "neighbours": [
+            0
+          ]
+        }
+      ],
+      "seams": [
+        {
+          "sector": 0,
+          "adjacentPixelDifference": 6.67,
+          "nearbyDifference": 6.03
+        },
+        {
+          "sector": 1,
+          "adjacentPixelDifference": 9.92,
+          "nearbyDifference": 9.99
+        },
+        {
+          "sector": 2,
+          "adjacentPixelDifference": 7.68,
+          "nearbyDifference": 8.16
+        },
+        {
+          "sector": 3,
+          "adjacentPixelDifference": 7.43,
+          "nearbyDifference": 7.53
+        },
+        {
+          "sector": 4,
+          "adjacentPixelDifference": 8.79,
+          "nearbyDifference": 8.39
+        },
+        {
+          "sector": 5,
+          "adjacentPixelDifference": 4.06,
+          "nearbyDifference": 4.65
+        },
+        {
+          "sector": 6,
+          "adjacentPixelDifference": 3.8,
+          "nearbyDifference": 4.12
+        },
+        {
+          "sector": 7,
+          "adjacentPixelDifference": 11.39,
+          "nearbyDifference": 11.83
+        },
+        {
+          "sector": 8,
+          "adjacentPixelDifference": 7.49,
+          "nearbyDifference": 7.41
+        },
+        {
+          "sector": 9,
+          "adjacentPixelDifference": 12.01,
+          "nearbyDifference": 11.29
+        },
+        {
+          "sector": 10,
+          "adjacentPixelDifference": 11.2,
+          "nearbyDifference": 11.21
+        },
+        {
+          "sector": 11,
+          "adjacentPixelDifference": 9.1,
+          "nearbyDifference": 7.95
+        },
+        {
+          "sector": 12,
+          "adjacentPixelDifference": 9.92,
+          "nearbyDifference": 19.29
+        },
+        {
+          "sector": 13,
+          "adjacentPixelDifference": 5.92,
+          "nearbyDifference": 6.66
+        }
+      ],
+      "repairs": [
+        {
+          "sector": 0,
+          "source": "repairs/moon-0.png",
+          "guide": "repairs/moon-0-guide.png",
+          "size": [
+            1774,
+            887
+          ],
+          "sha256": "2014a13558fdb6a9e7a8132503fe2cf63fa8807646df203212704967773bc2a8"
+        }
+      ]
+    }
+  }
+}

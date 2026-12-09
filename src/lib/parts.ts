@@ -29,10 +29,10 @@ export const PARTS: PartMeta[] = [
     numeral: "I",
     word: "Wiki",
     name: { zh: "博物", en: "Wiki" },
-    manner: { zh: "博物图谱", en: "Natural history" },
+    manner: { zh: "元素图谱", en: "Periodic atlas" },
     lede: {
-      zh: "一部按尺度、角色与关系编目的计算机科学博物志。",
-      en: "A natural history of computer science, catalogued by scale, role and relation.",
+      zh: "沿元素家族浏览博物馆的知识专题。",
+      en: "Explore the museum’s knowledge topics through the families of the periodic table.",
     },
   },
   {

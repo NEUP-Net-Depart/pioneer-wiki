@@ -6,6 +6,7 @@ import { translate } from "@/lib/i18n/dictionary";
 import { HeaderFrame } from "@/components/motion/HeaderFrame";
 import { LanguageToggle } from "./LanguageToggle";
 import { MobileNav } from "./MobileNav";
+import { AppearanceToggle } from "./Appearance";
 import { NavLinks } from "./NavLinks";
 import { SearchTrigger } from "./SearchTrigger";
 import { UserMenu } from "./UserMenu";
@@ -68,6 +69,9 @@ export function SiteHeader({
           </span>
           <span className="md:hidden">
             <SearchTrigger compact />
+          </span>
+          <span className="hidden md:inline-flex">
+            <AppearanceToggle />
           </span>
           <LanguageToggle className="hidden md:inline-flex" />
           {account && account.status !== "suspended" && (account.authorId || account.role === "admin") ? (
