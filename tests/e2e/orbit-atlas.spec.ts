@@ -1,4 +1,15 @@
 import { expect, test, type Page } from "@playwright/test";
+import sharp from "sharp";
+
+async function meanColorDifference(reference: Buffer, screenshot: Buffer) {
+  const pixels = await sharp(screenshot).removeAlpha().raw().toBuffer();
+  expect(pixels).toHaveLength(reference.length);
+  let difference = 0;
+  for (let index = 0; index < pixels.length; index++) {
+    difference += Math.abs(reference[index] - pixels[index]);
+  }
+  return difference / pixels.length;
+}
 
 async function revealNavigation(page: Page) {
   await page.mouse.move(260, 350);
@@ -206,10 +217,15 @@ for (const initial of ["light", "dark"] as const) {
     try {
       await page.goto("/", { waitUntil: "domcontentloaded" });
       await expect(stage).toHaveAttribute("data-ready", "true", { timeout: 15000 });
-      await page.locator(".orbit-play").click();
+      const rotation = page.locator(".orbit-play");
+      await rotation.click();
+      await expect(rotation).toHaveAttribute("aria-pressed", "true");
       await expect(canvas).toHaveCSS("opacity", "1");
       const clip = { x: 240, y: 90, width: 80, height: 80 };
-      const original = await page.screenshot({ clip });
+      const original = await sharp(await page.screenshot({ clip }))
+        .removeAlpha()
+        .raw()
+        .toBuffer();
 
       await leave();
       await toggle.click();
@@ -219,14 +235,15 @@ for (const initial of ["light", "dark"] as const) {
       await expect(poster).toHaveCSS("background-image", new RegExp(`poster-${targetFilm}-`));
       releaseTiles();
       await expect(canvas).toHaveCSS("opacity", "1");
-      expect((await page.screenshot({ clip })).equals(original)).toBe(false);
+      expect(await meanColorDifference(original, await page.screenshot({ clip }))).toBeGreaterThan(20);
       await testInfo.attach(`returned-${targetFilm}`, { body: await stage.screenshot(), contentType: "image/png" });
 
       await leave();
       await toggle.click();
       await expect(canvas).toHaveCSS("opacity", "1");
       await returnToTop();
-      expect((await page.screenshot({ clip })).equals(original)).toBe(true);
+      // WebGL can round isolated channels differently when repainting the same surface.
+      expect(await meanColorDifference(original, await page.screenshot({ clip }))).toBeLessThan(2);
     } finally {
       releaseTiles();
     }
